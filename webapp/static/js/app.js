@@ -140,6 +140,17 @@ const API = {
     return response.json();
   },
 
+  async getRankings({ sortBy = 'overall', year = null, limit = 50, industry = null } = {}) {
+    const params = new URLSearchParams();
+    if (sortBy) params.set('sort_by', sortBy);
+    if (year !== null && year !== undefined) params.set('year', year);
+    if (limit !== null && limit !== undefined) params.set('limit', limit);
+    if (industry) params.set('industry', industry);
+    const qs = params.toString();
+    const response = await fetch(`/api/rankings${qs ? `?${qs}` : ''}`);
+    return response.json();
+  },
+
   async getCompaniesByIndustry(industryName) {
     const response = await fetch(`/api/industries/${encodeURIComponent(industryName)}/companies`);
     return response.json();
@@ -891,6 +902,151 @@ function renderDashboard() {
   mainContent.appendChild(content);
 
   loadIndustries();
+
+  const openRankingsBtn = document.getElementById('openRankingsBtn');
+  if (openRankingsBtn) {
+    openRankingsBtn.addEventListener('click', () => navigateToRankings());
+  }
+}
+
+function bandToLabel(type, band) {
+  if (type === 'valuation') {
+    if (band === 'cheap') return 'Rẻ';
+    if (band === 'fair') return 'Hợp lý';
+    if (band === 'expensive') return 'Đắt';
+    return 'N/A';
+  }
+  if (type === 'growth') {
+    if (band === 'high') return 'Cao';
+    if (band === 'medium') return 'TB';
+    if (band === 'low') return 'Thấp';
+    return 'N/A';
+  }
+  return 'N/A';
+}
+
+function renderRankingsBadge(type, band) {
+  const span = document.createElement('span');
+  span.className = `rating-badge ${band || ''}`.trim();
+  span.textContent = bandToLabel(type, band);
+  return span;
+}
+
+async function renderRankings() {
+  destroyAllCharts();
+  state.currentView = 'rankings';
+
+  const template = document.getElementById('rankingsTemplate');
+  const content = template.content.cloneNode(true);
+  const mainContent = document.getElementById('mainContent');
+
+  mainContent.innerHTML = '';
+  mainContent.appendChild(content);
+
+  const sortSelect = document.getElementById('rankingsSort');
+  const industrySelect = document.getElementById('rankingsIndustry');
+  const refreshBtn = document.getElementById('rankingsRefreshBtn');
+  const subtitle = document.getElementById('rankingsSubtitle');
+  const meta = document.getElementById('rankingsMeta');
+  const tbody = document.getElementById('rankingsTableBody');
+
+  // Populate industries dropdown
+  try {
+    const industries = await API.getIndustries();
+    if (industrySelect) {
+      const options = [`<option value="">Tất cả ngành</option>`].concat(
+        (industries || []).map(i => `<option value="${i.name}">${i.name} (${i.count || 0})</option>`)
+      );
+      industrySelect.innerHTML = options.join('');
+    }
+  } catch (e) {
+    console.warn('Failed to load industries for rankings:', e);
+  }
+
+  const load = async () => {
+    if (!tbody) return;
+
+    tbody.innerHTML = `<tr><td colspan="12" style="padding: var(--space-6); color: var(--text-secondary);">Đang tải...</td></tr>`;
+    if (meta) meta.textContent = '';
+    if (subtitle) subtitle.textContent = 'Đang tải dữ liệu...';
+
+    try {
+      const sortBy = sortSelect ? sortSelect.value : 'overall';
+      const industry = industrySelect ? industrySelect.value : '';
+      const data = await API.getRankings({ sortBy, limit: 50, industry: industry || null });
+
+      if (data && data.detail) {
+        throw new Error(data.detail);
+      }
+
+      const year = data?.year;
+      const counts = data?.counts || {};
+      const items = Array.isArray(data?.items) ? data.items : [];
+
+      if (subtitle) {
+        const sortLabel = sortBy === 'valuation' ? 'Định giá' : sortBy === 'growth' ? 'Tăng trưởng' : 'Tổng hợp';
+        subtitle.textContent = `FY ${year || '—'} • Sắp xếp: ${sortLabel} • Nhấn vào 1 dòng để mở chi tiết`;
+      }
+
+      if (meta) {
+        const eligible = counts.eligible ?? '-';
+        const universe = counts.universe ?? '-';
+        meta.textContent = `Universe: ${universe} • Eligible: ${eligible} • Hiển thị: ${items.length}`;
+      }
+
+      tbody.innerHTML = '';
+      if (items.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="12" style="padding: var(--space-6); color: var(--text-secondary);">Không có dữ liệu.</td></tr>`;
+        return;
+      }
+
+      for (const item of items) {
+        const tr = document.createElement('tr');
+        tr.className = 'rankings-row';
+        tr.addEventListener('click', () => navigateToCompany(item.ticker));
+
+        const valuation = item.valuation || {};
+        const growth = item.growth || {};
+        const scores = item.scores || {};
+
+        const cells = [
+          { text: item.rank ?? '', className: '' },
+          { text: item.ticker ?? '', className: '' },
+          { text: item.name ?? '', className: '' },
+          { text: item.industry ?? '', className: '' },
+          { text: scores.valuation !== null && scores.valuation !== undefined ? formatNumber(scores.valuation, 1) : '-', className: 'number' },
+          { node: renderRankingsBadge('valuation', valuation.band), className: '' },
+          { text: valuation.pe !== null && valuation.pe !== undefined ? formatRatio(Number(valuation.pe)) : '-', className: 'number' },
+          { text: valuation.pb !== null && valuation.pb !== undefined ? formatRatio(Number(valuation.pb)) : '-', className: 'number' },
+          { text: scores.growth !== null && scores.growth !== undefined ? formatNumber(scores.growth, 1) : '-', className: 'number' },
+          { node: renderRankingsBadge('growth', growth.band), className: '' },
+          { text: growth.eps_cagr_5y !== null && growth.eps_cagr_5y !== undefined ? formatPercent(Number(growth.eps_cagr_5y)) : '-', className: 'number' },
+          { text: growth.roe !== null && growth.roe !== undefined ? formatPercent(Number(growth.roe)) : '-', className: 'number' }
+        ];
+
+        for (const c of cells) {
+          const td = document.createElement('td');
+          if (c.className) td.className = c.className;
+          if (c.node) td.appendChild(c.node);
+          else td.textContent = String(c.text);
+          tr.appendChild(td);
+        }
+
+        tbody.appendChild(tr);
+      }
+    } catch (e) {
+      console.error('Rankings load failed:', e);
+      tbody.innerHTML = `<tr><td colspan="12" style="padding: var(--space-6); color: var(--text-secondary);">Lỗi tải dữ liệu xếp hạng.</td></tr>`;
+      if (subtitle) subtitle.textContent = 'Không thể tải dữ liệu.';
+      if (meta) meta.textContent = (e && e.message) ? String(e.message) : '';
+    }
+  };
+
+  refreshBtn?.addEventListener('click', load);
+  sortSelect?.addEventListener('change', load);
+  industrySelect?.addEventListener('change', load);
+
+  await load();
 }
 
 function populatePeriodSelect(years, selectedYear) {
@@ -3124,6 +3280,14 @@ function setupSearch() {
   });
 }
 
+function setupNav() {
+  const rankingsBtn = document.getElementById('rankingsNavBtn');
+  if (rankingsBtn && rankingsBtn.dataset.bound !== '1') {
+    rankingsBtn.dataset.bound = '1';
+    rankingsBtn.addEventListener('click', () => navigateToRankings());
+  }
+}
+
 async function loadIndustries() {
   try {
     const industries = await API.getIndustries();
@@ -3163,6 +3327,11 @@ function navigateToCompany(symbol) {
   renderCompanyDetail(symbol);
 }
 
+function navigateToRankings() {
+  history.pushState({ view: 'rankings' }, '', `/rankings`);
+  renderRankings();
+}
+
 function showLoading() {
   // Could implement a loading spinner here
 }
@@ -3181,17 +3350,15 @@ function handleRoute() {
   if (path.startsWith('/company/')) {
     const symbol = path.split('/')[2];
     renderCompanyDetail(symbol);
+  } else if (path.startsWith('/rankings')) {
+    renderRankings();
   } else {
     renderDashboard();
   }
 }
 
 window.addEventListener('popstate', (e) => {
-  if (e.state && e.state.symbol) {
-    renderCompanyDetail(e.state.symbol);
-  } else {
-    renderDashboard();
-  }
+  handleRoute();
 });
 
 // ============================================================================
@@ -3499,6 +3666,7 @@ function handleMetricRowClick(metric, table, label, unit) {
 document.addEventListener('DOMContentLoaded', () => {
   setupHelpTips();
   setupSearch();
+  setupNav();
   handleRoute();
 });
 

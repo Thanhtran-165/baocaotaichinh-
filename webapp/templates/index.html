@@ -45,6 +45,7 @@
       </div>
 
       <div class="header-actions">
+        <button class="btn-icon" id="rankingsNavBtn" title="Bảng xếp hạng">🏆</button>
         <button class="btn-icon" title="Cài đặt">⚙️</button>
       </div>
     </header>
@@ -93,6 +94,68 @@
       <div class="industry-grid" id="industryGrid">
         <!-- Industries will be loaded here -->
       </div>
+    </div>
+
+    <div class="card" style="margin-top: var(--space-6);">
+      <div class="card-header">
+        <h3 class="card-title">🏆 Bảng xếp hạng cổ phiếu</h3>
+      </div>
+      <p class="card-subtitle" style="margin-bottom: var(--space-4);">
+        Xếp hạng theo 2 trục: (1) định giá rẻ/đắt so với peers, (2) tiềm năng tăng trưởng (EPS CAGR + chất lượng lợi nhuận).
+      </p>
+      <button class="btn-primary" id="openRankingsBtn" type="button">Mở bảng xếp hạng</button>
+    </div>
+  </template>
+
+  <template id="rankingsTemplate">
+    <div class="dashboard-hero" style="margin-bottom: var(--space-6);">
+      <div class="rankings-hero-row">
+        <div>
+          <h1 class="dashboard-hero-title">🏆 Bảng xếp hạng cổ phiếu</h1>
+          <p class="dashboard-hero-subtitle" id="rankingsSubtitle">Đang tải dữ liệu...</p>
+        </div>
+        <div class="rankings-controls">
+          <select id="rankingsSort" class="select-input" aria-label="Sắp xếp">
+            <option value="overall">Tổng hợp</option>
+            <option value="valuation">Định giá (rẻ → đắt)</option>
+            <option value="growth">Tăng trưởng (cao → thấp)</option>
+          </select>
+          <select id="rankingsIndustry" class="select-input" aria-label="Ngành">
+            <option value="">Tất cả ngành</option>
+          </select>
+          <button class="btn-primary" id="rankingsRefreshBtn" type="button">Làm mới</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title">Kết quả</h3>
+      </div>
+      <div class="rankings-table-wrap">
+        <table class="data-table" id="rankingsTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Mã</th>
+              <th>Doanh nghiệp</th>
+              <th>Ngành</th>
+              <th class="number">Điểm ĐG</th>
+              <th>ĐG</th>
+              <th class="number">P/E</th>
+              <th class="number">P/B</th>
+              <th class="number">Điểm TG</th>
+              <th>TG</th>
+              <th class="number">EPS CAGR (5y)</th>
+              <th class="number">ROE</th>
+            </tr>
+          </thead>
+          <tbody id="rankingsTableBody">
+            <tr><td colspan="12" style="padding: var(--space-6); color: var(--text-secondary);">Đang tải...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card-subtitle" id="rankingsMeta" style="margin-top: var(--space-4);"></div>
     </div>
   </template>
 

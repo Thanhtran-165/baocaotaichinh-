@@ -173,6 +173,30 @@ def api_industries() -> List[Dict[str, Any]]:
     return results
 
 
+@app.get("/api/rankings")
+def api_rankings(
+    sort_by: Annotated[Literal["overall", "valuation", "growth"], Query()] = "overall",
+    year: Annotated[Optional[int], Query(ge=1990, le=2100)] = None,
+    limit: Annotated[int, Query(ge=10, le=200)] = 50,
+    industry: Annotated[Optional[str], Query(max_length=64)] = None,
+) -> Dict[str, Any]:
+    """
+    Rank stocks by:
+      1) Valuation (cheap/expensive vs peers)
+      2) Growth potential (EPS CAGR + profitability)
+    """
+    from .analysis.rankings import get_stock_rankings
+
+    db_path = default_db_path()
+    if not db_path.exists():
+        raise HTTPException(status_code=500, detail=f"DB not found: {db_path}")
+
+    result = get_stock_rankings(db_path=db_path, year=year, sort_by=sort_by, limit=limit, industry=industry)
+    if isinstance(result, dict) and result.get("error"):
+        raise HTTPException(status_code=500, detail=str(result["error"]))
+    return result
+
+
 @app.get("/api/financials/{symbol}/ratios")
 def api_financial_ratios(
     symbol: str,
