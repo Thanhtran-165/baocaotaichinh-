@@ -13,6 +13,7 @@ __pycache__/
 
 # Local artifacts
 logs/
+output/
 *.log
 
 # Generated exports
@@ -27,6 +28,8 @@ logs/
 # Duplicate/backup files (prevent future accidents)
 * 2.*
 * 3.*
+* 2
+* 3
 *.bak
 *.backup
 *~
