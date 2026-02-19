@@ -18,9 +18,10 @@ Cách dùng DB:
 - Mục tiêu: phục vụ **học tập / nghiên cứu / minh hoạ pipeline dữ liệu**; **không phải** lời khuyên đầu tư hay khuyến nghị mua/bán.
 - Dữ liệu lấy qua `vnstock`/`vnstock_data` (và các nguồn upstream như VCI…). Dữ liệu có thể thiếu/sai/lệch kỳ; vui lòng **đối chiếu với BCTC chính thức** trước mọi quyết định.
 - Các artefact nghiên cứu & kiểm chứng trong repo:
-  - Review tổng thể (2026-02-18): `ACADEMIC_REVIEW_OVERALL.md`
-  - Scorecard học thuật: `ACADEMIC_SCORECARD.md`
-  - Báo cáo chất lượng dữ liệu: `DATA_QUALITY_REPORT.md` + `outputs/qa_report_2026-02-18.txt`
+  - Review tổng thể (2026-02-18): `docs/research/ACADEMIC_REVIEW_OVERALL.md`
+  - Scorecard học thuật: `docs/research/ACADEMIC_SCORECARD.md`
+  - Báo cáo chất lượng dữ liệu: `docs/reports/DATA_QUALITY_REPORT.md` + `outputs/qa_report_2026-02-18.txt`
+  - Xem thêm: `docs/README.md`
   - Robustness/backtest: `outputs/robustness_suite_quality_value_2021_2025.md` + `outputs/backtest_factor_library_2021_2025.json`
 
 ## 🚀 Tính năng
