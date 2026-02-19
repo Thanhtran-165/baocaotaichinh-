@@ -1,0 +1,1275 @@
+# Data Dictionary - Vietnamese Financial Analysis Webapp
+# Version: 1.0.0
+# Last Updated: 2026-02-17
+# Database: SQLite
+# Schema: Financial Statements (Vietnamese Accounting Standards)
+#
+# This YAML file provides machine-readable documentation for all financial metrics.
+# It is the single source of truth for metric definitions, formulas, and conventions.
+#
+# CRITICAL CONVENTIONS:
+# 1. Unit convention: All ratios stored as DECIMAL (0.21 = 21%), UI multiplies by 100
+# 2. Sign convention for cash flow: positive = inflow, negative = outflow
+# 3. CapEx sign: typically negative in DB (purchase of assets), FCF = OCF - |CapEx|
+# 4. Database column names may differ from code variable names - see db_mapping
+
+metadata:
+  version: "1.0.0"
+  last_updated: "2026-02-17"
+  database: "SQLite"
+  schema: "Vietnamese Accounting Standards"
+  maintainer: "Core Data Team"
+
+unit_conventions:
+  VND:
+    description: "Raw amounts in Vietnamese Dong"
+    examples: ["1,000,000,000", "15,000,000,000"]
+    usage: "Balance sheet items, income statement items, cash flows"
+    display_conversion:
+      billions: "Divide by 1,000,000,000"
+      millions: "Divide by 1,000,000"
+
+  decimal:
+    description: "Decimal representation (0.21 = 21%)"
+    examples: ["0.20", "0.15", "0.40"]
+    usage: "Profit margins, ROE, ROA, debt ratios, growth rates"
+    display_conversion:
+      percent: "Multiply by 100"
+
+  percent:
+    description: "Percentage points (25.0 = 25.0%)"
+    examples: ["25.0", "7.2", "2.35"]
+    usage: "Price-based risk metrics (volatility/VaR/ES/max drawdown) 'value' fields"
+    display_conversion:
+      decimal: "Divide by 100"
+
+  x:
+    description: "Multiple/turnover ratio"
+    examples: ["1.5", "2.0", "10.0"]
+    usage: "P/E, P/B, current ratio, asset turnover, coverage ratios"
+    display_conversion:
+      raw: "Display as-is with 'x' suffix"
+
+  days:
+    description: "Number of days"
+    examples: ["45", "60", "90"]
+    usage: "DSO, DIO, DPO, cash conversion cycle"
+    display_conversion:
+      raw: "Display as-is with 'ngày' suffix"
+
+metrics:
+  # ==============================================================================
+  # PROFITABILITY METRICS
+  # ==============================================================================
+
+  roe:
+    canonical_name: "Return on Equity"
+    vietnamese_name: "Tỷ suất sinh lời trên vốn chủ sở hữu"
+    definition: "Net Income divided by Average Shareholders' Equity"
+    formula: "net_income / ((equity_total_t + equity_total_t-1) / 2)"
+    unit: "decimal"
+    sign_convention: "positive_is_good"
+    period: "annual"
+    db_mapping:
+      - table: "financial_ratios"
+        column: "roe"
+    aliases_in_code:
+      - "roe"
+      - "return_on_equity"
+    validity_rules:
+      - "equity_total > 0"
+      - "denominator != 0"
+    higher_is_better: true
+    notes: "ROE = 0.20 means 20%. Indicates how efficiently company uses shareholder equity."
+
+  roa:
+    canonical_name: "Return on Assets"
+    vietnamese_name: "Tỷ suất sinh lời trên tổng tài sản"
+    definition: "Net Income divided by Average Total Assets"
+    formula: "net_income / ((total_assets_t + total_assets_t-1) / 2)"
+    unit: "decimal"
+    sign_convention: "positive_is_good"
+    period: "annual"
+    db_mapping:
+      - table: "financial_ratios"
+        column: "roa"
+    aliases_in_code:
+      - "roa"
+      - "return_on_assets"
+    validity_rules:
+      - "total_assets > 0"
+      - "denominator != 0"
+    higher_is_better: true
+    notes: "ROA = 0.10 means 10%. Measures asset efficiency."
+
+  gross_margin:
+    canonical_name: "Gross Profit Margin"
+    vietnamese_name: "Biên lợi nhuận gộp"
+    definition: "Gross Profit divided by Revenue"
+    formula: "gross_profit / revenue"
+    unit: "decimal"
+    sign_convention: "positive_is_good"
+    period: "annual"
+    db_mapping:
+      - table: "financial_ratios"
+        column: "gross_profit_margin"
+    aliases_in_code:
+      - "gross_margin"
+      - "gross_profit_margin"
+    validity_rules:
+      - "revenue > 0"
+      - "denominator != 0"
+    higher_is_better: true
+    notes: "gross_margin = 0.40 means 40%. Shows pricing power and production efficiency."
+
+  operating_margin:
+    canonical_name: "Operating Profit Margin"
+    vietnamese_name: "Biên lợi nhuận thuần"
+    definition: "Operating Profit (EBIT) divided by Revenue"
+    formula: "operating_profit / revenue"
+    unit: "decimal"
+    sign_convention: "positive_is_good"
+    period: "annual"
+    db_mapping:
+      - table: "financial_ratios"
+        column: "operating_margin"
+    aliases_in_code:
+      - "operating_margin"
+      - "ebit_margin"
+    validity_rules:
+      - "revenue > 0"
+      - "denominator != 0"
+    higher_is_better: true
+    notes: "operating_margin = 0.25 means 25%. Core business profitability."
+
+  net_margin:
+    canonical_name: "Net Profit Margin"
+    vietnamese_name: "Biên lợi nhuận ròng"
+    definition: "Net Income divided by Revenue"
+    formula: "net_income / revenue"
+    unit: "decimal"
+    sign_convention: "positive_is_good"
+    period: "annual"
+    db_mapping:
+      - table: "financial_ratios"
+        column: "net_profit_margin"
+    aliases_in_code:
+      - "net_margin"
+      - "net_profit_margin"
+    validity_rules:
+      - "revenue > 0"
+      - "denominator != 0"
+    higher_is_better: true
+    notes: "net_margin = 0.15 means 15%. Bottom-line profitability."
+
+  ebitda_margin:
+    canonical_name: "EBITDA Margin"
+    vietnamese_name: "Biên lợi nhuận EBITDA"
+    definition: "EBITDA divided by Revenue"
+    formula: "ebitda / revenue"
+    unit: "decimal"
+    sign_convention: "positive_is_good"
+    period: "annual"
+    db_mapping:
+      - table: "financial_ratios"
+        column: "ebitda_margin"
+    aliases_in_code:
+      - "ebitda_margin"
+    validity_rules:
+      - "revenue > 0"
+      - "denominator != 0"
+    higher_is_better: true
+    notes: "EBITDA = Operating Profit + Depreciation & Amortization. Useful for capital-intensive industries."
+
+  roic:
+    canonical_name: "Return on Invested Capital"
+    vietnamese_name: "Tỷ suất sinh lời trên vốn đầu tư"
+    definition: "NOPAT divided by Invested Capital"
+    formula: "nopat / (equity_total + long_term_debt)"
+    unit: "decimal"
+    sign_convention: "positive_is_good"
+    period: "annual"
+    db_mapping:
+      - table: "financial_ratios"
+        column: "roic"
+    aliases_in_code:
+      - "roic"
+      - "return_on_invested_capital"
+    validity_rules:
+      - "invested_capital > 0"
+      - "denominator != 0"
+    higher_is_better: true
+    notes: "ROIC measures return on all capital invested in the company (equity + debt)."
+
+  # ==============================================================================
+  # LIQUIDITY METRICS
+  # ==============================================================================
+
+  current_ratio:
+    canonical_name: "Current Ratio"
+    vietnamese_name: "Tỷ lệ thanh toán hiện hành"
+    definition: "Current Assets divided by Current Liabilities"
+    formula: "assets_current / liabilities_current"
+    unit: "x"
+    sign_convention: "positive_is_good"
+    period: "annual"
+    db_mapping:
+      - table: "financial_ratios"
+        column: "current_ratio"
+    aliases_in_code:
+      - "current_ratio"
+    validity_rules:
+      - "liabilities_current > 0"
+      - "denominator != 0"
+    higher_is_better: true
+    notes: "current_ratio = 1.5 means 1.5x. Measures short-term liquidity. Ideal: 1.5-2.0"
+
+  quick_ratio:
+    canonical_name: "Quick Ratio (Acid Test)"
+    vietnamese_name: "Tỷ lệ thanh toán nhanh"
+    definition: "(Current Assets - Inventory) divided by Current Liabilities"
+    formula: "(assets_current - inventory) / liabilities_current"
+    unit: "x"
+    sign_convention: "positive_is_good"
+    period: "annual"
+    db_mapping:
+      - table: "financial_ratios"
+        column: "quick_ratio"
+    aliases_in_code:
+      - "quick_ratio"
+      - "acid_test_ratio"
+    validity_rules:
+      - "liabilities_current > 0"
+      - "denominator != 0"
+    higher_is_better: true
+    notes: "quick_ratio = 1.0 means 1.0x. Excludes inventory. Ideal: 1.0-1.5"
+
+  cash_ratio:
+    canonical_name: "Cash Ratio"
+    vietnamese_name: "Tỷ lệ tiền mặt"
+    definition: "Cash and Cash Equivalents divided by Current Liabilities"
+    formula: "cash_and_cash_equivalents / liabilities_current"
+    unit: "x"
+    sign_convention: "positive_is_good"
+    period: "annual"
+    db_mapping:
+      - table: "financial_ratios"
+        column: "cash_ratio"
+    aliases_in_code:
+      - "cash_ratio"
+    validity_rules:
+      - "liabilities_current > 0"
+      - "denominator != 0"
+    higher_is_better: true
+    notes: "cash_ratio = 0.5 means 0.5x. Most conservative liquidity ratio. Measures immediate liquidity."
+
+  # ==============================================================================
+  # LEVERAGE METRICS
+  # ==============================================================================
+
+  debt_to_equity:
+    canonical_name: "Debt-to-Equity Ratio"
+    vietnamese_name: "Đòn bẩy tài chính"
+    definition: "Total Liabilities divided by Total Equity"
+    formula: "liabilities_total / equity_total"
+    unit: "x"
+    sign_convention: "positive_is_good"
+    period: "annual"
+    db_mapping:
+      - table: "financial_ratios"
+        column: "debt_to_equity"
+    aliases_in_code:
+      - "debt_to_equity"
+      - "debt_equity_ratio"
+    validity_rules:
+      - "equity_total > 0"
+      - "denominator != 0"
+    higher_is_better: false
+    notes: "debt_to_equity = 1.0 means 1.0x (equal debt and equity). Lower is generally better. > 2.0 is high leverage."
+
+  debt_to_assets:
+    canonical_name: "Debt-to-Assets Ratio"
+    vietnamese_name: "Tỷ lệ nợ trên tài sản"
+    definition: "Total Liabilities divided by Total Assets"
+    formula: "liabilities_total / total_assets"
+    unit: "decimal"
+    sign_convention: "positive_is_good"
+    period: "annual"
+    db_mapping:
+      - table: "financial_ratios"
+        column: "debt_to_assets"
+    aliases_in_code:
+      - "debt_to_assets"
+      - "debt_assets_ratio"
+    validity_rules:
+      - "total_assets > 0"
+      - "denominator != 0"
+    higher_is_better: false
+    notes: "debt_to_assets = 0.40 means 40% of assets financed by debt. < 0.5 is conservative."
+
+  interest_coverage:
+    canonical_name: "Interest Coverage Ratio"
+    vietnamese_name: "Khả năng thanh toán lãi vay"
+    definition: "EBIT divided by Interest Expense"
+    formula: "operating_profit / interest_expense"
+    unit: "x"
+    sign_convention: "positive_is_good"
+    period: "annual"
+    db_mapping:
+      - table: "financial_ratios"
+        column: "interest_coverage_ratio"
+    aliases_in_code:
+      - "interest_coverage"
+      - "interest_coverage_ratio"
+    validity_rules:
+      - "interest_expense > 0"
+      - "denominator != 0"
+    higher_is_better: true
+    notes: "interest_coverage = 5.0 means 5.0x. Measures ability to pay interest. < 1.5 is risky."
+
+  # ==============================================================================
+  # EFFICIENCY METRICS
+  # ==============================================================================
+
+  asset_turnover:
+    canonical_name: "Asset Turnover Ratio"
+    vietnamese_name: "Vòng quay tổng tài sản"
+    definition: "Revenue divided by Average Total Assets"
+    formula: "revenue / ((total_assets_t + total_assets_t-1) / 2)"
+    unit: "x"
+    sign_convention: "positive_is_good"
+    period: "annual"
+    db_mapping:
+      - table: "financial_ratios"
+        column: "asset_turnover"
+    aliases_in_code:
+      - "asset_turnover"
+    validity_rules:
+      - "total_assets > 0"
+      - "denominator != 0"
+    higher_is_better: true
+    notes: "asset_turnover = 1.5 means 1.5x. Measures how efficiently assets generate revenue."
+
+  inventory_turnover:
+    canonical_name: "Inventory Turnover Ratio"
+    vietnamese_name: "Vòng quay tồn kho"
+    definition: "Cost of Goods Sold divided by Average Inventory"
+    formula: "cost_of_goods_sold / ((inventory_t + inventory_t-1) / 2)"
+    unit: "x"
+    sign_convention: "positive_is_good"
+    period: "annual"
+    db_mapping:
+      - table: "financial_ratios"
+        column: "inventory_turnover"
+    aliases_in_code:
+      - "inventory_turnover"
+    validity_rules:
+      - "inventory > 0"
+      - "denominator != 0"
+    higher_is_better: true
+    notes: "inventory_turnover = 6.0 means 6.0x (inventory sold 6 times per year). Higher is generally better."
+
+  receivables_turnover:
+    canonical_name: "Receivables Turnover Ratio"
+    vietnamese_name: "Vòng quay khoản phải thu"
+    definition: "Revenue divided by Average Accounts Receivable"
+    formula: "revenue / ((accounts_receivable_t + accounts_receivable_t-1) / 2)"
+    unit: "x"
+    sign_convention: "positive_is_good"
+    period: "annual"
+    db_mapping:
+      - table: "financial_ratios"
+        column: "receivable_turnover"
+    aliases_in_code:
+      - "receivable_turnover"
+      - "receivables_turnover"
+    validity_rules:
+      - "accounts_receivable > 0"
+      - "denominator != 0"
+    higher_is_better: true
+    notes: "receivable_turnover = 8.0 means 8.0x. Measures how quickly company collects payments."
+
+  payable_turnover:
+    canonical_name: "Payables Turnover Ratio"
+    vietnamese_name: "Vòng quay khoản phải trả"
+    definition: "Cost of Goods Sold divided by Average Accounts Payable"
+    formula: "cost_of_goods_sold / ((accounts_payable_t + accounts_payable_t-1) / 2)"
+    unit: "x"
+    sign_convention: "positive_is_good"
+    period: "annual"
+    db_mapping:
+      - table: "financial_ratios"
+        column: "payable_turnover"
+    aliases_in_code:
+      - "payable_turnover"
+      - "payables_turnover"
+    validity_rules:
+      - "accounts_payable > 0"
+      - "denominator != 0"
+    higher_is_better: false
+    notes: "payable_turnover = 10.0 means 10.0x. Lower means company takes longer to pay suppliers (can be good for cash flow)."
+
+  dso:
+    canonical_name: "Days Sales Outstanding"
+    vietnamese_name: "Số ngày thu tiền"
+    definition: "Average number of days to collect payment from sales"
+    formula: "365 / receivable_turnover"
+    unit: "days"
+    sign_convention: "positive_is_bad"
+    period: "annual"
+    db_mapping:
+      - table: "financial_ratios"
+        column: "days_sales_outstanding"
+    aliases_in_code:
+      - "dso"
+      - "days_sales_outstanding"
+      - "receivable_days"
+    validity_rules:
+      - "receivable_turnover > 0"
+      - "denominator != 0"
+    higher_is_better: false
+    notes: "dso = 45 means 45 days. Lower is better. Measures collection efficiency."
+
+  dio:
+    canonical_name: "Days Inventory Outstanding"
+    vietnamese_name: "Số ngày tồn kho"
+    definition: "Average number of days to sell inventory"
+    formula: "365 / inventory_turnover"
+    unit: "days"
+    sign_convention: "positive_is_bad"
+    period: "annual"
+    db_mapping:
+      - table: "financial_ratios"
+        column: "days_inventory_outstanding"
+    aliases_in_code:
+      - "dio"
+      - "days_inventory_outstanding"
+      - "inventory_days"
+    validity_rules:
+      - "inventory_turnover > 0"
+      - "denominator != 0"
+    higher_is_better: false
+    notes: "dio = 60 means 60 days. Lower is generally better (industry-dependent)."
+
+  dpo:
+    canonical_name: "Days Payable Outstanding"
+    vietnamese_name: "Số ngày trả tiền"
+    definition: "Average number of days to pay suppliers"
+    formula: "365 / payable_turnover"
+    unit: "days"
+    sign_convention: "positive_is_good"
+    period: "annual"
+    db_mapping:
+      - table: "financial_ratios"
+        column: "days_payable_outstanding"
+    aliases_in_code:
+      - "dpo"
+      - "days_payable_outstanding"
+      - "payable_days"
+    validity_rules:
+      - "payable_turnover > 0"
+      - "denominator != 0"
+    higher_is_better: true
+    notes: "dpo = 45 means 45 days. Higher means longer payment terms (better for cash flow)."
+
+  ccc:
+    canonical_name: "Cash Conversion Cycle"
+    vietnamese_name: "Chu kỳ chuyển đổi tiền mặt"
+    definition: "Days to convert inventory and receivables to cash, minus payment period"
+    formula: "dso + dio - dpo"
+    unit: "days"
+    sign_convention: "negative_is_good"
+    period: "annual"
+    db_mapping:
+      - table: "financial_ratios"
+        column: "cash_conversion_cycle"
+    aliases_in_code:
+      - "ccc"
+      - "cash_conversion_cycle"
+    validity_rules:
+      - "dso IS NOT NULL"
+      - "dio IS NOT NULL"
+      - "dpo IS NOT NULL"
+    higher_is_better: false
+    notes: "ccc = 30 means 30 days. Lower is better. Negative CCC means suppliers finance operations (excellent)."
+
+  # ==============================================================================
+  # CASH FLOW METRICS
+  # ==============================================================================
+
+  ocf_to_ni:
+    canonical_name: "Operating Cash Flow to Net Income"
+    vietnamese_name: "Tỷ lệ dòng tiền từ HĐKD trên lợi nhuận ròng"
+    definition: "Operating Cash Flow divided by Net Income"
+    formula: "operating_cash_flow / net_income"
+    unit: "x"
+    sign_convention: "positive_is_good"
+    period: "annual"
+    db_mapping:
+      - table: "calculated"
+        column: "ocf_to_ni_ratio"
+    aliases_in_code:
+      - "ocf_to_ni"
+      - "ocf_to_ni_ratio"
+      - "operating_cash_flow_to_net_income"
+    validity_rules:
+      - "net_income > 0"
+      - "denominator != 0"
+    higher_is_better: true
+    notes: "ocf_to_ni = 1.2 means 1.2x. > 1.0 indicates high quality earnings (cash exceeds profit)."
+
+  fcf_yield:
+    canonical_name: "Free Cash Flow Yield"
+    vietnamese_name: "Tỷ suất dòng tiền tự do"
+    definition: "Free Cash Flow divided by Market Capitalization"
+    formula: "(operating_cash_flow - ABS(capital_expenditure)) / market_cap"
+    unit: "decimal"
+    sign_convention: "positive_is_good"
+    period: "annual"
+    db_mapping:
+      - table: "calculated"
+        column: "fcf_yield"
+    aliases_in_code:
+      - "fcf_yield"
+      - "free_cash_flow_yield"
+    validity_rules:
+      - "market_cap > 0"
+      - "denominator != 0"
+    higher_is_better: true
+    notes: "fcf_yield = 0.08 means 8%. Higher is better. Compares FCF to market value."
+
+  capex_to_sales:
+    canonical_name: "Capital Expenditure to Sales"
+    vietnamese_name: "Chi phí đầu tư trên doanh thu"
+    definition: "Absolute Capital Expenditure divided by Revenue"
+    formula: "ABS(capital_expenditure) / revenue"
+    unit: "decimal"
+    sign_convention: "positive_is_bad"
+    period: "annual"
+    db_mapping:
+      - table: "calculated"
+        column: "capex_to_sales"
+    aliases_in_code:
+      - "capex_to_sales"
+      - "capital_expenditure_to_sales"
+    validity_rules:
+      - "revenue > 0"
+      - "denominator != 0"
+    higher_is_better: false
+    notes: "capex_to_sales = 0.05 means 5%. Lower is better (less capital intensive). Industry-dependent."
+
+  # ==============================================================================
+  # VALUATION METRICS
+  # ==============================================================================
+
+  pe_ratio:
+    canonical_name: "Price-to-Earnings Ratio"
+    vietnamese_name: "P/E Ratio"
+    definition: "Market Price per Share divided by Earnings Per Share"
+    formula: "market_price / eps"
+    unit: "x"
+    sign_convention: "positive_is_context_dependent"
+    period: "annual"
+    db_mapping:
+      - table: "financial_ratios"
+        column: "price_to_earnings"
+    aliases_in_code:
+      - "pe_ratio"
+      - "price_to_earnings"
+    validity_rules:
+      - "eps > 0"
+      - "denominator != 0"
+    higher_is_better: false
+    notes: "pe_ratio = 15 means 15x. Lower can indicate undervaluation. Context-dependent (growth, industry)."
+
+  pb_ratio:
+    canonical_name: "Price-to-Book Ratio"
+    vietnamese_name: "P/B Ratio"
+    definition: "Market Price per Share divided by Book Value per Share"
+    formula: "market_price / (equity_total / shares_outstanding)"
+    unit: "x"
+    sign_convention: "positive_is_context_dependent"
+    period: "annual"
+    db_mapping:
+      - table: "financial_ratios"
+        column: "price_to_book"
+    aliases_in_code:
+      - "pb_ratio"
+      - "price_to_book"
+    validity_rules:
+      - "book_value_per_share > 0"
+      - "denominator != 0"
+    higher_is_better: false
+    notes: "pb_ratio = 1.5 means 1.5x. < 1.0 can indicate undervaluation. Industry-dependent."
+
+  ev_ebitda:
+    canonical_name: "Enterprise Value to EBITDA"
+    vietnamese_name: "EV/EBITDA"
+    definition: "Enterprise Value divided by EBITDA"
+    formula: "(market_cap + total_debt - cash) / ebitda"
+    unit: "x"
+    sign_convention: "positive_is_context_dependent"
+    period: "annual"
+    db_mapping:
+      - table: "financial_ratios"
+        column: "ev_to_ebitda"
+    aliases_in_code:
+      - "ev_ebitda"
+      - "ev_to_ebitda"
+    validity_rules:
+      - "ebitda > 0"
+      - "denominator != 0"
+    higher_is_better: false
+    notes: "ev_ebitda = 10 means 10x. Popular for M&A and capital-intensive industries. < 8x can be attractive."
+
+  ps_ratio:
+    canonical_name: "Price-to-Sales Ratio"
+    vietnamese_name: "P/S Ratio"
+    definition: "Market Capitalization divided by Revenue"
+    formula: "market_cap / revenue"
+    unit: "x"
+    sign_convention: "positive_is_context_dependent"
+    period: "annual"
+    db_mapping:
+      - table: "financial_ratios"
+        column: "price_to_sales"
+    aliases_in_code:
+      - "ps_ratio"
+      - "price_to_sales"
+    validity_rules:
+      - "revenue > 0"
+      - "denominator != 0"
+    higher_is_better: false
+    notes: "ps_ratio = 2.0 means 2.0x. Useful for unprofitable companies. Industry-dependent."
+
+  peg_ratio:
+    canonical_name: "Price/Earnings-to-Growth Ratio"
+    vietnamese_name: "PEG Ratio"
+    definition: "P/E Ratio divided by Earnings Growth Rate"
+    formula: "pe_ratio / earnings_growth_cagr"
+    unit: "x"
+    sign_convention: "lower_is_better"
+    period: "annual"
+    db_mapping:
+      - table: "calculated"
+        column: "peg_ratio"
+    aliases_in_code:
+      - "peg_ratio"
+      - "price_earnings_growth"
+    validity_rules:
+      - "earnings_growth_cagr > 0"
+      - "denominator != 0"
+    higher_is_better: false
+    notes: "peg_ratio = 1.0 means fairly valued. < 1.0 can indicate undervaluation relative to growth. > 2.0 can be overvalued."
+
+  # ==============================================================================
+  # GROWTH METRICS
+  # ==============================================================================
+
+  revenue_growth:
+    canonical_name: "Revenue Growth Rate"
+    vietnamese_name: "Tỷ lệ tăng trưởng doanh thu"
+    definition: "Percentage change in revenue from prior period"
+    formula: "(revenue_t - revenue_t-1) / revenue_t-1"
+    unit: "decimal"
+    sign_convention: "positive_is_good"
+    period: "annual"
+    db_mapping:
+      - table: "calculated"
+        column: "revenue_growth"
+    aliases_in_code:
+      - "revenue_growth"
+      - "sales_growth"
+    validity_rules:
+      - "revenue_t-1 > 0"
+      - "denominator != 0"
+    higher_is_better: true
+    notes: "revenue_growth = 0.15 means 15% growth. Positive indicates expansion."
+
+  earnings_growth:
+    canonical_name: "Earnings Growth Rate"
+    vietnamese_name: "Tỷ lệ tăng trưởng lợi nhuận"
+    definition: "Percentage change in net income from prior period"
+    formula: "(net_income_t - net_income_t-1) / net_income_t-1"
+    unit: "decimal"
+    sign_convention: "positive_is_good"
+    period: "annual"
+    db_mapping:
+      - table: "calculated"
+        column: "earnings_growth"
+    aliases_in_code:
+      - "earnings_growth"
+      - "net_income_growth"
+    validity_rules:
+      - "net_income_t-1 > 0"
+      - "denominator != 0"
+    higher_is_better: true
+    notes: "earnings_growth = 0.20 means 20% growth. Measures profit growth sustainability."
+
+  cagr_3y:
+    canonical_name: "3-Year Compound Annual Growth Rate"
+    vietnamese_name: "Tỷ lệ tăng trưởng kép 3 năm"
+    definition: "Compound annual growth rate over 3 years"
+    formula: "(end_value / start_value)^(1/3) - 1"
+    unit: "decimal"
+    sign_convention: "positive_is_good"
+    period: "3-year"
+    db_mapping:
+      - table: "calculated"
+        column: "cagr_3y"
+    aliases_in_code:
+      - "cagr_3y"
+      - "three_year_cagr"
+    validity_rules:
+      - "start_value > 0"
+      - "end_value > 0"
+      - "years >= 3"
+    higher_is_better: true
+    notes: "cagr_3y = 0.15 means 15% annualized growth over 3 years. Smooths volatility."
+
+  cagr_5y:
+    canonical_name: "5-Year Compound Annual Growth Rate"
+    vietnamese_name: "Tỷ lệ tăng trưởng kép 5 năm"
+    definition: "Compound annual growth rate over 5 years"
+    formula: "(end_value / start_value)^(1/5) - 1"
+    unit: "decimal"
+    sign_convention: "positive_is_good"
+    period: "5-year"
+    db_mapping:
+      - table: "calculated"
+        column: "cagr_5y"
+    aliases_in_code:
+      - "cagr_5y"
+      - "five_year_cagr"
+    validity_rules:
+      - "start_value > 0"
+      - "end_value > 0"
+      - "years >= 5"
+    higher_is_better: true
+    notes: "cagr_5y = 0.12 means 12% annualized growth over 5 years. Long-term growth trend."
+
+  # ==============================================================================
+  # RISK METRICS
+  # ==============================================================================
+
+  beta:
+    canonical_name: "Beta"
+    vietnamese_name: "Hệ số Beta"
+    definition: "Measure of stock volatility relative to market (VNINDEX)"
+    formula: "Covariance(stock_returns, market_returns) / Variance(market_returns)"
+    unit: "x"
+    sign_convention: "context_dependent"
+    period: "daily"
+    db_mapping:
+      - table: "calculated"
+        column: "beta"
+    aliases_in_code:
+      - "beta"
+      - "systematic_risk"
+    validity_rules:
+      - "market_variance > 0"
+      - "denominator != 0"
+      - "min_10_days_data"
+    higher_is_better: false
+    notes: "beta = 1.0 means same volatility as market. < 1.0 = defensive, > 1.0 = aggressive. Negative = inverse correlation."
+
+  volatility_30d:
+    canonical_name: "30-Day Volatility"
+    vietnamese_name: "Độ biến động 30 ngày"
+    definition: "Annualized standard deviation of daily returns over 30 days"
+    formula: "STD(daily_returns_30d) * SQRT(252)"
+    unit: "percent"
+    sign_convention: "lower_is_better"
+    period: "daily"
+    db_mapping:
+      - table: "calculated"
+        column: "volatility_30d"
+    aliases_in_code:
+      - "volatility_30d"
+      - "thirty_day_volatility"
+    validity_rules:
+      - "min_5_days_data"
+    higher_is_better: false
+    notes: "API 'value' is percentage points (25.0 = 25%). Also returns annualized_volatility as decimal."
+
+  volatility_90d:
+    canonical_name: "90-Day Volatility"
+    vietnamese_name: "Độ biến động 90 ngày"
+    definition: "Annualized standard deviation of daily returns over 90 days"
+    formula: "STD(daily_returns_90d) * SQRT(252)"
+    unit: "percent"
+    sign_convention: "lower_is_better"
+    period: "daily"
+    db_mapping:
+      - table: "calculated"
+        column: "volatility_90d"
+    aliases_in_code:
+      - "volatility_90d"
+      - "ninety_day_volatility"
+    validity_rules:
+      - "min_5_days_data"
+    higher_is_better: false
+    notes: "API 'value' is percentage points (30.0 = 30%). Also returns annualized_volatility as decimal."
+
+  volatility_1y:
+    canonical_name: "1-Year Volatility"
+    vietnamese_name: "Độ biến động 1 năm"
+    definition: "Annualized standard deviation of daily returns over ~252 trading days"
+    formula: "STD(daily_returns_252) * SQRT(252)"
+    unit: "percent"
+    sign_convention: "lower_is_better"
+    period: "daily"
+    db_mapping:
+      - table: "calculated"
+        column: "volatility_1y"
+    aliases_in_code:
+      - "volatility_1y"
+      - "one_year_volatility"
+    validity_rules:
+      - "min_5_days_data"
+    higher_is_better: false
+    notes: "Annualized volatility. If <252 trading days exist, uses available window but still annualizes."
+
+  var:
+    canonical_name: "Value at Risk (default 95%)"
+    vietnamese_name: "Giá trị rủi ro (mặc định 95%)"
+    definition: "Maximum expected loss at a confidence level over 1 day (historical VaR)"
+    formula: "VaR(conf) = -Q_{1-conf}(daily_log_returns)"
+    unit: "percent"
+    sign_convention: "lower_is_better"
+    period: "daily"
+    db_mapping:
+      - table: "calculated"
+        column: "var"
+    aliases_in_code:
+      - "var"
+      - "value_at_risk"
+    validity_rules:
+      - "min_20_days_data"
+    higher_is_better: false
+    notes: "API returns an object with value (requested conf; default 95%) plus fields var_95/var_99 (decimals) and amount approximations."
+
+  expected_shortfall:
+    canonical_name: "Expected Shortfall (default 95%)"
+    vietnamese_name: "Expected Shortfall / CVaR (mặc định 95%)"
+    definition: "Expected loss conditional on exceeding VaR threshold (historical ES/CVaR)"
+    formula: "ES(conf) = E[-R | R <= Q_{1-conf}(R)]"
+    unit: "percent"
+    sign_convention: "lower_is_better"
+    period: "daily"
+    db_mapping:
+      - table: "calculated"
+        column: "expected_shortfall"
+    aliases_in_code:
+      - "expected_shortfall"
+      - "cvar"
+      - "es"
+    validity_rules:
+      - "min_20_days_data"
+    higher_is_better: false
+    notes: "Tail-risk metric; complements VaR by averaging the tail beyond VaR."
+
+  sharpe_ratio:
+    canonical_name: "Sharpe Ratio"
+    vietnamese_name: "Hệ số Sharpe"
+    definition: "Risk-adjusted return (excess return per unit of volatility)"
+    formula: "(annualized_return - risk_free_rate) / annualized_volatility"
+    unit: "x"
+    sign_convention: "higher_is_better"
+    period: "daily"
+    db_mapping:
+      - table: "calculated"
+        column: "sharpe_ratio"
+    aliases_in_code:
+      - "sharpe_ratio"
+      - "risk_adjusted_return"
+    validity_rules:
+      - "volatility > 0"
+      - "denominator != 0"
+      - "min_20_days_data"
+    higher_is_better: true
+    notes: "sharpe_ratio = 1.5 means good risk-adjusted returns. > 2.0 = excellent, < 0.5 = poor."
+
+  sortino_ratio:
+    canonical_name: "Sortino Ratio"
+    vietnamese_name: "Hệ số Sortino"
+    definition: "Downside-risk-adjusted return (excess return per unit of downside deviation)"
+    formula: "(annualized_return - target_return) / annualized_downside_deviation"
+    unit: "x"
+    sign_convention: "higher_is_better"
+    period: "daily"
+    db_mapping:
+      - table: "calculated"
+        column: "sortino_ratio"
+    aliases_in_code:
+      - "sortino_ratio"
+    validity_rules:
+      - "downside_deviation > 0"
+      - "min_20_days_data"
+    higher_is_better: true
+    notes: "Sortino focuses on downside volatility only; often preferred when returns are skewed."
+
+  max_drawdown:
+    canonical_name: "Maximum Drawdown"
+    vietnamese_name: "Độ sụt giảm tối đa"
+    definition: "Maximum peak-to-trough decline in price"
+    formula: "(peak_price - trough_price) / peak_price"
+    unit: "percent"
+    sign_convention: "lower_is_better"
+    period: "daily"
+    db_mapping:
+      - table: "calculated"
+        column: "max_drawdown"
+    aliases_in_code:
+      - "max_drawdown"
+      - "mdd"
+      - "maximum_decline"
+    validity_rules:
+      - "min_2_days_data"
+      - "peak_price > 0"
+    higher_is_better: false
+    notes: "API 'value' is percentage points (20.0 = 20%). Also returns max_drawdown as decimal."
+
+  calmar_ratio:
+    canonical_name: "Calmar Ratio"
+    vietnamese_name: "Hệ số Calmar"
+    definition: "Annual return divided by maximum drawdown"
+    formula: "Calmar = Annualized Return / Max Drawdown"
+    unit: "x"
+    sign_convention: "higher_is_better"
+    period: "daily"
+    db_mapping:
+      - table: "calculated"
+        column: "calmar_ratio"
+    aliases_in_code:
+      - "calmar_ratio"
+    validity_rules:
+      - "max_drawdown > 0"
+      - "min_20_days_data"
+    higher_is_better: true
+    notes: "Long-horizon risk-adjusted metric; interpret with the analysis window length."
+
+  # ==============================================================================
+  # BALANCE SHEET METRICS (Raw VND)
+  # ==============================================================================
+
+  total_assets:
+    canonical_name: "Total Assets"
+    vietnamese_name: "Tổng tài sản"
+    definition: "Total assets = Current Assets + Non-Current Assets"
+    formula: "assets_current + non_current_assets"
+    unit: "VND"
+    sign_convention: "positive_is_good"
+    period: "annual"
+    db_mapping:
+      - table: "balance_sheet"
+        column: "total_assets"
+    aliases_in_code:
+      - "total_assets"
+    validity_rules:
+      - "total_assets >= 0"
+    higher_is_better: true
+    notes: "Total assets in raw VND. Divide by 1B for billions."
+
+  current_assets:
+    canonical_name: "Current Assets"
+    vietnamese_name: "Tài sản ngắn hạn"
+    definition: "Assets expected to be converted to cash within 1 year"
+    formula: "cash + accounts_receivable + inventory + other_current_assets"
+    unit: "VND"
+    sign_convention: "positive_is_good"
+    period: "annual"
+    db_mapping:
+      - table: "balance_sheet"
+        column: "assets_current"
+    aliases_in_code:
+      - "current_assets"
+      - "assets_current"
+    validity_rules:
+      - "assets_current >= 0"
+    higher_is_better: true
+    notes: "Current assets in raw VND. Includes cash, receivables, inventory."
+
+  total_liabilities:
+    canonical_name: "Total Liabilities"
+    vietnamese_name: "Tổng nợ phải trả"
+    definition: "Total liabilities = Current + Non-Current Liabilities"
+    formula: "liabilities_current + non_current_liabilities"
+    unit: "VND"
+    sign_convention: "lower_is_better"
+    period: "annual"
+    db_mapping:
+      - table: "balance_sheet"
+        column: "liabilities_total"
+    aliases_in_code:
+      - "total_liabilities"
+      - "liabilities_total"
+    validity_rules:
+      - "liabilities_total >= 0"
+    higher_is_better: false
+    notes: "Total liabilities in raw VND. CRITICAL: DB column is 'liabilities_total'"
+
+  current_liabilities:
+    canonical_name: "Current Liabilities"
+    vietnamese_name: "Nợ ngắn hạn"
+    definition: "Liabilities due within 1 year"
+    formula: "accounts_payable + short_term_debt + other_current_liabilities"
+    unit: "VND"
+    sign_convention: "lower_is_better"
+    period: "annual"
+    db_mapping:
+      - table: "balance_sheet"
+        column: "liabilities_current"
+    aliases_in_code:
+      - "current_liabilities"
+      - "liabilities_current"
+    validity_rules:
+      - "liabilities_current >= 0"
+    higher_is_better: false
+    notes: "Current liabilities in raw VND. CRITICAL: DB column is 'liabilities_current'"
+
+  total_equity:
+    canonical_name: "Total Equity"
+    vietnamese_name: "Vốn chủ sở hữu"
+    definition: "Shareholders' Equity = Assets - Liabilities"
+    formula: "share_capital + retained_earnings + other_equity"
+    unit: "VND"
+    sign_convention: "positive_is_good"
+    period: "annual"
+    db_mapping:
+      - table: "balance_sheet"
+        column: "equity_total"
+    aliases_in_code:
+      - "total_equity"
+      - "equity_total"
+    validity_rules:
+      - "equity_total > 0"
+    higher_is_better: true
+    notes: "Total equity in raw VND. CRITICAL: DB column is 'equity_total'"
+
+  # ==============================================================================
+  # INCOME STATEMENT METRICS (Raw VND)
+  # ==============================================================================
+
+  revenue:
+    canonical_name: "Revenue"
+    vietnamese_name: "Doanh thu thuần"
+    definition: "Total revenue from core operations"
+    formula: "gross_sales - returns - allowances - discounts"
+    unit: "VND"
+    sign_convention: "positive_is_good"
+    period: "annual"
+    db_mapping:
+      - table: "income_statement"
+        column: "revenue"
+    aliases_in_code:
+      - "revenue"
+      - "net_revenue"
+      - "total_revenue"
+      - "sales"
+    validity_rules:
+      - "revenue >= 0"
+    higher_is_better: true
+    notes: "Revenue in raw VND. Top-line figure."
+
+  net_income:
+    canonical_name: "Net Income"
+    vietnamese_name: "Lợi nhuận sau thuế"
+    definition: "Profit after all expenses and taxes"
+    formula: "revenue - cost_of_goods_sold - operating_expenses - interest - taxes"
+    unit: "VND"
+    sign_convention: "positive_is_good"
+    period: "annual"
+    db_mapping:
+      - table: "income_statement"
+        column: "net_profit"
+    aliases_in_code:
+      - "net_income"
+      - "net_profit"
+      - "profit_after_tax"
+    validity_rules:
+      - "net_income IS NOT NULL"
+    higher_is_better: true
+    notes: "Net income in raw VND. Bottom-line profit. CRITICAL: DB column is 'net_profit' or 'net_income'"
+
+  gross_profit:
+    canonical_name: "Gross Profit"
+    vietnamese_name: "Lợi nhuận gộp"
+    definition: "Revenue minus Cost of Goods Sold"
+    formula: "revenue - cost_of_goods_sold"
+    unit: "VND"
+    sign_convention: "positive_is_good"
+    period: "annual"
+    db_mapping:
+      - table: "income_statement"
+        column: "gross_profit"
+    aliases_in_code:
+      - "gross_profit"
+    validity_rules:
+      - "gross_profit IS NOT NULL"
+    higher_is_better: true
+    notes: "Gross profit in raw VND. Measures production efficiency."
+
+  operating_profit:
+    canonical_name: "Operating Profit"
+    vietnamese_name: "Lợi nhuận thuần từ HĐKD"
+    definition: "Gross Profit minus Operating Expenses"
+    formula: "gross_profit - operating_expenses"
+    unit: "VND"
+    sign_convention: "positive_is_good"
+    period: "annual"
+    db_mapping:
+      - table: "income_statement"
+        column: "operating_profit"
+    aliases_in_code:
+      - "operating_profit"
+      - "operating_income"
+      - "ebit"
+    validity_rules:
+      - "operating_profit IS NOT NULL"
+    higher_is_better: true
+    notes: "Operating profit in raw VND. EBIT proxy."
+
+  # ==============================================================================
+  # CASH FLOW METRICS (Raw VND)
+  # ==============================================================================
+
+  operating_cash_flow:
+    canonical_name: "Operating Cash Flow"
+    vietnamese_name: "Dòng tiền từ hoạt động kinh doanh"
+    definition: "Cash generated from core operations"
+    formula: "net_income + non_cash_expenses + changes_in_working_capital"
+    unit: "VND"
+    sign_convention: "positive_is_good"
+    period: "annual"
+    db_mapping:
+      - table: "cash_flow_statement"
+        column: "net_cash_from_operating_activities"
+    aliases_in_code:
+      - "operating_cash_flow"
+      - "ocf"
+    validity_rules:
+      - "operating_cash_flow IS NOT NULL"
+    higher_is_better: true
+    notes: "OCF in raw VND. Positive = cash inflow. CRITICAL: DB column is 'net_cash_from_operating_activities'"
+
+  capital_expenditure:
+    canonical_name: "Capital Expenditure"
+    vietnamese_name: "Chi phí mua sắm TSCĐ"
+    definition: "Cash spent on purchasing fixed assets"
+    formula: "purchase_of_ppe + purchase_of_intangibles"
+    unit: "VND"
+    sign_convention: "negative_is_outflow"
+    period: "annual"
+    db_mapping:
+      - table: "cash_flow_statement"
+        column: "purchase_purchase_fixed_assets"
+    aliases_in_code:
+      - "capital_expenditure"
+      - "capex"
+    validity_rules:
+      - "capital_expenditure IS NOT NULL"
+    higher_is_better: false
+    notes: "CapEx in raw VND. CRITICAL: Typically NEGATIVE in DB (cash outflow). Use ABS() in FCF calculation."
+
+  free_cash_flow:
+    canonical_name: "Free Cash Flow"
+    vietnamese_name: "Dòng tiền tự do"
+    definition: "Operating Cash Flow minus Capital Expenditures"
+    formula: "operating_cash_flow - ABS(capital_expenditure)"
+    unit: "VND"
+    sign_convention: "positive_is_good"
+    period: "annual"
+    db_mapping:
+      - table: "calculated"
+        column: "free_cash_flow"
+    aliases_in_code:
+      - "free_cash_flow"
+      - "fcf"
+    validity_rules:
+      - "operating_cash_flow IS NOT NULL"
+      - "capital_expenditure IS NOT NULL"
+    higher_is_better: true
+    notes: "FCF in raw VND. Measures cash available for shareholders/debt holders. CRITICAL: Always use ABS(capex)."
+
+critical_decisions:
+  unit_convention:
+    - "All ratios stored as DECIMAL (0.21 = 21%)"
+    - "UI multiplies by 100 for display"
+    - "Example: roe = 0.20 in DB, displays as '20%'"
+
+  sign_convention:
+    cash_flow:
+      - "Positive = cash inflow (source of cash)"
+      - "Negative = cash outflow (use of cash)"
+      - "Example: positive operating_cash_flow = cash generated from operations"
+
+    capex:
+      - "Typically NEGATIVE in database (purchase of assets = cash outflow)"
+      - "Example: capital_expenditure = -50,000,000,000 VND"
+      - "FCF formula: operating_cash_flow - ABS(capital_expenditure)"
+      - "NEVER use: operating_cash_flow + capital_expenditure"
+
+  db_column_mapping:
+    critical:
+      - "total_liabilities: DB column is 'liabilities_total'"
+      - "current_liabilities: DB column is 'liabilities_current'"
+      - "total_equity: DB column is 'equity_total'"
+      - "current_assets: DB column is 'asset_current'"
+      - "operating_cash_flow: DB column is 'net_cash_from_operating_activities'"
+      - "capital_expenditure: DB column is 'purchase_purchase_fixed_assets' (typo in DB schema)"
+
+  calculation_rules:
+    division:
+      - "Always check denominator != 0"
+      - "Return NULL for invalid calculations"
+      - "Use safe_divide() function from data_contract.py"
+
+    averaging:
+      - "For ratios using balance sheet items, use average: (value_t + value_t-1) / 2"
+      - "Example: ROE uses average equity, not just year-end equity"
+
+    null_handling:
+      - "All financial columns can be NULL (missing data)"
+      - "Always use get() with default values"
+      - "NULL != 0 (NULL means not reported, 0 means actual zero)"
+
+  period_handling:
+    yearly:
+      - "quarter IS NULL"
+      - "Annual (FY) data"
+
+    quarterly:
+      - "quarter BETWEEN 1 AND 4"
+      - "3-month data"
+
+  financial_ratios_period_semantics:
+    - "eps_vnd (quarterly rows) behaves like quarter EPS; sum(Q1..Q4) ≈ annual EPS."
+    - "price_to_earnings (quarterly rows) is a snapshot multiple provided by source and may use TTM/FY EPS."
+    - "Do not filter/validate quarterly P/E using quarterly eps_vnd unless you compute a TTM EPS proxy."
+
+ambiguities_documented:
+  - list:
+      - "operating_profit vs profit_before_tax for EBIT: Both can be used, prefer operating_profit"
+      - "net_profit vs net_income: Both refer to same field, use net_income in code for consistency"
+      - "payable_turnover higher_is_better: Lower is better for cash flow but may indicate weaker supplier terms"
+      - "pe_ratio/pb_ratio interpretation: Lower ratios can indicate undervaluation OR fundamental problems"
+      - "beta interpretation: Negative beta = inverse correlation to market (rare, requires context)"
+      - "CapEx sign: Can be positive in some data sources, always use ABS() for FCF calculation"
+
+maintenance_notes:
+  - "When adding new metrics: Update this YAML file first, then data_contract.py"
+  - "When modifying existing metrics: Check all usages via grep -r 'metric_name'"
+  - "Unit convention changes: Update UNIT_CONVENTIONS in data_contract.py"
+  - "DB column changes: Update COLUMN_ALIASES in data_contract.py"
+  - "This file is the SINGLE SOURCE OF TRUTH for metric definitions"
+
+version_history:
+  - version: "1.0.0"
+    date: "2026-02-15"
+    changes:
+      - "Initial version - 45+ metrics documented"
+      - "Added profitability, liquidity, leverage, efficiency metrics"
+      - "Added cash flow, valuation, growth, risk metrics"
+      - "Added balance sheet, income statement, cash flow metrics"
+      - "Documented critical conventions and ambiguities"

@@ -1,0 +1,362 @@
+[
+  {
+    "ticker":"VCB",
+    "company_name_en":"JOINT STOCK COMMERCIAL BANK FOR FOREIGN TRADE OF VIET NAM",
+    "sector":"Finance",
+    "index_code":"VNFIN",
+    "index_name":"VN Finance Index - Chỉ số tài chính",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"BID",
+    "company_name_en":"JOINT STOCK COMMERCIAL BANK FOR INVESTMENT AND DEVELOPMENT OF VIETNAM",
+    "sector":"Finance",
+    "index_code":"VNFIN",
+    "index_name":"VN Finance Index - Chỉ số tài chính",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"VPB",
+    "company_name_en":"VIETNAM PROSPERITY JOINT STOCK COMMERCIAL BANK",
+    "sector":"Finance",
+    "index_code":"VNFIN",
+    "index_name":"VN Finance Index - Chỉ số tài chính",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"TCB",
+    "company_name_en":"VIETNAM TECHNOLOGICAL AND COMMERCIA",
+    "sector":"Finance",
+    "index_code":"VNFIN",
+    "index_name":"VN Finance Index - Chỉ số tài chính",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"CTG",
+    "company_name_en":"VIET NAM JOINT STOCK COMMERCIAL BANK FOR INDUSTRY AND TRADE",
+    "sector":"Finance",
+    "index_code":"VNFIN",
+    "index_name":"VN Finance Index - Chỉ số tài chính",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"MBB",
+    "company_name_en":"MILITARY COMMERCIAL JOINT STOCK BANK",
+    "sector":"Finance",
+    "index_code":"VNFIN",
+    "index_name":"VN Finance Index - Chỉ số tài chính",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"ACB",
+    "company_name_en":"ASIA COMMERCIAL BANK",
+    "sector":"Finance",
+    "index_code":"VNFIN",
+    "index_name":"VN Finance Index - Chỉ số tài chính",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"LPB",
+    "company_name_en":"FORTUNE VIETNAME JSC BANK",
+    "sector":"Finance",
+    "index_code":"VNFIN",
+    "index_name":"VN Finance Index - Chỉ số tài chính",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"HDB",
+    "company_name_en":"HO CHI MINH CITY DEVELOPMENT JOINT STOCK COMMERCIAL BANK",
+    "sector":"Finance",
+    "index_code":"VNFIN",
+    "index_name":"VN Finance Index - Chỉ số tài chính",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"STB",
+    "company_name_en":"SAI GON THUONG TIN COMMERCIAL JOINT STOCK BANK",
+    "sector":"Finance",
+    "index_code":"VNFIN",
+    "index_name":"VN Finance Index - Chỉ số tài chính",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"SSI",
+    "company_name_en":"SAIGON SECURITIES INCORPORATION",
+    "sector":"Finance",
+    "index_code":"VNFIN",
+    "index_name":"VN Finance Index - Chỉ số tài chính",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"VIB",
+    "company_name_en":"VIETNAM INTL COMMERCIAL BANK JSC",
+    "sector":"Finance",
+    "index_code":"VNFIN",
+    "index_name":"VN Finance Index - Chỉ số tài chính",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"SHB",
+    "company_name_en":"SAIGON-HANOI COMMERCIAL JT-STOCKBK",
+    "sector":"Finance",
+    "index_code":"VNFIN",
+    "index_name":"VN Finance Index - Chỉ số tài chính",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"SSB",
+    "company_name_en":"SOUTHEAST ASIA COMMERCIAL JS BANK",
+    "sector":"Finance",
+    "index_code":"VNFIN",
+    "index_name":"VN Finance Index - Chỉ số tài chính",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"TPB",
+    "company_name_en":"TIEN PHONG COMMERCIAL JOINT STOCK BANK",
+    "sector":"Finance",
+    "index_code":"VNFIN",
+    "index_name":"VN Finance Index - Chỉ số tài chính",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"EIB",
+    "company_name_en":"VIETNAM EXPORT IMPORT COMMERCIAL JOINT STOCK BANK",
+    "sector":"Finance",
+    "index_code":"VNFIN",
+    "index_name":"VN Finance Index - Chỉ số tài chính",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"VIX",
+    "company_name_en":"VIX SECURITIES JSC",
+    "sector":"Finance",
+    "index_code":"VNFIN",
+    "index_name":"VN Finance Index - Chỉ số tài chính",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"MSB",
+    "company_name_en":"VIETNAM MARITIME COMMERCIAL JS BANK",
+    "sector":"Finance",
+    "index_code":"VNFIN",
+    "index_name":"VN Finance Index - Chỉ số tài chính",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"BVH",
+    "company_name_en":"BAO VIET HOLDINGS",
+    "sector":"Finance",
+    "index_code":"VNFIN",
+    "index_name":"VN Finance Index - Chỉ số tài chính",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"OCB",
+    "company_name_en":"ORIENT COMMERCIAL JOINT STOCK BANK",
+    "sector":"Finance",
+    "index_code":"VNFIN",
+    "index_name":"VN Finance Index - Chỉ số tài chính",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"VND",
+    "company_name_en":"VNDIRECT SECURITIES CORPORATION",
+    "sector":"Finance",
+    "index_code":"VNFIN",
+    "index_name":"VN Finance Index - Chỉ số tài chính",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"VCI",
+    "company_name_en":"VIET CAPITAL SECURITIES JOINT STOCK COMPANY",
+    "sector":"Finance",
+    "index_code":"VNFIN",
+    "index_name":"VN Finance Index - Chỉ số tài chính",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"NAB",
+    "company_name_en":"NAM A COMMERCIAL JSB",
+    "sector":"Finance",
+    "index_code":"VNFIN",
+    "index_name":"VN Finance Index - Chỉ số tài chính",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"HCM",
+    "company_name_en":"HO CHI MINH CITY SECURITIES CORPORATION",
+    "sector":"Finance",
+    "index_code":"VNFIN",
+    "index_name":"VN Finance Index - Chỉ số tài chính",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"FTS",
+    "company_name_en":"FPT SECURITIES JOINT STOCK COMPANY",
+    "sector":"Finance",
+    "index_code":"VNFIN",
+    "index_name":"VN Finance Index - Chỉ số tài chính",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"BSI",
+    "company_name_en":"BIDV SECURITIES JOINT STOCK COMPANY",
+    "sector":"Finance",
+    "index_code":"VNFIN",
+    "index_name":"VN Finance Index - Chỉ số tài chính",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"EVF",
+    "company_name_en":"EVN FINANCE JSC",
+    "sector":"Finance",
+    "index_code":"VNFIN",
+    "index_name":"VN Finance Index - Chỉ số tài chính",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"DSE",
+    "company_name_en":"DNSE SECURITIES JSC",
+    "sector":"Finance",
+    "index_code":"VNFIN",
+    "index_name":"VN Finance Index - Chỉ số tài chính",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"CTS",
+    "company_name_en":"VIETNAM BANK FOR INDUSTRY AND TRADE SECURITIES JOINT STOCK COMPANY",
+    "sector":"Finance",
+    "index_code":"VNFIN",
+    "index_name":"VN Finance Index - Chỉ số tài chính",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"VDS",
+    "company_name_en":"VIET DRAGON SECURITIES CORPORATION",
+    "sector":"Finance",
+    "index_code":"VNFIN",
+    "index_name":"VN Finance Index - Chỉ số tài chính",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"BIC",
+    "company_name_en":"BIDV INSURANCE CORPORATION",
+    "sector":"Finance",
+    "index_code":"VNFIN",
+    "index_name":"VN Finance Index - Chỉ số tài chính",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"ORS",
+    "company_name_en":"TIEN PHONG SECURITIES CORPORATION",
+    "sector":"Finance",
+    "index_code":"VNFIN",
+    "index_name":"VN Finance Index - Chỉ số tài chính",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"AGR",
+    "company_name_en":"AGRIBANK SECURITIES JOINT STOCK CORPORATION",
+    "sector":"Finance",
+    "index_code":"VNFIN",
+    "index_name":"VN Finance Index - Chỉ số tài chính",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"TVS",
+    "company_name_en":"THIEN VIET SECURITIES JOINT STOCK COMPANY",
+    "sector":"Finance",
+    "index_code":"VNFIN",
+    "index_name":"VN Finance Index - Chỉ số tài chính",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"MIG",
+    "company_name_en":"MILITARY INSURANCE CORPORATION",
+    "sector":"Finance",
+    "index_code":"VNFIN",
+    "index_name":"VN Finance Index - Chỉ số tài chính",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"BMI",
+    "company_name_en":"BAOMINH INSURANCE CORPORATION",
+    "sector":"Finance",
+    "index_code":"VNFIN",
+    "index_name":"VN Finance Index - Chỉ số tài chính",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"APA",
+    "company_name_en":"AN PHAT JOINT STOCK SECURITIES COMPANY",
+    "sector":"Finance",
+    "index_code":"VNFIN",
+    "index_name":"VN Finance Index - Chỉ số tài chính",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"FIT",
+    "company_name_en":"F.I.T GROUP JOINT STOCK COMPANY",
+    "sector":"Finance",
+    "index_code":"VNFIN",
+    "index_name":"VN Finance Index - Chỉ số tài chính",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"OGC",
+    "company_name_en":"OCEAN GROUP JOINT STOCK COMPANY",
+    "sector":"Finance",
+    "index_code":"VNFIN",
+    "index_name":"VN Finance Index - Chỉ số tài chính",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"TCI",
+    "company_name_en":"THANH CONG SECURITIES CO",
+    "sector":"Finance",
+    "index_code":"VNFIN",
+    "index_name":"VN Finance Index - Chỉ số tài chính",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  }
+]

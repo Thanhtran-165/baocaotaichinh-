@@ -1,0 +1,3418 @@
+{
+  "groups": {
+    "market": {
+      "label_vi": "Thị trường",
+      "note": "Quy mô/biến động giá/đầu vào định giá"
+    },
+    "valuation": {
+      "label_vi": "Định giá",
+      "note": "Bội số định giá (multiples)"
+    },
+    "profitability": {
+      "label_vi": "Sinh lời",
+      "note": "Biên lợi nhuận và ROE/ROA/ROIC"
+    },
+    "leverage": {
+      "label_vi": "Đòn bẩy",
+      "note": "Cấu trúc vốn và sức chịu nợ"
+    },
+    "liquidity": {
+      "label_vi": "Thanh khoản",
+      "note": "Khả năng thanh toán ngắn hạn"
+    },
+    "efficiency": {
+      "label_vi": "Hiệu quả vận hành",
+      "note": "Vòng quay và chu kỳ tiền mặt"
+    },
+    "payout": {
+      "label_vi": "Cổ tức",
+      "note": "Chính sách trả cổ tức"
+    },
+    "scale": {
+      "label_vi": "Quy mô (absolute)",
+      "note": "Số tuyệt đối (không phải ratio)"
+    },
+    "risk": {
+      "label_vi": "Rủi ro",
+      "note": "Độ nhạy thị trường"
+    },
+    "assets": {
+      "label_vi": "Tài sản",
+      "note": "Balance sheet assets"
+    },
+    "liabilities": {
+      "label_vi": "Nợ phải trả",
+      "note": "Balance sheet liabilities"
+    },
+    "equity": {
+      "label_vi": "Vốn chủ",
+      "note": "Balance sheet equity"
+    },
+    "income": {
+      "label_vi": "Thu nhập",
+      "note": "Income statement income"
+    },
+    "expense": {
+      "label_vi": "Chi phí",
+      "note": "Income statement expenses"
+    },
+    "profit": {
+      "label_vi": "Lợi nhuận",
+      "note": "Income statement profit lines"
+    },
+    "tax": {
+      "label_vi": "Thuế",
+      "note": "Income statement taxes"
+    },
+    "per_share": {
+      "label_vi": "Trên mỗi cổ phiếu",
+      "note": "Per-share items"
+    },
+    "growth": {
+      "label_vi": "Tăng trưởng",
+      "note": "Growth rates"
+    },
+    "cashflow_operating": {
+      "label_vi": "LCTT HĐKD",
+      "note": "Cash flow from operating activities"
+    },
+    "cashflow_investing": {
+      "label_vi": "LCTT Đầu tư",
+      "note": "Cash flow from investing activities"
+    },
+    "cashflow_financing": {
+      "label_vi": "LCTT Tài chính",
+      "note": "Cash flow from financing activities"
+    },
+    "cash": {
+      "label_vi": "Tiền",
+      "note": "Cash & cash equivalents"
+    },
+    "noncash_adjustment": {
+      "label_vi": "Điều chỉnh phi tiền",
+      "note": "Non-cash adjustments (cash flow)"
+    },
+    "working_capital": {
+      "label_vi": "Vốn lưu động",
+      "note": "Working capital changes (cash flow)"
+    }
+  },
+  "metrics": {
+    "financial_ratios": {
+      "asset_turnover": {
+        "id": "asset_turnover",
+        "group": "efficiency",
+        "label": "Asset Turnover",
+        "unit": "x",
+        "description": "Vòng quay tổng tài sản",
+        "statement": "financial_ratios",
+        "section": null
+      },
+      "beta": {
+        "id": "beta",
+        "group": "risk",
+        "label": "Beta",
+        "unit": "x",
+        "description": "Độ nhạy giá so với thị trường (beta)",
+        "statement": "financial_ratios",
+        "section": null
+      },
+      "bvps_vnd": {
+        "id": "bvps_vnd",
+        "group": "scale",
+        "label": "BVPS",
+        "unit": "VND",
+        "description": "Giá trị sổ sách trên mỗi cổ phiếu (BVPS, VND)",
+        "statement": "financial_ratios",
+        "section": null
+      },
+      "cash_conversion_cycle": {
+        "id": "cash_conversion_cycle",
+        "group": "efficiency",
+        "label": "CCC",
+        "unit": "days",
+        "description": "Chu kỳ chuyển đổi tiền mặt (Cash Conversion Cycle)",
+        "statement": "financial_ratios",
+        "section": null
+      },
+      "cash_ratio": {
+        "id": "cash_ratio",
+        "group": "liquidity",
+        "label": "Cash Ratio",
+        "unit": "x",
+        "description": "Khả năng thanh toán tiền mặt",
+        "statement": "financial_ratios",
+        "section": null
+      },
+      "current_ratio": {
+        "id": "current_ratio",
+        "group": "liquidity",
+        "label": "Current Ratio",
+        "unit": "x",
+        "description": "Khả năng thanh toán hiện thời",
+        "statement": "financial_ratios",
+        "section": null
+      },
+      "days_inventory_outstanding": {
+        "id": "days_inventory_outstanding",
+        "group": "efficiency",
+        "label": "DIO",
+        "unit": "days",
+        "description": "Số ngày tồn kho (Days Inventory Outstanding)",
+        "statement": "financial_ratios",
+        "section": null
+      },
+      "days_payable_outstanding": {
+        "id": "days_payable_outstanding",
+        "group": "efficiency",
+        "label": "DPO",
+        "unit": "days",
+        "description": "Số ngày phải trả (Days Payable Outstanding)",
+        "statement": "financial_ratios",
+        "section": null
+      },
+      "days_sales_outstanding": {
+        "id": "days_sales_outstanding",
+        "group": "efficiency",
+        "label": "DSO",
+        "unit": "days",
+        "description": "Số ngày thu tiền (Days Sales Outstanding)",
+        "statement": "financial_ratios",
+        "section": null
+      },
+      "debt_to_equity": {
+        "id": "debt_to_equity",
+        "group": "leverage",
+        "label": "Debt/Equity",
+        "unit": "x",
+        "description": "Nợ / Vốn chủ (D/E)",
+        "statement": "financial_ratios",
+        "section": null
+      },
+      "debt_to_equity_adjusted": {
+        "id": "debt_to_equity_adjusted",
+        "group": "leverage",
+        "label": "Debt/Equity (Adj.)",
+        "unit": "x",
+        "description": "Nợ / Vốn chủ (điều chỉnh)",
+        "statement": "financial_ratios",
+        "section": null
+      },
+      "dividend_payout_ratio": {
+        "id": "dividend_payout_ratio",
+        "group": "payout",
+        "label": "Dividend Payout",
+        "unit": "%",
+        "description": "Tỷ lệ chi trả cổ tức (%)",
+        "statement": "financial_ratios",
+        "section": null
+      },
+      "ebit_billions": {
+        "id": "ebit_billions",
+        "group": "scale",
+        "label": "EBIT",
+        "unit": "tỷ VND",
+        "description": "EBIT (tỷ VND) - số tuyệt đối",
+        "statement": "financial_ratios",
+        "section": null
+      },
+      "ebit_margin": {
+        "id": "ebit_margin",
+        "group": "profitability",
+        "label": "EBIT Margin",
+        "unit": "%",
+        "description": "Biên EBIT (%)",
+        "statement": "financial_ratios",
+        "section": null
+      },
+      "ebitda_billions": {
+        "id": "ebitda_billions",
+        "group": "scale",
+        "label": "EBITDA",
+        "unit": "tỷ VND",
+        "description": "EBITDA (tỷ VND) - số tuyệt đối",
+        "statement": "financial_ratios",
+        "section": null
+      },
+      "eps_vnd": {
+        "id": "eps_vnd",
+        "group": "scale",
+        "label": "EPS",
+        "unit": "VND",
+        "description": "Lợi nhuận trên mỗi cổ phiếu (EPS, VND)",
+        "statement": "financial_ratios",
+        "section": null
+      },
+      "equity_to_charter_capital": {
+        "id": "equity_to_charter_capital",
+        "group": "leverage",
+        "label": "Equity/Charter Capital",
+        "unit": "x",
+        "description": "Vốn chủ / Vốn điều lệ",
+        "statement": "financial_ratios",
+        "section": null
+      },
+      "ev_to_ebit": {
+        "id": "ev_to_ebit",
+        "group": "valuation",
+        "label": "EV/EBIT",
+        "unit": "x",
+        "description": "Giá trị doanh nghiệp / EBIT (EV/EBIT)",
+        "statement": "financial_ratios",
+        "section": null
+      },
+      "ev_to_ebitda": {
+        "id": "ev_to_ebitda",
+        "group": "valuation",
+        "label": "EV/EBITDA",
+        "unit": "x",
+        "description": "Giá trị doanh nghiệp / EBITDA (EV/EBITDA)",
+        "statement": "financial_ratios",
+        "section": null
+      },
+      "financial_leverage": {
+        "id": "financial_leverage",
+        "group": "leverage",
+        "label": "Financial Leverage",
+        "unit": "x",
+        "description": "Đòn bẩy tài chính (khái niệm tổng quát, tuỳ nguồn tính)",
+        "statement": "financial_ratios",
+        "section": null
+      },
+      "fixed_asset_turnover": {
+        "id": "fixed_asset_turnover",
+        "group": "efficiency",
+        "label": "Fixed Asset Turnover",
+        "unit": "x",
+        "description": "Vòng quay tài sản cố định",
+        "statement": "financial_ratios",
+        "section": null
+      },
+      "fixed_assets_to_equity": {
+        "id": "fixed_assets_to_equity",
+        "group": "leverage",
+        "label": "Fixed Assets/Equity",
+        "unit": "x",
+        "description": "TSCĐ / Vốn chủ",
+        "statement": "financial_ratios",
+        "section": null
+      },
+      "gross_margin": {
+        "id": "gross_margin",
+        "group": "profitability",
+        "label": "Gross Margin",
+        "unit": "%",
+        "description": "Biên lợi nhuận gộp (%)",
+        "statement": "financial_ratios",
+        "section": null
+      },
+      "interest_coverage_ratio": {
+        "id": "interest_coverage_ratio",
+        "group": "leverage",
+        "label": "Interest Coverage",
+        "unit": "x",
+        "description": "Khả năng chi trả lãi vay (EBIT/Interest)",
+        "statement": "financial_ratios",
+        "section": null
+      },
+      "inventory_turnover": {
+        "id": "inventory_turnover",
+        "group": "efficiency",
+        "label": "Inventory Turnover",
+        "unit": "x",
+        "description": "Vòng quay tồn kho",
+        "statement": "financial_ratios",
+        "section": null
+      },
+      "market_cap_billions": {
+        "id": "market_cap_billions",
+        "group": "market",
+        "label": "Market Cap",
+        "unit": "tỷ VND",
+        "description": "Vốn hoá thị trường (ước tính, đơn vị tỷ VND)",
+        "statement": "financial_ratios",
+        "section": null
+      },
+      "net_profit_margin": {
+        "id": "net_profit_margin",
+        "group": "profitability",
+        "label": "Net Margin",
+        "unit": "%",
+        "description": "Biên lợi nhuận ròng (%)",
+        "statement": "financial_ratios",
+        "section": null
+      },
+      "price_to_book": {
+        "id": "price_to_book",
+        "group": "valuation",
+        "label": "P/B",
+        "unit": "x",
+        "description": "Giá / Giá trị sổ sách (P/B)",
+        "statement": "financial_ratios",
+        "section": null
+      },
+      "price_to_cash_flow": {
+        "id": "price_to_cash_flow",
+        "group": "valuation",
+        "label": "P/CF",
+        "unit": "x",
+        "description": "Giá / Dòng tiền (P/CF)",
+        "statement": "financial_ratios",
+        "section": null
+      },
+      "price_to_earnings": {
+        "id": "price_to_earnings",
+        "group": "valuation",
+        "label": "P/E",
+        "unit": "x",
+        "description": "Giá / Lợi nhuận (P/E)",
+        "statement": "financial_ratios",
+        "section": null
+      },
+      "price_to_sales": {
+        "id": "price_to_sales",
+        "group": "valuation",
+        "label": "P/S",
+        "unit": "x",
+        "description": "Giá / Doanh thu (P/S)",
+        "statement": "financial_ratios",
+        "section": null
+      },
+      "quick_ratio": {
+        "id": "quick_ratio",
+        "group": "liquidity",
+        "label": "Quick Ratio",
+        "unit": "x",
+        "description": "Khả năng thanh toán nhanh",
+        "statement": "financial_ratios",
+        "section": null
+      },
+      "roa": {
+        "id": "roa",
+        "group": "profitability",
+        "label": "ROA",
+        "unit": "%",
+        "description": "Tỷ suất sinh lời trên tổng tài sản (ROA, %)",
+        "statement": "financial_ratios",
+        "section": null
+      },
+      "roe": {
+        "id": "roe",
+        "group": "profitability",
+        "label": "ROE",
+        "unit": "%",
+        "description": "Tỷ suất sinh lời trên vốn chủ (ROE, %)",
+        "statement": "financial_ratios",
+        "section": null
+      },
+      "roic": {
+        "id": "roic",
+        "group": "profitability",
+        "label": "ROIC",
+        "unit": "%",
+        "description": "Tỷ suất sinh lời trên vốn đầu tư (ROIC, %)",
+        "statement": "financial_ratios",
+        "section": null
+      },
+      "shares_outstanding_millions": {
+        "id": "shares_outstanding_millions",
+        "group": "market",
+        "label": "Shares Outstanding",
+        "unit": "triệu cp",
+        "description": "Số lượng cổ phiếu lưu hành (triệu cổ phiếu)",
+        "statement": "financial_ratios",
+        "section": null
+      }
+    },
+    "balance_sheet": {
+      "accounts_receivable": {
+        "id": "accounts_receivable",
+        "group": "assets",
+        "label": "Phải thu",
+        "unit": "VND",
+        "description": "Các khoản phải thu",
+        "statement": "balance_sheet",
+        "section": "assets_current"
+      },
+      "asset_current": {
+        "id": "asset_current",
+        "group": "assets",
+        "label": "Tài sản ngắn hạn",
+        "unit": "VND",
+        "description": "Tổng tài sản ngắn hạn",
+        "statement": "balance_sheet",
+        "section": "assets_current"
+      },
+      "asset_non_current": {
+        "id": "asset_non_current",
+        "group": "assets",
+        "label": "Tài sản dài hạn",
+        "unit": "VND",
+        "description": "Tổng tài sản dài hạn",
+        "statement": "balance_sheet",
+        "section": "assets_non_current"
+      },
+      "cash_and_equivalents": {
+        "id": "cash_and_equivalents",
+        "group": "assets",
+        "label": "Tiền & tương đương tiền",
+        "unit": "VND",
+        "description": "Tiền và các khoản tương đương tiền",
+        "statement": "balance_sheet",
+        "section": "assets_current"
+      },
+      "current_assets_other": {
+        "id": "current_assets_other",
+        "group": "assets",
+        "label": "Tài sản NH khác",
+        "unit": "VND",
+        "description": "Các tài sản ngắn hạn khác",
+        "statement": "balance_sheet",
+        "section": "assets_current"
+      },
+      "equity_other": {
+        "id": "equity_other",
+        "group": "equity",
+        "label": "Vốn CSH khác",
+        "unit": "VND",
+        "description": "Các khoản mục vốn chủ sở hữu khác",
+        "statement": "balance_sheet",
+        "section": "equity"
+      },
+      "equity_total": {
+        "id": "equity_total",
+        "group": "equity",
+        "label": "Vốn chủ sở hữu",
+        "unit": "VND",
+        "description": "Tổng vốn chủ sở hữu",
+        "statement": "balance_sheet",
+        "section": "equity"
+      },
+      "fixed_assets": {
+        "id": "fixed_assets",
+        "group": "assets",
+        "label": "Tài sản cố định",
+        "unit": "VND",
+        "description": "Giá trị tài sản cố định",
+        "statement": "balance_sheet",
+        "section": "assets_non_current"
+      },
+      "inventory": {
+        "id": "inventory",
+        "group": "assets",
+        "label": "Hàng tồn kho",
+        "unit": "VND",
+        "description": "Giá trị hàng tồn kho",
+        "statement": "balance_sheet",
+        "section": "assets_current"
+      },
+      "liabilities_current": {
+        "id": "liabilities_current",
+        "group": "liabilities",
+        "label": "Nợ ngắn hạn",
+        "unit": "VND",
+        "description": "Tổng nợ ngắn hạn",
+        "statement": "balance_sheet",
+        "section": "liabilities_current"
+      },
+      "liabilities_non_current": {
+        "id": "liabilities_non_current",
+        "group": "liabilities",
+        "label": "Nợ dài hạn",
+        "unit": "VND",
+        "description": "Tổng nợ dài hạn",
+        "statement": "balance_sheet",
+        "section": "liabilities_non_current"
+      },
+      "liabilities_total": {
+        "id": "liabilities_total",
+        "group": "liabilities",
+        "label": "Tổng nợ phải trả",
+        "unit": "VND",
+        "description": "Tổng nợ phải trả",
+        "statement": "balance_sheet",
+        "section": "total"
+      },
+      "long_term_investments": {
+        "id": "long_term_investments",
+        "group": "assets",
+        "label": "Đầu tư dài hạn",
+        "unit": "VND",
+        "description": "Các khoản đầu tư dài hạn",
+        "statement": "balance_sheet",
+        "section": "assets_non_current"
+      },
+      "long_term_receivables": {
+        "id": "long_term_receivables",
+        "group": "assets",
+        "label": "Phải thu dài hạn",
+        "unit": "VND",
+        "description": "Các khoản phải thu dài hạn",
+        "statement": "balance_sheet",
+        "section": "assets_non_current"
+      },
+      "non_current_assets_other": {
+        "id": "non_current_assets_other",
+        "group": "assets",
+        "label": "Tài sản DH khác",
+        "unit": "VND",
+        "description": "Các tài sản dài hạn khác",
+        "statement": "balance_sheet",
+        "section": "assets_non_current"
+      },
+      "retained_earnings": {
+        "id": "retained_earnings",
+        "group": "equity",
+        "label": "LN giữ lại",
+        "unit": "VND",
+        "description": "Lợi nhuận sau thuế chưa phân phối",
+        "statement": "balance_sheet",
+        "section": "equity"
+      },
+      "share_capital": {
+        "id": "share_capital",
+        "group": "equity",
+        "label": "Vốn góp",
+        "unit": "VND",
+        "description": "Vốn góp của chủ sở hữu (share capital)",
+        "statement": "balance_sheet",
+        "section": "equity"
+      },
+      "short_term_investments": {
+        "id": "short_term_investments",
+        "group": "assets",
+        "label": "Đầu tư ngắn hạn",
+        "unit": "VND",
+        "description": "Các khoản đầu tư tài chính ngắn hạn",
+        "statement": "balance_sheet",
+        "section": "assets_current"
+      },
+      "total_assets": {
+        "id": "total_assets",
+        "group": "assets",
+        "label": "Tổng tài sản",
+        "unit": "VND",
+        "description": "Tổng tài sản",
+        "statement": "balance_sheet",
+        "section": "total"
+      },
+      "total_equity_and_liabilities": {
+        "id": "total_equity_and_liabilities",
+        "group": "liabilities",
+        "label": "Tổng nguồn vốn",
+        "unit": "VND",
+        "description": "Tổng nợ phải trả và vốn chủ sở hữu",
+        "statement": "balance_sheet",
+        "section": "total"
+      }
+    },
+    "income_statement": {
+      "corporate_income_tax": {
+        "id": "corporate_income_tax",
+        "group": "tax",
+        "label": "Thuế TNDN hiện hành",
+        "unit": "VND",
+        "description": "Thuế thu nhập doanh nghiệp hiện hành",
+        "statement": "income_statement",
+        "section": "tax"
+      },
+      "cost_of_goods_sold": {
+        "id": "cost_of_goods_sold",
+        "group": "expense",
+        "label": "Giá vốn",
+        "unit": "VND",
+        "description": "Giá vốn hàng bán",
+        "statement": "income_statement",
+        "section": "cost"
+      },
+      "deferred_income_tax": {
+        "id": "deferred_income_tax",
+        "group": "tax",
+        "label": "Thuế TNDN hoãn lại",
+        "unit": "VND",
+        "description": "Thuế thu nhập doanh nghiệp hoãn lại",
+        "statement": "income_statement",
+        "section": "tax"
+      },
+      "eps": {
+        "id": "eps",
+        "group": "per_share",
+        "label": "EPS",
+        "unit": "VND",
+        "description": "Lợi nhuận trên mỗi cổ phiếu (EPS)",
+        "statement": "income_statement",
+        "section": "per_share"
+      },
+      "financial_expense": {
+        "id": "financial_expense",
+        "group": "expense",
+        "label": "Chi phí tài chính",
+        "unit": "VND",
+        "description": "Chi phí tài chính",
+        "statement": "income_statement",
+        "section": "expense"
+      },
+      "financial_income": {
+        "id": "financial_income",
+        "group": "income",
+        "label": "Doanh thu tài chính",
+        "unit": "VND",
+        "description": "Doanh thu hoạt động tài chính",
+        "statement": "income_statement",
+        "section": "income"
+      },
+      "gross_profit": {
+        "id": "gross_profit",
+        "group": "profit",
+        "label": "Lợi nhuận gộp",
+        "unit": "VND",
+        "description": "Lợi nhuận gộp",
+        "statement": "income_statement",
+        "section": "profit"
+      },
+      "minority_interest": {
+        "id": "minority_interest",
+        "group": "profit",
+        "label": "Lợi ích CĐTS",
+        "unit": "VND",
+        "description": "Lợi ích của cổ đông thiểu số",
+        "statement": "income_statement",
+        "section": "profit"
+      },
+      "net_financial_income": {
+        "id": "net_financial_income",
+        "group": "profit",
+        "label": "LN tài chính thuần",
+        "unit": "VND",
+        "description": "Thu nhập tài chính thuần",
+        "statement": "income_statement",
+        "section": "profit"
+      },
+      "net_profit": {
+        "id": "net_profit",
+        "group": "profit",
+        "label": "Lợi nhuận sau thuế",
+        "unit": "VND",
+        "description": "Lợi nhuận sau thuế",
+        "statement": "income_statement",
+        "section": "profit"
+      },
+      "net_profit_parent_company": {
+        "id": "net_profit_parent_company",
+        "group": "profit",
+        "label": "LN thuộc CĐ mẹ",
+        "unit": "VND",
+        "description": "Lợi nhuận thuộc về cổ đông công ty mẹ",
+        "statement": "income_statement",
+        "section": "profit"
+      },
+      "net_profit_parent_company_post": {
+        "id": "net_profit_parent_company_post",
+        "group": "profit",
+        "label": "LN thuộc CĐ mẹ (post)",
+        "unit": "VND",
+        "description": "Lợi nhuận thuộc về CĐ mẹ (biến thể theo nguồn)",
+        "statement": "income_statement",
+        "section": "profit"
+      },
+      "net_revenue": {
+        "id": "net_revenue",
+        "group": "income",
+        "label": "Doanh thu thuần",
+        "unit": "VND",
+        "description": "Doanh thu thuần",
+        "statement": "income_statement",
+        "section": "income"
+      },
+      "operating_expenses": {
+        "id": "operating_expenses",
+        "group": "expense",
+        "label": "Chi phí hoạt động",
+        "unit": "VND",
+        "description": "Chi phí bán hàng & QLDN (tuỳ nguồn)",
+        "statement": "income_statement",
+        "section": "expense"
+      },
+      "operating_profit": {
+        "id": "operating_profit",
+        "group": "profit",
+        "label": "Lợi nhuận hoạt động",
+        "unit": "VND",
+        "description": "Lợi nhuận từ hoạt động kinh doanh",
+        "statement": "income_statement",
+        "section": "profit"
+      },
+      "other_income": {
+        "id": "other_income",
+        "group": "income",
+        "label": "Thu nhập khác",
+        "unit": "VND",
+        "description": "Thu nhập khác",
+        "statement": "income_statement",
+        "section": "income"
+      },
+      "profit_before_tax": {
+        "id": "profit_before_tax",
+        "group": "profit",
+        "label": "Lợi nhuận trước thuế",
+        "unit": "VND",
+        "description": "Lợi nhuận trước thuế",
+        "statement": "income_statement",
+        "section": "profit"
+      },
+      "profit_growth": {
+        "id": "profit_growth",
+        "group": "growth",
+        "label": "Tăng trưởng lợi nhuận",
+        "unit": "%",
+        "description": "Tăng trưởng lợi nhuận (%)",
+        "statement": "income_statement",
+        "section": "growth"
+      },
+      "revenue": {
+        "id": "revenue",
+        "group": "income",
+        "label": "Doanh thu",
+        "unit": "VND",
+        "description": "Doanh thu (tổng)",
+        "statement": "income_statement",
+        "section": "income"
+      },
+      "revenue_growth": {
+        "id": "revenue_growth",
+        "group": "growth",
+        "label": "Tăng trưởng doanh thu",
+        "unit": "%",
+        "description": "Tăng trưởng doanh thu (%)",
+        "statement": "income_statement",
+        "section": "growth"
+      }
+    },
+    "cash_flow_statement": {
+      "cash_and_cash_equivalents_beginning": {
+        "id": "cash_and_cash_equivalents_beginning",
+        "group": "cash",
+        "label": "Tiền đầu kỳ",
+        "unit": "VND",
+        "description": "Tiền và tương đương tiền đầu kỳ",
+        "statement": "cash_flow_statement",
+        "section": "cash_position"
+      },
+      "cash_and_cash_equivalents_ending": {
+        "id": "cash_and_cash_equivalents_ending",
+        "group": "cash",
+        "label": "Tiền cuối kỳ",
+        "unit": "VND",
+        "description": "Tiền và tương đương tiền cuối kỳ",
+        "statement": "cash_flow_statement",
+        "section": "cash_position"
+      },
+      "corporate_income_tax_paid": {
+        "id": "corporate_income_tax_paid",
+        "group": "cashflow_operating",
+        "label": "Thuế TNDN đã nộp",
+        "unit": "VND",
+        "description": "Thuế TNDN đã nộp",
+        "statement": "cash_flow_statement",
+        "section": "operating_cash"
+      },
+      "depreciation_fixed_assets": {
+        "id": "depreciation_fixed_assets",
+        "group": "noncash_adjustment",
+        "label": "Khấu hao",
+        "unit": "VND",
+        "description": "Khấu hao tài sản cố định",
+        "statement": "cash_flow_statement",
+        "section": "operating_adjustments"
+      },
+      "dividends_and_profits_received": {
+        "id": "dividends_and_profits_received",
+        "group": "cashflow_investing",
+        "label": "Cổ tức & lợi nhuận nhận",
+        "unit": "VND",
+        "description": "Cổ tức và lợi nhuận được chia",
+        "statement": "cash_flow_statement",
+        "section": "investing"
+      },
+      "dividends_paid": {
+        "id": "dividends_paid",
+        "group": "cashflow_financing",
+        "label": "Cổ tức đã trả",
+        "unit": "VND",
+        "description": "Cổ tức đã trả",
+        "statement": "cash_flow_statement",
+        "section": "financing"
+      },
+      "increase_decrease_inventory": {
+        "id": "increase_decrease_inventory",
+        "group": "working_capital",
+        "label": "± Tồn kho",
+        "unit": "VND",
+        "description": "Tăng/giảm hàng tồn kho",
+        "statement": "cash_flow_statement",
+        "section": "working_capital"
+      },
+      "increase_decrease_payables": {
+        "id": "increase_decrease_payables",
+        "group": "working_capital",
+        "label": "± Phải trả",
+        "unit": "VND",
+        "description": "Tăng/giảm các khoản phải trả",
+        "statement": "cash_flow_statement",
+        "section": "working_capital"
+      },
+      "increase_decrease_prepaid_expenses": {
+        "id": "increase_decrease_prepaid_expenses",
+        "group": "working_capital",
+        "label": "± Trả trước",
+        "unit": "VND",
+        "description": "Tăng/giảm chi phí trả trước",
+        "statement": "cash_flow_statement",
+        "section": "working_capital"
+      },
+      "increase_decrease_receivables": {
+        "id": "increase_decrease_receivables",
+        "group": "working_capital",
+        "label": "± Phải thu",
+        "unit": "VND",
+        "description": "Tăng/giảm các khoản phải thu",
+        "statement": "cash_flow_statement",
+        "section": "working_capital"
+      },
+      "increase_share_capital_contribution_equity": {
+        "id": "increase_share_capital_contribution_equity",
+        "group": "cashflow_financing",
+        "label": "Tăng vốn góp",
+        "unit": "VND",
+        "description": "Tiền thu từ phát hành cổ phiếu/nhận góp vốn",
+        "statement": "cash_flow_statement",
+        "section": "financing"
+      },
+      "interest_and_dividend_income": {
+        "id": "interest_and_dividend_income",
+        "group": "noncash_adjustment",
+        "label": "Thu lãi & cổ tức",
+        "unit": "VND",
+        "description": "Thu nhập lãi và cổ tức",
+        "statement": "cash_flow_statement",
+        "section": "operating_adjustments"
+      },
+      "interest_expense_paid": {
+        "id": "interest_expense_paid",
+        "group": "cashflow_operating",
+        "label": "Chi lãi vay",
+        "unit": "VND",
+        "description": "Tiền lãi vay đã trả",
+        "statement": "cash_flow_statement",
+        "section": "operating_cash"
+      },
+      "interest_income": {
+        "id": "interest_income",
+        "group": "noncash_adjustment",
+        "label": "Thu nhập lãi",
+        "unit": "VND",
+        "description": "Thu nhập lãi (theo nguồn)",
+        "statement": "cash_flow_statement",
+        "section": "operating_adjustments"
+      },
+      "investments_other_companies": {
+        "id": "investments_other_companies",
+        "group": "cashflow_investing",
+        "label": "Đầu tư đơn vị khác",
+        "unit": "VND",
+        "description": "Tiền chi đầu tư vào đơn vị khác",
+        "statement": "cash_flow_statement",
+        "section": "investing"
+      },
+      "lease_principal_payments": {
+        "id": "lease_principal_payments",
+        "group": "cashflow_financing",
+        "label": "Trả nợ thuê tài chính",
+        "unit": "VND",
+        "description": "Tiền trả nợ gốc thuê tài chính",
+        "statement": "cash_flow_statement",
+        "section": "financing"
+      },
+      "loans_other_collections": {
+        "id": "loans_other_collections",
+        "group": "cashflow_investing",
+        "label": "Thu hồi cho vay/thu khác",
+        "unit": "VND",
+        "description": "Thu hồi cho vay và các khoản thu khác",
+        "statement": "cash_flow_statement",
+        "section": "investing"
+      },
+      "net_cash_flow_from_operating_activities_before_working_capital": {
+        "id": "net_cash_flow_from_operating_activities_before_working_capital",
+        "group": "cashflow_operating",
+        "label": "LCTT HĐKD trước VLĐ",
+        "unit": "VND",
+        "description": "Dòng tiền từ HĐKD trước biến động vốn lưu động",
+        "statement": "cash_flow_statement",
+        "section": "operating_subtotal"
+      },
+      "net_cash_flow_period": {
+        "id": "net_cash_flow_period",
+        "group": "cash",
+        "label": "Lưu chuyển tiền thuần",
+        "unit": "VND",
+        "description": "Lưu chuyển tiền thuần trong kỳ",
+        "statement": "cash_flow_statement",
+        "section": "net"
+      },
+      "net_cash_from_financing_activities": {
+        "id": "net_cash_from_financing_activities",
+        "group": "cashflow_financing",
+        "label": "LCTT thuần từ TC",
+        "unit": "VND",
+        "description": "Dòng tiền thuần từ hoạt động tài chính",
+        "statement": "cash_flow_statement",
+        "section": "financing_total"
+      },
+      "net_cash_from_investing_activities": {
+        "id": "net_cash_from_investing_activities",
+        "group": "cashflow_investing",
+        "label": "LCTT thuần từ ĐT",
+        "unit": "VND",
+        "description": "Dòng tiền thuần từ hoạt động đầu tư",
+        "statement": "cash_flow_statement",
+        "section": "investing_total"
+      },
+      "net_cash_from_operating_activities": {
+        "id": "net_cash_from_operating_activities",
+        "group": "cashflow_operating",
+        "label": "LCTT thuần từ HĐKD",
+        "unit": "VND",
+        "description": "Dòng tiền thuần từ HĐKD",
+        "statement": "cash_flow_statement",
+        "section": "operating_total"
+      },
+      "other_cash_from_financing_activities": {
+        "id": "other_cash_from_financing_activities",
+        "group": "cashflow_financing",
+        "label": "Thu/chi khác TC",
+        "unit": "VND",
+        "description": "Các khoản thu/chi khác từ HĐ tài chính",
+        "statement": "cash_flow_statement",
+        "section": "financing"
+      },
+      "other_cash_from_operating_activities": {
+        "id": "other_cash_from_operating_activities",
+        "group": "cashflow_operating",
+        "label": "Thu khác HĐKD",
+        "unit": "VND",
+        "description": "Các khoản thu khác từ HĐKD",
+        "statement": "cash_flow_statement",
+        "section": "operating_cash"
+      },
+      "other_cash_paid_for_operating_activities": {
+        "id": "other_cash_paid_for_operating_activities",
+        "group": "cashflow_operating",
+        "label": "Chi khác HĐKD",
+        "unit": "VND",
+        "description": "Các khoản chi khác cho HĐKD",
+        "statement": "cash_flow_statement",
+        "section": "operating_cash"
+      },
+      "payment_for_capital_contribution_buyback_shares": {
+        "id": "payment_for_capital_contribution_buyback_shares",
+        "group": "cashflow_financing",
+        "label": "Chi góp vốn/mua lại CP",
+        "unit": "VND",
+        "description": "Tiền chi góp vốn hoặc mua lại cổ phiếu",
+        "statement": "cash_flow_statement",
+        "section": "financing"
+      },
+      "proceeds_from_borrowings": {
+        "id": "proceeds_from_borrowings",
+        "group": "cashflow_financing",
+        "label": "Thu từ đi vay",
+        "unit": "VND",
+        "description": "Tiền thu từ đi vay",
+        "statement": "cash_flow_statement",
+        "section": "financing"
+      },
+      "proceeds_from_disposal_fixed_assets": {
+        "id": "proceeds_from_disposal_fixed_assets",
+        "group": "cashflow_investing",
+        "label": "Thanh lý TSCĐ",
+        "unit": "VND",
+        "description": "Tiền thu từ thanh lý/nhượng bán TSCĐ",
+        "statement": "cash_flow_statement",
+        "section": "investing"
+      },
+      "proceeds_from_sale_investments_other_companies": {
+        "id": "proceeds_from_sale_investments_other_companies",
+        "group": "cashflow_investing",
+        "label": "Thu từ bán đầu tư",
+        "unit": "VND",
+        "description": "Tiền thu từ bán/thu hồi đầu tư vào đơn vị khác",
+        "statement": "cash_flow_statement",
+        "section": "investing"
+      },
+      "profit_before_tax": {
+        "id": "profit_before_tax",
+        "group": "profit",
+        "label": "LNTT",
+        "unit": "VND",
+        "description": "Lợi nhuận trước thuế (base)",
+        "statement": "cash_flow_statement",
+        "section": "operating_base"
+      },
+      "profit_loss_from_disposal_fixed_assets": {
+        "id": "profit_loss_from_disposal_fixed_assets",
+        "group": "noncash_adjustment",
+        "label": "Lãi/lỗ thanh lý TSCĐ",
+        "unit": "VND",
+        "description": "Lãi/lỗ từ thanh lý TSCĐ",
+        "statement": "cash_flow_statement",
+        "section": "operating_adjustments"
+      },
+      "profit_loss_investment_activities": {
+        "id": "profit_loss_investment_activities",
+        "group": "noncash_adjustment",
+        "label": "Lãi/lỗ đầu tư",
+        "unit": "VND",
+        "description": "Lãi/lỗ từ hoạt động đầu tư",
+        "statement": "cash_flow_statement",
+        "section": "operating_adjustments"
+      },
+      "provision_credit_loss_real_estate": {
+        "id": "provision_credit_loss_real_estate",
+        "group": "noncash_adjustment",
+        "label": "Dự phòng/chi phí tín dụng/BĐS",
+        "unit": "VND",
+        "description": "Dự phòng (tên trường theo nguồn)",
+        "statement": "cash_flow_statement",
+        "section": "operating_adjustments"
+      },
+      "purchase_purchase_fixed_assets": {
+        "id": "purchase_purchase_fixed_assets",
+        "group": "cashflow_investing",
+        "label": "Mua sắm TSCĐ",
+        "unit": "VND",
+        "description": "Tiền chi mua sắm/xd TSCĐ",
+        "statement": "cash_flow_statement",
+        "section": "investing"
+      },
+      "repayments_of_borrowings": {
+        "id": "repayments_of_borrowings",
+        "group": "cashflow_financing",
+        "label": "Trả nợ vay",
+        "unit": "VND",
+        "description": "Tiền trả nợ gốc vay",
+        "statement": "cash_flow_statement",
+        "section": "financing"
+      }
+    }
+  },
+  "financial_ratios": {
+    "metadata_columns": [
+      "created_at",
+      "data_json",
+      "id",
+      "period",
+      "quarter",
+      "source",
+      "symbol",
+      "updated_at",
+      "year"
+    ],
+    "db_columns": [
+      "id",
+      "symbol",
+      "period",
+      "year",
+      "quarter",
+      "price_to_book",
+      "market_cap_billions",
+      "shares_outstanding_millions",
+      "price_to_earnings",
+      "price_to_sales",
+      "price_to_cash_flow",
+      "eps_vnd",
+      "bvps_vnd",
+      "ev_to_ebitda",
+      "debt_to_equity",
+      "debt_to_equity_adjusted",
+      "fixed_assets_to_equity",
+      "equity_to_charter_capital",
+      "asset_turnover",
+      "fixed_asset_turnover",
+      "days_sales_outstanding",
+      "days_inventory_outstanding",
+      "days_payable_outstanding",
+      "cash_conversion_cycle",
+      "inventory_turnover",
+      "ebit_margin",
+      "gross_margin",
+      "net_profit_margin",
+      "roe",
+      "roic",
+      "roa",
+      "ebitda_billions",
+      "ebit_billions",
+      "dividend_payout_ratio",
+      "current_ratio",
+      "quick_ratio",
+      "cash_ratio",
+      "interest_coverage_ratio",
+      "financial_leverage",
+      "beta",
+      "ev_to_ebit",
+      "data_json",
+      "source",
+      "created_at",
+      "updated_at"
+    ],
+    "metric_columns": [
+      "price_to_book",
+      "market_cap_billions",
+      "shares_outstanding_millions",
+      "price_to_earnings",
+      "price_to_sales",
+      "price_to_cash_flow",
+      "eps_vnd",
+      "bvps_vnd",
+      "ev_to_ebitda",
+      "debt_to_equity",
+      "debt_to_equity_adjusted",
+      "fixed_assets_to_equity",
+      "equity_to_charter_capital",
+      "asset_turnover",
+      "fixed_asset_turnover",
+      "days_sales_outstanding",
+      "days_inventory_outstanding",
+      "days_payable_outstanding",
+      "cash_conversion_cycle",
+      "inventory_turnover",
+      "ebit_margin",
+      "gross_margin",
+      "net_profit_margin",
+      "roe",
+      "roic",
+      "roa",
+      "ebitda_billions",
+      "ebit_billions",
+      "dividend_payout_ratio",
+      "current_ratio",
+      "quick_ratio",
+      "cash_ratio",
+      "interest_coverage_ratio",
+      "financial_leverage",
+      "beta",
+      "ev_to_ebit"
+    ],
+    "column_map": [
+      {
+        "column": "price_to_book",
+        "id": "price_to_book",
+        "group": "valuation",
+        "label": "P/B",
+        "unit": "x",
+        "description": "Giá / Giá trị sổ sách (P/B)"
+      },
+      {
+        "column": "market_cap_billions",
+        "id": "market_cap_billions",
+        "group": "market",
+        "label": "Market Cap",
+        "unit": "tỷ VND",
+        "description": "Vốn hoá thị trường (ước tính, đơn vị tỷ VND)"
+      },
+      {
+        "column": "shares_outstanding_millions",
+        "id": "shares_outstanding_millions",
+        "group": "market",
+        "label": "Shares Outstanding",
+        "unit": "triệu cp",
+        "description": "Số lượng cổ phiếu lưu hành (triệu cổ phiếu)"
+      },
+      {
+        "column": "price_to_earnings",
+        "id": "price_to_earnings",
+        "group": "valuation",
+        "label": "P/E",
+        "unit": "x",
+        "description": "Giá / Lợi nhuận (P/E)"
+      },
+      {
+        "column": "price_to_sales",
+        "id": "price_to_sales",
+        "group": "valuation",
+        "label": "P/S",
+        "unit": "x",
+        "description": "Giá / Doanh thu (P/S)"
+      },
+      {
+        "column": "price_to_cash_flow",
+        "id": "price_to_cash_flow",
+        "group": "valuation",
+        "label": "P/CF",
+        "unit": "x",
+        "description": "Giá / Dòng tiền (P/CF)"
+      },
+      {
+        "column": "eps_vnd",
+        "id": "eps_vnd",
+        "group": "scale",
+        "label": "EPS",
+        "unit": "VND",
+        "description": "Lợi nhuận trên mỗi cổ phiếu (EPS, VND)"
+      },
+      {
+        "column": "bvps_vnd",
+        "id": "bvps_vnd",
+        "group": "scale",
+        "label": "BVPS",
+        "unit": "VND",
+        "description": "Giá trị sổ sách trên mỗi cổ phiếu (BVPS, VND)"
+      },
+      {
+        "column": "ev_to_ebitda",
+        "id": "ev_to_ebitda",
+        "group": "valuation",
+        "label": "EV/EBITDA",
+        "unit": "x",
+        "description": "Giá trị doanh nghiệp / EBITDA (EV/EBITDA)"
+      },
+      {
+        "column": "debt_to_equity",
+        "id": "debt_to_equity",
+        "group": "leverage",
+        "label": "Debt/Equity",
+        "unit": "x",
+        "description": "Nợ / Vốn chủ (D/E)"
+      },
+      {
+        "column": "debt_to_equity_adjusted",
+        "id": "debt_to_equity_adjusted",
+        "group": "leverage",
+        "label": "Debt/Equity (Adj.)",
+        "unit": "x",
+        "description": "Nợ / Vốn chủ (điều chỉnh)"
+      },
+      {
+        "column": "fixed_assets_to_equity",
+        "id": "fixed_assets_to_equity",
+        "group": "leverage",
+        "label": "Fixed Assets/Equity",
+        "unit": "x",
+        "description": "TSCĐ / Vốn chủ"
+      },
+      {
+        "column": "equity_to_charter_capital",
+        "id": "equity_to_charter_capital",
+        "group": "leverage",
+        "label": "Equity/Charter Capital",
+        "unit": "x",
+        "description": "Vốn chủ / Vốn điều lệ"
+      },
+      {
+        "column": "asset_turnover",
+        "id": "asset_turnover",
+        "group": "efficiency",
+        "label": "Asset Turnover",
+        "unit": "x",
+        "description": "Vòng quay tổng tài sản"
+      },
+      {
+        "column": "fixed_asset_turnover",
+        "id": "fixed_asset_turnover",
+        "group": "efficiency",
+        "label": "Fixed Asset Turnover",
+        "unit": "x",
+        "description": "Vòng quay tài sản cố định"
+      },
+      {
+        "column": "days_sales_outstanding",
+        "id": "days_sales_outstanding",
+        "group": "efficiency",
+        "label": "DSO",
+        "unit": "days",
+        "description": "Số ngày thu tiền (Days Sales Outstanding)"
+      },
+      {
+        "column": "days_inventory_outstanding",
+        "id": "days_inventory_outstanding",
+        "group": "efficiency",
+        "label": "DIO",
+        "unit": "days",
+        "description": "Số ngày tồn kho (Days Inventory Outstanding)"
+      },
+      {
+        "column": "days_payable_outstanding",
+        "id": "days_payable_outstanding",
+        "group": "efficiency",
+        "label": "DPO",
+        "unit": "days",
+        "description": "Số ngày phải trả (Days Payable Outstanding)"
+      },
+      {
+        "column": "cash_conversion_cycle",
+        "id": "cash_conversion_cycle",
+        "group": "efficiency",
+        "label": "CCC",
+        "unit": "days",
+        "description": "Chu kỳ chuyển đổi tiền mặt (Cash Conversion Cycle)"
+      },
+      {
+        "column": "inventory_turnover",
+        "id": "inventory_turnover",
+        "group": "efficiency",
+        "label": "Inventory Turnover",
+        "unit": "x",
+        "description": "Vòng quay tồn kho"
+      },
+      {
+        "column": "ebit_margin",
+        "id": "ebit_margin",
+        "group": "profitability",
+        "label": "EBIT Margin",
+        "unit": "%",
+        "description": "Biên EBIT (%)"
+      },
+      {
+        "column": "gross_margin",
+        "id": "gross_margin",
+        "group": "profitability",
+        "label": "Gross Margin",
+        "unit": "%",
+        "description": "Biên lợi nhuận gộp (%)"
+      },
+      {
+        "column": "net_profit_margin",
+        "id": "net_profit_margin",
+        "group": "profitability",
+        "label": "Net Margin",
+        "unit": "%",
+        "description": "Biên lợi nhuận ròng (%)"
+      },
+      {
+        "column": "roe",
+        "id": "roe",
+        "group": "profitability",
+        "label": "ROE",
+        "unit": "%",
+        "description": "Tỷ suất sinh lời trên vốn chủ (ROE, %)"
+      },
+      {
+        "column": "roic",
+        "id": "roic",
+        "group": "profitability",
+        "label": "ROIC",
+        "unit": "%",
+        "description": "Tỷ suất sinh lời trên vốn đầu tư (ROIC, %)"
+      },
+      {
+        "column": "roa",
+        "id": "roa",
+        "group": "profitability",
+        "label": "ROA",
+        "unit": "%",
+        "description": "Tỷ suất sinh lời trên tổng tài sản (ROA, %)"
+      },
+      {
+        "column": "ebitda_billions",
+        "id": "ebitda_billions",
+        "group": "scale",
+        "label": "EBITDA",
+        "unit": "tỷ VND",
+        "description": "EBITDA (tỷ VND) - số tuyệt đối"
+      },
+      {
+        "column": "ebit_billions",
+        "id": "ebit_billions",
+        "group": "scale",
+        "label": "EBIT",
+        "unit": "tỷ VND",
+        "description": "EBIT (tỷ VND) - số tuyệt đối"
+      },
+      {
+        "column": "dividend_payout_ratio",
+        "id": "dividend_payout_ratio",
+        "group": "payout",
+        "label": "Dividend Payout",
+        "unit": "%",
+        "description": "Tỷ lệ chi trả cổ tức (%)"
+      },
+      {
+        "column": "current_ratio",
+        "id": "current_ratio",
+        "group": "liquidity",
+        "label": "Current Ratio",
+        "unit": "x",
+        "description": "Khả năng thanh toán hiện thời"
+      },
+      {
+        "column": "quick_ratio",
+        "id": "quick_ratio",
+        "group": "liquidity",
+        "label": "Quick Ratio",
+        "unit": "x",
+        "description": "Khả năng thanh toán nhanh"
+      },
+      {
+        "column": "cash_ratio",
+        "id": "cash_ratio",
+        "group": "liquidity",
+        "label": "Cash Ratio",
+        "unit": "x",
+        "description": "Khả năng thanh toán tiền mặt"
+      },
+      {
+        "column": "interest_coverage_ratio",
+        "id": "interest_coverage_ratio",
+        "group": "leverage",
+        "label": "Interest Coverage",
+        "unit": "x",
+        "description": "Khả năng chi trả lãi vay (EBIT/Interest)"
+      },
+      {
+        "column": "financial_leverage",
+        "id": "financial_leverage",
+        "group": "leverage",
+        "label": "Financial Leverage",
+        "unit": "x",
+        "description": "Đòn bẩy tài chính (khái niệm tổng quát, tuỳ nguồn tính)"
+      },
+      {
+        "column": "beta",
+        "id": "beta",
+        "group": "risk",
+        "label": "Beta",
+        "unit": "x",
+        "description": "Độ nhạy giá so với thị trường (beta)"
+      },
+      {
+        "column": "ev_to_ebit",
+        "id": "ev_to_ebit",
+        "group": "valuation",
+        "label": "EV/EBIT",
+        "unit": "x",
+        "description": "Giá trị doanh nghiệp / EBIT (EV/EBIT)"
+      }
+    ],
+    "unknown_metric_columns": []
+  },
+  "balance_sheet": {
+    "metadata_columns": [
+      "created_at",
+      "data_json",
+      "id",
+      "period",
+      "quarter",
+      "source",
+      "symbol",
+      "updated_at",
+      "year"
+    ],
+    "db_columns": [
+      "id",
+      "symbol",
+      "period",
+      "year",
+      "quarter",
+      "asset_current",
+      "cash_and_equivalents",
+      "short_term_investments",
+      "accounts_receivable",
+      "inventory",
+      "current_assets_other",
+      "asset_non_current",
+      "long_term_receivables",
+      "fixed_assets",
+      "long_term_investments",
+      "non_current_assets_other",
+      "total_assets",
+      "liabilities_total",
+      "liabilities_current",
+      "liabilities_non_current",
+      "equity_total",
+      "share_capital",
+      "retained_earnings",
+      "equity_other",
+      "total_equity_and_liabilities",
+      "data_json",
+      "source",
+      "created_at",
+      "updated_at"
+    ],
+    "metric_columns": [
+      "asset_current",
+      "cash_and_equivalents",
+      "short_term_investments",
+      "accounts_receivable",
+      "inventory",
+      "current_assets_other",
+      "asset_non_current",
+      "long_term_receivables",
+      "fixed_assets",
+      "long_term_investments",
+      "non_current_assets_other",
+      "total_assets",
+      "liabilities_total",
+      "liabilities_current",
+      "liabilities_non_current",
+      "equity_total",
+      "share_capital",
+      "retained_earnings",
+      "equity_other",
+      "total_equity_and_liabilities"
+    ],
+    "unknown_metric_columns": []
+  },
+  "income_statement": {
+    "metadata_columns": [
+      "created_at",
+      "data_json",
+      "id",
+      "period",
+      "quarter",
+      "source",
+      "symbol",
+      "updated_at",
+      "year"
+    ],
+    "db_columns": [
+      "id",
+      "symbol",
+      "period",
+      "year",
+      "quarter",
+      "revenue",
+      "revenue_growth",
+      "net_profit_parent_company",
+      "profit_growth",
+      "net_revenue",
+      "cost_of_goods_sold",
+      "gross_profit",
+      "financial_income",
+      "financial_expense",
+      "net_financial_income",
+      "operating_expenses",
+      "operating_profit",
+      "other_income",
+      "profit_before_tax",
+      "corporate_income_tax",
+      "deferred_income_tax",
+      "net_profit",
+      "minority_interest",
+      "net_profit_parent_company_post",
+      "eps",
+      "data_json",
+      "source",
+      "created_at",
+      "updated_at"
+    ],
+    "metric_columns": [
+      "revenue",
+      "revenue_growth",
+      "net_profit_parent_company",
+      "profit_growth",
+      "net_revenue",
+      "cost_of_goods_sold",
+      "gross_profit",
+      "financial_income",
+      "financial_expense",
+      "net_financial_income",
+      "operating_expenses",
+      "operating_profit",
+      "other_income",
+      "profit_before_tax",
+      "corporate_income_tax",
+      "deferred_income_tax",
+      "net_profit",
+      "minority_interest",
+      "net_profit_parent_company_post",
+      "eps"
+    ],
+    "unknown_metric_columns": []
+  },
+  "cash_flow_statement": {
+    "metadata_columns": [
+      "created_at",
+      "data_json",
+      "id",
+      "period",
+      "quarter",
+      "source",
+      "symbol",
+      "updated_at",
+      "year"
+    ],
+    "db_columns": [
+      "id",
+      "symbol",
+      "period",
+      "year",
+      "quarter",
+      "profit_before_tax",
+      "depreciation_fixed_assets",
+      "provision_credit_loss_real_estate",
+      "profit_loss_from_disposal_fixed_assets",
+      "profit_loss_investment_activities",
+      "interest_income",
+      "interest_and_dividend_income",
+      "net_cash_flow_from_operating_activities_before_working_capital",
+      "increase_decrease_receivables",
+      "increase_decrease_inventory",
+      "increase_decrease_payables",
+      "increase_decrease_prepaid_expenses",
+      "interest_expense_paid",
+      "corporate_income_tax_paid",
+      "other_cash_from_operating_activities",
+      "other_cash_paid_for_operating_activities",
+      "net_cash_from_operating_activities",
+      "purchase_purchase_fixed_assets",
+      "proceeds_from_disposal_fixed_assets",
+      "loans_other_collections",
+      "investments_other_companies",
+      "proceeds_from_sale_investments_other_companies",
+      "dividends_and_profits_received",
+      "net_cash_from_investing_activities",
+      "increase_share_capital_contribution_equity",
+      "payment_for_capital_contribution_buyback_shares",
+      "proceeds_from_borrowings",
+      "repayments_of_borrowings",
+      "lease_principal_payments",
+      "dividends_paid",
+      "other_cash_from_financing_activities",
+      "net_cash_from_financing_activities",
+      "net_cash_flow_period",
+      "cash_and_cash_equivalents_beginning",
+      "cash_and_cash_equivalents_ending",
+      "data_json",
+      "source",
+      "created_at",
+      "updated_at"
+    ],
+    "metric_columns": [
+      "profit_before_tax",
+      "depreciation_fixed_assets",
+      "provision_credit_loss_real_estate",
+      "profit_loss_from_disposal_fixed_assets",
+      "profit_loss_investment_activities",
+      "interest_income",
+      "interest_and_dividend_income",
+      "net_cash_flow_from_operating_activities_before_working_capital",
+      "increase_decrease_receivables",
+      "increase_decrease_inventory",
+      "increase_decrease_payables",
+      "increase_decrease_prepaid_expenses",
+      "interest_expense_paid",
+      "corporate_income_tax_paid",
+      "other_cash_from_operating_activities",
+      "other_cash_paid_for_operating_activities",
+      "net_cash_from_operating_activities",
+      "purchase_purchase_fixed_assets",
+      "proceeds_from_disposal_fixed_assets",
+      "loans_other_collections",
+      "investments_other_companies",
+      "proceeds_from_sale_investments_other_companies",
+      "dividends_and_profits_received",
+      "net_cash_from_investing_activities",
+      "increase_share_capital_contribution_equity",
+      "payment_for_capital_contribution_buyback_shares",
+      "proceeds_from_borrowings",
+      "repayments_of_borrowings",
+      "lease_principal_payments",
+      "dividends_paid",
+      "other_cash_from_financing_activities",
+      "net_cash_from_financing_activities",
+      "net_cash_flow_period",
+      "cash_and_cash_equivalents_beginning",
+      "cash_and_cash_equivalents_ending"
+    ],
+    "unknown_metric_columns": []
+  },
+  "industry_profiles": {
+    "Bia và đồ uống": {
+      "financial_ratios": [
+        "market_cap_billions",
+        "price_to_earnings",
+        "ev_to_ebitda",
+        "gross_margin",
+        "net_profit_margin",
+        "inventory_turnover",
+        "days_inventory_outstanding",
+        "days_sales_outstanding",
+        "cash_conversion_cycle",
+        "asset_turnover",
+        "debt_to_equity",
+        "interest_coverage_ratio",
+        "beta"
+      ],
+      "balance_sheet": [
+        "total_assets",
+        "cash_and_equivalents",
+        "accounts_receivable",
+        "inventory",
+        "liabilities_total",
+        "equity_total"
+      ],
+      "income_statement": [
+        "net_revenue",
+        "cost_of_goods_sold",
+        "gross_profit",
+        "operating_expenses",
+        "operating_profit",
+        "net_profit",
+        "revenue_growth"
+      ],
+      "cash_flow_statement": [
+        "increase_decrease_inventory",
+        "increase_decrease_receivables",
+        "increase_decrease_payables",
+        "net_cash_from_operating_activities",
+        "net_cash_flow_period"
+      ]
+    },
+    "Bán lẻ": {
+      "financial_ratios": [
+        "market_cap_billions",
+        "price_to_earnings",
+        "price_to_book",
+        "ev_to_ebitda",
+        "ev_to_ebit",
+        "beta",
+        "roe",
+        "roa",
+        "roic",
+        "gross_margin",
+        "ebit_margin",
+        "net_profit_margin",
+        "debt_to_equity",
+        "interest_coverage_ratio",
+        "current_ratio",
+        "cash_conversion_cycle",
+        "asset_turnover",
+        "inventory_turnover",
+        "dividend_payout_ratio"
+      ],
+      "balance_sheet": [
+        "total_assets",
+        "asset_current",
+        "cash_and_equivalents",
+        "accounts_receivable",
+        "inventory",
+        "asset_non_current",
+        "liabilities_total",
+        "liabilities_current",
+        "liabilities_non_current",
+        "equity_total",
+        "retained_earnings"
+      ],
+      "income_statement": [
+        "net_revenue",
+        "revenue_growth",
+        "gross_profit",
+        "operating_profit",
+        "profit_before_tax",
+        "net_profit",
+        "profit_growth"
+      ],
+      "cash_flow_statement": [
+        "net_cash_from_operating_activities",
+        "net_cash_from_investing_activities",
+        "net_cash_from_financing_activities",
+        "net_cash_flow_period",
+        "cash_and_cash_equivalents_beginning",
+        "cash_and_cash_equivalents_ending",
+        "depreciation_fixed_assets",
+        "corporate_income_tax_paid"
+      ]
+    },
+    "Bảo hiểm nhân thọ": {
+      "financial_ratios": [
+        "market_cap_billions",
+        "price_to_book",
+        "price_to_earnings",
+        "roe",
+        "roa",
+        "financial_leverage",
+        "beta",
+        "dividend_payout_ratio"
+      ],
+      "balance_sheet": [
+        "total_assets",
+        "cash_and_equivalents",
+        "short_term_investments",
+        "liabilities_total",
+        "liabilities_current",
+        "equity_total"
+      ],
+      "income_statement": [
+        "net_financial_income",
+        "operating_profit",
+        "profit_before_tax",
+        "net_profit",
+        "net_profit_parent_company",
+        "profit_growth"
+      ],
+      "cash_flow_statement": [
+        "interest_income",
+        "interest_expense_paid",
+        "net_cash_from_operating_activities",
+        "net_cash_flow_period",
+        "cash_and_cash_equivalents_ending"
+      ]
+    },
+    "Bảo hiểm phi nhân thọ": {
+      "financial_ratios": [
+        "market_cap_billions",
+        "price_to_book",
+        "price_to_earnings",
+        "roe",
+        "roa",
+        "financial_leverage",
+        "beta",
+        "dividend_payout_ratio"
+      ],
+      "balance_sheet": [
+        "total_assets",
+        "cash_and_equivalents",
+        "short_term_investments",
+        "liabilities_total",
+        "liabilities_current",
+        "equity_total"
+      ],
+      "income_statement": [
+        "net_financial_income",
+        "operating_profit",
+        "profit_before_tax",
+        "net_profit",
+        "net_profit_parent_company",
+        "profit_growth"
+      ],
+      "cash_flow_statement": [
+        "interest_income",
+        "interest_expense_paid",
+        "net_cash_from_operating_activities",
+        "net_cash_flow_period",
+        "cash_and_cash_equivalents_ending"
+      ]
+    },
+    "Bất động sản": {
+      "financial_ratios": [
+        "market_cap_billions",
+        "price_to_book",
+        "price_to_earnings",
+        "debt_to_equity",
+        "interest_coverage_ratio",
+        "current_ratio",
+        "cash_ratio",
+        "days_inventory_outstanding",
+        "cash_conversion_cycle",
+        "roe",
+        "net_profit_margin",
+        "beta"
+      ],
+      "balance_sheet": [
+        "total_assets",
+        "inventory",
+        "accounts_receivable",
+        "cash_and_equivalents",
+        "liabilities_total",
+        "liabilities_current",
+        "liabilities_non_current",
+        "equity_total"
+      ],
+      "income_statement": [
+        "net_revenue",
+        "gross_profit",
+        "operating_profit",
+        "profit_before_tax",
+        "net_profit",
+        "revenue_growth",
+        "profit_growth"
+      ],
+      "cash_flow_statement": [
+        "increase_decrease_inventory",
+        "increase_decrease_receivables",
+        "increase_decrease_payables",
+        "net_cash_from_operating_activities",
+        "purchase_purchase_fixed_assets",
+        "net_cash_from_investing_activities",
+        "net_cash_flow_period",
+        "cash_and_cash_equivalents_ending"
+      ]
+    },
+    "Công nghiệp nặng": {
+      "financial_ratios": [
+        "market_cap_billions",
+        "price_to_earnings",
+        "price_to_book",
+        "ev_to_ebitda",
+        "ev_to_ebit",
+        "beta",
+        "roe",
+        "roa",
+        "roic",
+        "gross_margin",
+        "ebit_margin",
+        "net_profit_margin",
+        "debt_to_equity",
+        "interest_coverage_ratio",
+        "current_ratio",
+        "cash_conversion_cycle",
+        "asset_turnover",
+        "inventory_turnover",
+        "dividend_payout_ratio"
+      ],
+      "balance_sheet": [
+        "total_assets",
+        "asset_current",
+        "cash_and_equivalents",
+        "accounts_receivable",
+        "inventory",
+        "asset_non_current",
+        "liabilities_total",
+        "liabilities_current",
+        "liabilities_non_current",
+        "equity_total",
+        "retained_earnings"
+      ],
+      "income_statement": [
+        "net_revenue",
+        "revenue_growth",
+        "gross_profit",
+        "operating_profit",
+        "profit_before_tax",
+        "net_profit",
+        "profit_growth"
+      ],
+      "cash_flow_statement": [
+        "net_cash_from_operating_activities",
+        "net_cash_from_investing_activities",
+        "net_cash_from_financing_activities",
+        "net_cash_flow_period",
+        "cash_and_cash_equivalents_beginning",
+        "cash_and_cash_equivalents_ending",
+        "depreciation_fixed_assets",
+        "corporate_income_tax_paid"
+      ]
+    },
+    "Du lịch & Giải trí": {
+      "financial_ratios": [
+        "market_cap_billions",
+        "price_to_earnings",
+        "price_to_book",
+        "ev_to_ebitda",
+        "ev_to_ebit",
+        "beta",
+        "roe",
+        "roa",
+        "roic",
+        "gross_margin",
+        "ebit_margin",
+        "net_profit_margin",
+        "debt_to_equity",
+        "interest_coverage_ratio",
+        "current_ratio",
+        "cash_conversion_cycle",
+        "asset_turnover",
+        "inventory_turnover",
+        "dividend_payout_ratio"
+      ],
+      "balance_sheet": [
+        "total_assets",
+        "asset_current",
+        "cash_and_equivalents",
+        "accounts_receivable",
+        "inventory",
+        "asset_non_current",
+        "liabilities_total",
+        "liabilities_current",
+        "liabilities_non_current",
+        "equity_total",
+        "retained_earnings"
+      ],
+      "income_statement": [
+        "net_revenue",
+        "revenue_growth",
+        "gross_profit",
+        "operating_profit",
+        "profit_before_tax",
+        "net_profit",
+        "profit_growth"
+      ],
+      "cash_flow_statement": [
+        "net_cash_from_operating_activities",
+        "net_cash_from_investing_activities",
+        "net_cash_from_financing_activities",
+        "net_cash_flow_period",
+        "cash_and_cash_equivalents_beginning",
+        "cash_and_cash_equivalents_ending",
+        "depreciation_fixed_assets",
+        "corporate_income_tax_paid"
+      ]
+    },
+    "Dược phẩm": {
+      "financial_ratios": [
+        "market_cap_billions",
+        "price_to_earnings",
+        "price_to_book",
+        "ev_to_ebitda",
+        "ev_to_ebit",
+        "beta",
+        "roe",
+        "roa",
+        "roic",
+        "gross_margin",
+        "ebit_margin",
+        "net_profit_margin",
+        "debt_to_equity",
+        "interest_coverage_ratio",
+        "current_ratio",
+        "cash_conversion_cycle",
+        "asset_turnover",
+        "inventory_turnover",
+        "dividend_payout_ratio"
+      ],
+      "balance_sheet": [
+        "total_assets",
+        "asset_current",
+        "cash_and_equivalents",
+        "accounts_receivable",
+        "inventory",
+        "asset_non_current",
+        "liabilities_total",
+        "liabilities_current",
+        "liabilities_non_current",
+        "equity_total",
+        "retained_earnings"
+      ],
+      "income_statement": [
+        "net_revenue",
+        "revenue_growth",
+        "gross_profit",
+        "operating_profit",
+        "profit_before_tax",
+        "net_profit",
+        "profit_growth"
+      ],
+      "cash_flow_statement": [
+        "net_cash_from_operating_activities",
+        "net_cash_from_investing_activities",
+        "net_cash_from_financing_activities",
+        "net_cash_flow_period",
+        "cash_and_cash_equivalents_beginning",
+        "cash_and_cash_equivalents_ending",
+        "depreciation_fixed_assets",
+        "corporate_income_tax_paid"
+      ]
+    },
+    "Dịch vụ tài chính": {
+      "financial_ratios": [
+        "market_cap_billions",
+        "price_to_book",
+        "price_to_earnings",
+        "roe",
+        "roa",
+        "financial_leverage",
+        "beta",
+        "dividend_payout_ratio"
+      ],
+      "balance_sheet": [
+        "total_assets",
+        "cash_and_equivalents",
+        "short_term_investments",
+        "liabilities_total",
+        "liabilities_current",
+        "equity_total"
+      ],
+      "income_statement": [
+        "net_financial_income",
+        "operating_profit",
+        "profit_before_tax",
+        "net_profit",
+        "net_profit_parent_company",
+        "profit_growth"
+      ],
+      "cash_flow_statement": [
+        "interest_income",
+        "interest_expense_paid",
+        "net_cash_from_operating_activities",
+        "net_cash_flow_period",
+        "cash_and_cash_equivalents_ending"
+      ]
+    },
+    "Hàng cá nhân": {
+      "financial_ratios": [
+        "market_cap_billions",
+        "price_to_earnings",
+        "price_to_book",
+        "ev_to_ebitda",
+        "ev_to_ebit",
+        "beta",
+        "roe",
+        "roa",
+        "roic",
+        "gross_margin",
+        "ebit_margin",
+        "net_profit_margin",
+        "debt_to_equity",
+        "interest_coverage_ratio",
+        "current_ratio",
+        "cash_conversion_cycle",
+        "asset_turnover",
+        "inventory_turnover",
+        "dividend_payout_ratio"
+      ],
+      "balance_sheet": [
+        "total_assets",
+        "asset_current",
+        "cash_and_equivalents",
+        "accounts_receivable",
+        "inventory",
+        "asset_non_current",
+        "liabilities_total",
+        "liabilities_current",
+        "liabilities_non_current",
+        "equity_total",
+        "retained_earnings"
+      ],
+      "income_statement": [
+        "net_revenue",
+        "revenue_growth",
+        "gross_profit",
+        "operating_profit",
+        "profit_before_tax",
+        "net_profit",
+        "profit_growth"
+      ],
+      "cash_flow_statement": [
+        "net_cash_from_operating_activities",
+        "net_cash_from_investing_activities",
+        "net_cash_from_financing_activities",
+        "net_cash_flow_period",
+        "cash_and_cash_equivalents_beginning",
+        "cash_and_cash_equivalents_ending",
+        "depreciation_fixed_assets",
+        "corporate_income_tax_paid"
+      ]
+    },
+    "Hàng công nghiệp": {
+      "financial_ratios": [
+        "market_cap_billions",
+        "price_to_earnings",
+        "price_to_book",
+        "ev_to_ebitda",
+        "ev_to_ebit",
+        "beta",
+        "roe",
+        "roa",
+        "roic",
+        "gross_margin",
+        "ebit_margin",
+        "net_profit_margin",
+        "debt_to_equity",
+        "interest_coverage_ratio",
+        "current_ratio",
+        "cash_conversion_cycle",
+        "asset_turnover",
+        "inventory_turnover",
+        "dividend_payout_ratio"
+      ],
+      "balance_sheet": [
+        "total_assets",
+        "asset_current",
+        "cash_and_equivalents",
+        "accounts_receivable",
+        "inventory",
+        "asset_non_current",
+        "liabilities_total",
+        "liabilities_current",
+        "liabilities_non_current",
+        "equity_total",
+        "retained_earnings"
+      ],
+      "income_statement": [
+        "net_revenue",
+        "revenue_growth",
+        "gross_profit",
+        "operating_profit",
+        "profit_before_tax",
+        "net_profit",
+        "profit_growth"
+      ],
+      "cash_flow_statement": [
+        "net_cash_from_operating_activities",
+        "net_cash_from_investing_activities",
+        "net_cash_from_financing_activities",
+        "net_cash_flow_period",
+        "cash_and_cash_equivalents_beginning",
+        "cash_and_cash_equivalents_ending",
+        "depreciation_fixed_assets",
+        "corporate_income_tax_paid"
+      ]
+    },
+    "Hàng gia dụng": {
+      "financial_ratios": [
+        "market_cap_billions",
+        "price_to_earnings",
+        "ev_to_ebitda",
+        "gross_margin",
+        "net_profit_margin",
+        "inventory_turnover",
+        "days_inventory_outstanding",
+        "days_sales_outstanding",
+        "cash_conversion_cycle",
+        "asset_turnover",
+        "debt_to_equity",
+        "interest_coverage_ratio",
+        "beta"
+      ],
+      "balance_sheet": [
+        "total_assets",
+        "cash_and_equivalents",
+        "accounts_receivable",
+        "inventory",
+        "liabilities_total",
+        "equity_total"
+      ],
+      "income_statement": [
+        "net_revenue",
+        "cost_of_goods_sold",
+        "gross_profit",
+        "operating_expenses",
+        "operating_profit",
+        "net_profit",
+        "revenue_growth"
+      ],
+      "cash_flow_statement": [
+        "increase_decrease_inventory",
+        "increase_decrease_receivables",
+        "increase_decrease_payables",
+        "net_cash_from_operating_activities",
+        "net_cash_flow_period"
+      ]
+    },
+    "Hàng hóa giải trí": {
+      "financial_ratios": [
+        "market_cap_billions",
+        "price_to_earnings",
+        "price_to_book",
+        "ev_to_ebitda",
+        "ev_to_ebit",
+        "beta",
+        "roe",
+        "roa",
+        "roic",
+        "gross_margin",
+        "ebit_margin",
+        "net_profit_margin",
+        "debt_to_equity",
+        "interest_coverage_ratio",
+        "current_ratio",
+        "cash_conversion_cycle",
+        "asset_turnover",
+        "inventory_turnover",
+        "dividend_payout_ratio"
+      ],
+      "balance_sheet": [
+        "total_assets",
+        "asset_current",
+        "cash_and_equivalents",
+        "accounts_receivable",
+        "inventory",
+        "asset_non_current",
+        "liabilities_total",
+        "liabilities_current",
+        "liabilities_non_current",
+        "equity_total",
+        "retained_earnings"
+      ],
+      "income_statement": [
+        "net_revenue",
+        "revenue_growth",
+        "gross_profit",
+        "operating_profit",
+        "profit_before_tax",
+        "net_profit",
+        "profit_growth"
+      ],
+      "cash_flow_statement": [
+        "net_cash_from_operating_activities",
+        "net_cash_from_investing_activities",
+        "net_cash_from_financing_activities",
+        "net_cash_flow_period",
+        "cash_and_cash_equivalents_beginning",
+        "cash_and_cash_equivalents_ending",
+        "depreciation_fixed_assets",
+        "corporate_income_tax_paid"
+      ]
+    },
+    "Hóa chất": {
+      "financial_ratios": [
+        "market_cap_billions",
+        "price_to_earnings",
+        "ev_to_ebitda",
+        "gross_margin",
+        "ebit_margin",
+        "net_profit_margin",
+        "asset_turnover",
+        "days_sales_outstanding",
+        "days_payable_outstanding",
+        "cash_conversion_cycle",
+        "debt_to_equity",
+        "interest_coverage_ratio",
+        "beta"
+      ],
+      "balance_sheet": [
+        "total_assets",
+        "asset_current",
+        "accounts_receivable",
+        "inventory",
+        "fixed_assets",
+        "liabilities_total",
+        "equity_total"
+      ],
+      "income_statement": [
+        "net_revenue",
+        "gross_profit",
+        "operating_expenses",
+        "operating_profit",
+        "profit_before_tax",
+        "net_profit"
+      ],
+      "cash_flow_statement": [
+        "depreciation_fixed_assets",
+        "increase_decrease_receivables",
+        "increase_decrease_inventory",
+        "increase_decrease_payables",
+        "net_cash_from_operating_activities",
+        "purchase_purchase_fixed_assets",
+        "net_cash_flow_period"
+      ]
+    },
+    "Khai khoáng": {
+      "financial_ratios": [
+        "market_cap_billions",
+        "price_to_earnings",
+        "ev_to_ebitda",
+        "gross_margin",
+        "ebit_margin",
+        "net_profit_margin",
+        "asset_turnover",
+        "days_sales_outstanding",
+        "days_payable_outstanding",
+        "cash_conversion_cycle",
+        "debt_to_equity",
+        "interest_coverage_ratio",
+        "beta"
+      ],
+      "balance_sheet": [
+        "total_assets",
+        "asset_current",
+        "cash_and_equivalents",
+        "accounts_receivable",
+        "inventory",
+        "asset_non_current",
+        "liabilities_total",
+        "liabilities_current",
+        "liabilities_non_current",
+        "equity_total",
+        "retained_earnings"
+      ],
+      "income_statement": [
+        "net_revenue",
+        "revenue_growth",
+        "gross_profit",
+        "operating_profit",
+        "profit_before_tax",
+        "net_profit",
+        "profit_growth"
+      ],
+      "cash_flow_statement": [
+        "net_cash_from_operating_activities",
+        "net_cash_from_investing_activities",
+        "net_cash_from_financing_activities",
+        "net_cash_flow_period",
+        "cash_and_cash_equivalents_beginning",
+        "cash_and_cash_equivalents_ending",
+        "depreciation_fixed_assets",
+        "corporate_income_tax_paid"
+      ]
+    },
+    "Kim loại": {
+      "financial_ratios": [
+        "market_cap_billions",
+        "price_to_earnings",
+        "ev_to_ebitda",
+        "gross_margin",
+        "ebit_margin",
+        "net_profit_margin",
+        "asset_turnover",
+        "days_sales_outstanding",
+        "days_payable_outstanding",
+        "cash_conversion_cycle",
+        "debt_to_equity",
+        "interest_coverage_ratio",
+        "beta"
+      ],
+      "balance_sheet": [
+        "total_assets",
+        "asset_current",
+        "accounts_receivable",
+        "inventory",
+        "fixed_assets",
+        "liabilities_total",
+        "equity_total"
+      ],
+      "income_statement": [
+        "net_revenue",
+        "gross_profit",
+        "operating_expenses",
+        "operating_profit",
+        "profit_before_tax",
+        "net_profit"
+      ],
+      "cash_flow_statement": [
+        "depreciation_fixed_assets",
+        "increase_decrease_receivables",
+        "increase_decrease_inventory",
+        "increase_decrease_payables",
+        "net_cash_from_operating_activities",
+        "purchase_purchase_fixed_assets",
+        "net_cash_flow_period"
+      ]
+    },
+    "Lâm nghiệp và Giấy": {
+      "financial_ratios": [
+        "market_cap_billions",
+        "price_to_earnings",
+        "price_to_book",
+        "ev_to_ebitda",
+        "ev_to_ebit",
+        "beta",
+        "roe",
+        "roa",
+        "roic",
+        "gross_margin",
+        "ebit_margin",
+        "net_profit_margin",
+        "debt_to_equity",
+        "interest_coverage_ratio",
+        "current_ratio",
+        "cash_conversion_cycle",
+        "asset_turnover",
+        "inventory_turnover",
+        "dividend_payout_ratio"
+      ],
+      "balance_sheet": [
+        "total_assets",
+        "asset_current",
+        "cash_and_equivalents",
+        "accounts_receivable",
+        "inventory",
+        "asset_non_current",
+        "liabilities_total",
+        "liabilities_current",
+        "liabilities_non_current",
+        "equity_total",
+        "retained_earnings"
+      ],
+      "income_statement": [
+        "net_revenue",
+        "revenue_growth",
+        "gross_profit",
+        "operating_profit",
+        "profit_before_tax",
+        "net_profit",
+        "profit_growth"
+      ],
+      "cash_flow_statement": [
+        "net_cash_from_operating_activities",
+        "net_cash_from_investing_activities",
+        "net_cash_from_financing_activities",
+        "net_cash_flow_period",
+        "cash_and_cash_equivalents_beginning",
+        "cash_and_cash_equivalents_ending",
+        "depreciation_fixed_assets",
+        "corporate_income_tax_paid"
+      ]
+    },
+    "Ngân hàng": {
+      "financial_ratios": [
+        "market_cap_billions",
+        "price_to_book",
+        "price_to_earnings",
+        "eps_vnd",
+        "bvps_vnd",
+        "roe",
+        "roa",
+        "financial_leverage",
+        "beta",
+        "dividend_payout_ratio"
+      ],
+      "balance_sheet": [
+        "total_assets",
+        "cash_and_equivalents",
+        "short_term_investments",
+        "liabilities_total",
+        "liabilities_current",
+        "equity_total"
+      ],
+      "income_statement": [
+        "net_financial_income",
+        "operating_profit",
+        "profit_before_tax",
+        "net_profit",
+        "net_profit_parent_company",
+        "profit_growth"
+      ],
+      "cash_flow_statement": [
+        "interest_income",
+        "interest_expense_paid",
+        "net_cash_from_operating_activities",
+        "net_cash_flow_period",
+        "cash_and_cash_equivalents_ending"
+      ]
+    },
+    "Nước & Khí đốt": {
+      "financial_ratios": [
+        "market_cap_billions",
+        "ev_to_ebitda",
+        "price_to_earnings",
+        "dividend_payout_ratio",
+        "debt_to_equity",
+        "interest_coverage_ratio",
+        "roe",
+        "beta"
+      ],
+      "balance_sheet": [
+        "total_assets",
+        "fixed_assets",
+        "liabilities_total",
+        "equity_total",
+        "cash_and_equivalents"
+      ],
+      "income_statement": [
+        "net_revenue",
+        "gross_profit",
+        "operating_profit",
+        "net_profit"
+      ],
+      "cash_flow_statement": [
+        "depreciation_fixed_assets",
+        "net_cash_from_operating_activities",
+        "purchase_purchase_fixed_assets",
+        "net_cash_from_investing_activities",
+        "dividends_paid",
+        "net_cash_flow_period"
+      ]
+    },
+    "Phân phối thực phẩm & dược phẩm": {
+      "financial_ratios": [
+        "market_cap_billions",
+        "price_to_earnings",
+        "price_to_book",
+        "ev_to_ebitda",
+        "ev_to_ebit",
+        "beta",
+        "roe",
+        "roa",
+        "roic",
+        "gross_margin",
+        "ebit_margin",
+        "net_profit_margin",
+        "debt_to_equity",
+        "interest_coverage_ratio",
+        "current_ratio",
+        "cash_conversion_cycle",
+        "asset_turnover",
+        "inventory_turnover",
+        "dividend_payout_ratio"
+      ],
+      "balance_sheet": [
+        "total_assets",
+        "asset_current",
+        "cash_and_equivalents",
+        "accounts_receivable",
+        "inventory",
+        "asset_non_current",
+        "liabilities_total",
+        "liabilities_current",
+        "liabilities_non_current",
+        "equity_total",
+        "retained_earnings"
+      ],
+      "income_statement": [
+        "net_revenue",
+        "revenue_growth",
+        "gross_profit",
+        "operating_profit",
+        "profit_before_tax",
+        "net_profit",
+        "profit_growth"
+      ],
+      "cash_flow_statement": [
+        "net_cash_from_operating_activities",
+        "net_cash_from_investing_activities",
+        "net_cash_from_financing_activities",
+        "net_cash_flow_period",
+        "cash_and_cash_equivalents_beginning",
+        "cash_and_cash_equivalents_ending",
+        "depreciation_fixed_assets",
+        "corporate_income_tax_paid"
+      ]
+    },
+    "Phần mềm & Dịch vụ Máy tính": {
+      "financial_ratios": [
+        "market_cap_billions",
+        "price_to_earnings",
+        "ev_to_ebitda",
+        "gross_margin",
+        "ebit_margin",
+        "roe",
+        "roic",
+        "asset_turnover",
+        "beta"
+      ],
+      "balance_sheet": [
+        "total_assets",
+        "cash_and_equivalents",
+        "asset_current",
+        "liabilities_total",
+        "equity_total"
+      ],
+      "income_statement": [
+        "net_revenue",
+        "gross_profit",
+        "operating_expenses",
+        "operating_profit",
+        "net_profit"
+      ],
+      "cash_flow_statement": [
+        "net_cash_from_operating_activities",
+        "purchase_purchase_fixed_assets",
+        "net_cash_flow_period",
+        "cash_and_cash_equivalents_ending"
+      ]
+    },
+    "Sản xuất & Phân phối Điện": {
+      "financial_ratios": [
+        "market_cap_billions",
+        "ev_to_ebitda",
+        "price_to_earnings",
+        "dividend_payout_ratio",
+        "debt_to_equity",
+        "interest_coverage_ratio",
+        "roe",
+        "beta"
+      ],
+      "balance_sheet": [
+        "total_assets",
+        "fixed_assets",
+        "liabilities_total",
+        "equity_total",
+        "cash_and_equivalents"
+      ],
+      "income_statement": [
+        "net_revenue",
+        "gross_profit",
+        "operating_profit",
+        "net_profit"
+      ],
+      "cash_flow_statement": [
+        "depreciation_fixed_assets",
+        "net_cash_from_operating_activities",
+        "purchase_purchase_fixed_assets",
+        "net_cash_from_investing_activities",
+        "dividends_paid",
+        "net_cash_flow_period"
+      ]
+    },
+    "Sản xuất Dầu khí": {
+      "financial_ratios": [
+        "market_cap_billions",
+        "price_to_earnings",
+        "ev_to_ebitda",
+        "gross_margin",
+        "ebit_margin",
+        "net_profit_margin",
+        "asset_turnover",
+        "days_sales_outstanding",
+        "days_payable_outstanding",
+        "cash_conversion_cycle",
+        "debt_to_equity",
+        "interest_coverage_ratio",
+        "beta"
+      ],
+      "balance_sheet": [
+        "total_assets",
+        "asset_current",
+        "cash_and_equivalents",
+        "accounts_receivable",
+        "inventory",
+        "asset_non_current",
+        "liabilities_total",
+        "liabilities_current",
+        "liabilities_non_current",
+        "equity_total",
+        "retained_earnings"
+      ],
+      "income_statement": [
+        "net_revenue",
+        "revenue_growth",
+        "gross_profit",
+        "operating_profit",
+        "profit_before_tax",
+        "net_profit",
+        "profit_growth"
+      ],
+      "cash_flow_statement": [
+        "net_cash_from_operating_activities",
+        "net_cash_from_investing_activities",
+        "net_cash_from_financing_activities",
+        "net_cash_flow_period",
+        "cash_and_cash_equivalents_beginning",
+        "cash_and_cash_equivalents_ending",
+        "depreciation_fixed_assets",
+        "corporate_income_tax_paid"
+      ]
+    },
+    "Sản xuất thực phẩm": {
+      "financial_ratios": [
+        "market_cap_billions",
+        "price_to_earnings",
+        "ev_to_ebitda",
+        "gross_margin",
+        "net_profit_margin",
+        "inventory_turnover",
+        "days_inventory_outstanding",
+        "days_sales_outstanding",
+        "cash_conversion_cycle",
+        "asset_turnover",
+        "debt_to_equity",
+        "interest_coverage_ratio",
+        "beta"
+      ],
+      "balance_sheet": [
+        "total_assets",
+        "cash_and_equivalents",
+        "accounts_receivable",
+        "inventory",
+        "liabilities_total",
+        "equity_total"
+      ],
+      "income_statement": [
+        "net_revenue",
+        "cost_of_goods_sold",
+        "gross_profit",
+        "operating_expenses",
+        "operating_profit",
+        "net_profit",
+        "revenue_growth"
+      ],
+      "cash_flow_statement": [
+        "increase_decrease_inventory",
+        "increase_decrease_receivables",
+        "increase_decrease_payables",
+        "net_cash_from_operating_activities",
+        "net_cash_flow_period"
+      ]
+    },
+    "Thiết bị và Dịch vụ Y tế": {
+      "financial_ratios": [
+        "market_cap_billions",
+        "price_to_earnings",
+        "price_to_book",
+        "ev_to_ebitda",
+        "ev_to_ebit",
+        "beta",
+        "roe",
+        "roa",
+        "roic",
+        "gross_margin",
+        "ebit_margin",
+        "net_profit_margin",
+        "debt_to_equity",
+        "interest_coverage_ratio",
+        "current_ratio",
+        "cash_conversion_cycle",
+        "asset_turnover",
+        "inventory_turnover",
+        "dividend_payout_ratio"
+      ],
+      "balance_sheet": [
+        "total_assets",
+        "asset_current",
+        "cash_and_equivalents",
+        "accounts_receivable",
+        "inventory",
+        "asset_non_current",
+        "liabilities_total",
+        "liabilities_current",
+        "liabilities_non_current",
+        "equity_total",
+        "retained_earnings"
+      ],
+      "income_statement": [
+        "net_revenue",
+        "revenue_growth",
+        "gross_profit",
+        "operating_profit",
+        "profit_before_tax",
+        "net_profit",
+        "profit_growth"
+      ],
+      "cash_flow_statement": [
+        "net_cash_from_operating_activities",
+        "net_cash_from_investing_activities",
+        "net_cash_from_financing_activities",
+        "net_cash_flow_period",
+        "cash_and_cash_equivalents_beginning",
+        "cash_and_cash_equivalents_ending",
+        "depreciation_fixed_assets",
+        "corporate_income_tax_paid"
+      ]
+    },
+    "Thiết bị và Phần cứng": {
+      "financial_ratios": [
+        "market_cap_billions",
+        "price_to_earnings",
+        "price_to_book",
+        "ev_to_ebitda",
+        "ev_to_ebit",
+        "beta",
+        "roe",
+        "roa",
+        "roic",
+        "gross_margin",
+        "ebit_margin",
+        "net_profit_margin",
+        "debt_to_equity",
+        "interest_coverage_ratio",
+        "current_ratio",
+        "cash_conversion_cycle",
+        "asset_turnover",
+        "inventory_turnover",
+        "dividend_payout_ratio"
+      ],
+      "balance_sheet": [
+        "total_assets",
+        "asset_current",
+        "cash_and_equivalents",
+        "accounts_receivable",
+        "inventory",
+        "asset_non_current",
+        "liabilities_total",
+        "liabilities_current",
+        "liabilities_non_current",
+        "equity_total",
+        "retained_earnings"
+      ],
+      "income_statement": [
+        "net_revenue",
+        "revenue_growth",
+        "gross_profit",
+        "operating_profit",
+        "profit_before_tax",
+        "net_profit",
+        "profit_growth"
+      ],
+      "cash_flow_statement": [
+        "net_cash_from_operating_activities",
+        "net_cash_from_investing_activities",
+        "net_cash_from_financing_activities",
+        "net_cash_flow_period",
+        "cash_and_cash_equivalents_beginning",
+        "cash_and_cash_equivalents_ending",
+        "depreciation_fixed_assets",
+        "corporate_income_tax_paid"
+      ]
+    },
+    "Thiết bị, Dịch vụ và Phân phối Dầu khí": {
+      "financial_ratios": [
+        "market_cap_billions",
+        "price_to_earnings",
+        "ev_to_ebitda",
+        "gross_margin",
+        "ebit_margin",
+        "net_profit_margin",
+        "asset_turnover",
+        "days_sales_outstanding",
+        "days_payable_outstanding",
+        "cash_conversion_cycle",
+        "debt_to_equity",
+        "interest_coverage_ratio",
+        "beta"
+      ],
+      "balance_sheet": [
+        "total_assets",
+        "asset_current",
+        "cash_and_equivalents",
+        "accounts_receivable",
+        "inventory",
+        "asset_non_current",
+        "liabilities_total",
+        "liabilities_current",
+        "liabilities_non_current",
+        "equity_total",
+        "retained_earnings"
+      ],
+      "income_statement": [
+        "net_revenue",
+        "revenue_growth",
+        "gross_profit",
+        "operating_profit",
+        "profit_before_tax",
+        "net_profit",
+        "profit_growth"
+      ],
+      "cash_flow_statement": [
+        "net_cash_from_operating_activities",
+        "net_cash_from_investing_activities",
+        "net_cash_from_financing_activities",
+        "net_cash_flow_period",
+        "cash_and_cash_equivalents_beginning",
+        "cash_and_cash_equivalents_ending",
+        "depreciation_fixed_assets",
+        "corporate_income_tax_paid"
+      ]
+    },
+    "Thuốc lá": {
+      "financial_ratios": [
+        "market_cap_billions",
+        "price_to_earnings",
+        "price_to_book",
+        "ev_to_ebitda",
+        "ev_to_ebit",
+        "beta",
+        "roe",
+        "roa",
+        "roic",
+        "gross_margin",
+        "ebit_margin",
+        "net_profit_margin",
+        "debt_to_equity",
+        "interest_coverage_ratio",
+        "current_ratio",
+        "cash_conversion_cycle",
+        "asset_turnover",
+        "inventory_turnover",
+        "dividend_payout_ratio"
+      ],
+      "balance_sheet": [
+        "total_assets",
+        "asset_current",
+        "cash_and_equivalents",
+        "accounts_receivable",
+        "inventory",
+        "asset_non_current",
+        "liabilities_total",
+        "liabilities_current",
+        "liabilities_non_current",
+        "equity_total",
+        "retained_earnings"
+      ],
+      "income_statement": [
+        "net_revenue",
+        "revenue_growth",
+        "gross_profit",
+        "operating_profit",
+        "profit_before_tax",
+        "net_profit",
+        "profit_growth"
+      ],
+      "cash_flow_statement": [
+        "net_cash_from_operating_activities",
+        "net_cash_from_investing_activities",
+        "net_cash_from_financing_activities",
+        "net_cash_flow_period",
+        "cash_and_cash_equivalents_beginning",
+        "cash_and_cash_equivalents_ending",
+        "depreciation_fixed_assets",
+        "corporate_income_tax_paid"
+      ]
+    },
+    "Truyền thông": {
+      "financial_ratios": [
+        "market_cap_billions",
+        "price_to_earnings",
+        "price_to_book",
+        "ev_to_ebitda",
+        "ev_to_ebit",
+        "beta",
+        "roe",
+        "roa",
+        "roic",
+        "gross_margin",
+        "ebit_margin",
+        "net_profit_margin",
+        "debt_to_equity",
+        "interest_coverage_ratio",
+        "current_ratio",
+        "cash_conversion_cycle",
+        "asset_turnover",
+        "inventory_turnover",
+        "dividend_payout_ratio"
+      ],
+      "balance_sheet": [
+        "total_assets",
+        "asset_current",
+        "cash_and_equivalents",
+        "accounts_receivable",
+        "inventory",
+        "asset_non_current",
+        "liabilities_total",
+        "liabilities_current",
+        "liabilities_non_current",
+        "equity_total",
+        "retained_earnings"
+      ],
+      "income_statement": [
+        "net_revenue",
+        "revenue_growth",
+        "gross_profit",
+        "operating_profit",
+        "profit_before_tax",
+        "net_profit",
+        "profit_growth"
+      ],
+      "cash_flow_statement": [
+        "net_cash_from_operating_activities",
+        "net_cash_from_investing_activities",
+        "net_cash_from_financing_activities",
+        "net_cash_flow_period",
+        "cash_and_cash_equivalents_beginning",
+        "cash_and_cash_equivalents_ending",
+        "depreciation_fixed_assets",
+        "corporate_income_tax_paid"
+      ]
+    },
+    "Tư vấn & Hỗ trợ Kinh doanh": {
+      "financial_ratios": [
+        "market_cap_billions",
+        "price_to_earnings",
+        "price_to_book",
+        "ev_to_ebitda",
+        "ev_to_ebit",
+        "beta",
+        "roe",
+        "roa",
+        "roic",
+        "gross_margin",
+        "ebit_margin",
+        "net_profit_margin",
+        "debt_to_equity",
+        "interest_coverage_ratio",
+        "current_ratio",
+        "cash_conversion_cycle",
+        "asset_turnover",
+        "inventory_turnover",
+        "dividend_payout_ratio"
+      ],
+      "balance_sheet": [
+        "total_assets",
+        "asset_current",
+        "cash_and_equivalents",
+        "accounts_receivable",
+        "inventory",
+        "asset_non_current",
+        "liabilities_total",
+        "liabilities_current",
+        "liabilities_non_current",
+        "equity_total",
+        "retained_earnings"
+      ],
+      "income_statement": [
+        "net_revenue",
+        "revenue_growth",
+        "gross_profit",
+        "operating_profit",
+        "profit_before_tax",
+        "net_profit",
+        "profit_growth"
+      ],
+      "cash_flow_statement": [
+        "net_cash_from_operating_activities",
+        "net_cash_from_investing_activities",
+        "net_cash_from_financing_activities",
+        "net_cash_flow_period",
+        "cash_and_cash_equivalents_beginning",
+        "cash_and_cash_equivalents_ending",
+        "depreciation_fixed_assets",
+        "corporate_income_tax_paid"
+      ]
+    },
+    "Viễn thông cố định": {
+      "financial_ratios": [
+        "market_cap_billions",
+        "price_to_earnings",
+        "ev_to_ebitda",
+        "gross_margin",
+        "ebit_margin",
+        "roe",
+        "roic",
+        "asset_turnover",
+        "beta"
+      ],
+      "balance_sheet": [
+        "total_assets",
+        "cash_and_equivalents",
+        "asset_current",
+        "liabilities_total",
+        "equity_total"
+      ],
+      "income_statement": [
+        "net_revenue",
+        "gross_profit",
+        "operating_expenses",
+        "operating_profit",
+        "net_profit"
+      ],
+      "cash_flow_statement": [
+        "net_cash_from_operating_activities",
+        "purchase_purchase_fixed_assets",
+        "net_cash_flow_period",
+        "cash_and_cash_equivalents_ending"
+      ]
+    },
+    "Viễn thông di động": {
+      "financial_ratios": [
+        "market_cap_billions",
+        "price_to_earnings",
+        "ev_to_ebitda",
+        "gross_margin",
+        "ebit_margin",
+        "roe",
+        "roic",
+        "asset_turnover",
+        "beta"
+      ],
+      "balance_sheet": [
+        "total_assets",
+        "cash_and_equivalents",
+        "asset_current",
+        "liabilities_total",
+        "equity_total"
+      ],
+      "income_statement": [
+        "net_revenue",
+        "gross_profit",
+        "operating_expenses",
+        "operating_profit",
+        "net_profit"
+      ],
+      "cash_flow_statement": [
+        "net_cash_from_operating_activities",
+        "purchase_purchase_fixed_assets",
+        "net_cash_flow_period",
+        "cash_and_cash_equivalents_ending"
+      ]
+    },
+    "Vận tải": {
+      "financial_ratios": [
+        "market_cap_billions",
+        "price_to_earnings",
+        "price_to_book",
+        "ev_to_ebitda",
+        "ev_to_ebit",
+        "beta",
+        "roe",
+        "roa",
+        "roic",
+        "gross_margin",
+        "ebit_margin",
+        "net_profit_margin",
+        "debt_to_equity",
+        "interest_coverage_ratio",
+        "current_ratio",
+        "cash_conversion_cycle",
+        "asset_turnover",
+        "inventory_turnover",
+        "dividend_payout_ratio"
+      ],
+      "balance_sheet": [
+        "total_assets",
+        "asset_current",
+        "cash_and_equivalents",
+        "accounts_receivable",
+        "inventory",
+        "asset_non_current",
+        "liabilities_total",
+        "liabilities_current",
+        "liabilities_non_current",
+        "equity_total",
+        "retained_earnings"
+      ],
+      "income_statement": [
+        "net_revenue",
+        "revenue_growth",
+        "gross_profit",
+        "operating_profit",
+        "profit_before_tax",
+        "net_profit",
+        "profit_growth"
+      ],
+      "cash_flow_statement": [
+        "net_cash_from_operating_activities",
+        "net_cash_from_investing_activities",
+        "net_cash_from_financing_activities",
+        "net_cash_flow_period",
+        "cash_and_cash_equivalents_beginning",
+        "cash_and_cash_equivalents_ending",
+        "depreciation_fixed_assets",
+        "corporate_income_tax_paid"
+      ]
+    },
+    "Xây dựng và Vật liệu": {
+      "financial_ratios": [
+        "market_cap_billions",
+        "price_to_earnings",
+        "ev_to_ebitda",
+        "gross_margin",
+        "ebit_margin",
+        "net_profit_margin",
+        "asset_turnover",
+        "days_sales_outstanding",
+        "days_payable_outstanding",
+        "cash_conversion_cycle",
+        "debt_to_equity",
+        "interest_coverage_ratio",
+        "beta"
+      ],
+      "balance_sheet": [
+        "total_assets",
+        "asset_current",
+        "accounts_receivable",
+        "inventory",
+        "fixed_assets",
+        "liabilities_total",
+        "equity_total"
+      ],
+      "income_statement": [
+        "net_revenue",
+        "gross_profit",
+        "operating_expenses",
+        "operating_profit",
+        "profit_before_tax",
+        "net_profit"
+      ],
+      "cash_flow_statement": [
+        "depreciation_fixed_assets",
+        "increase_decrease_receivables",
+        "increase_decrease_inventory",
+        "increase_decrease_payables",
+        "net_cash_from_operating_activities",
+        "purchase_purchase_fixed_assets",
+        "net_cash_flow_period"
+      ]
+    },
+    "Ô tô và phụ tùng": {
+      "financial_ratios": [
+        "market_cap_billions",
+        "price_to_earnings",
+        "price_to_book",
+        "ev_to_ebitda",
+        "ev_to_ebit",
+        "beta",
+        "roe",
+        "roa",
+        "roic",
+        "gross_margin",
+        "ebit_margin",
+        "net_profit_margin",
+        "debt_to_equity",
+        "interest_coverage_ratio",
+        "current_ratio",
+        "cash_conversion_cycle",
+        "asset_turnover",
+        "inventory_turnover",
+        "dividend_payout_ratio"
+      ],
+      "balance_sheet": [
+        "total_assets",
+        "asset_current",
+        "cash_and_equivalents",
+        "accounts_receivable",
+        "inventory",
+        "asset_non_current",
+        "liabilities_total",
+        "liabilities_current",
+        "liabilities_non_current",
+        "equity_total",
+        "retained_earnings"
+      ],
+      "income_statement": [
+        "net_revenue",
+        "revenue_growth",
+        "gross_profit",
+        "operating_profit",
+        "profit_before_tax",
+        "net_profit",
+        "profit_growth"
+      ],
+      "cash_flow_statement": [
+        "net_cash_from_operating_activities",
+        "net_cash_from_investing_activities",
+        "net_cash_from_financing_activities",
+        "net_cash_flow_period",
+        "cash_and_cash_equivalents_beginning",
+        "cash_and_cash_equivalents_ending",
+        "depreciation_fixed_assets",
+        "corporate_income_tax_paid"
+      ]
+    },
+    "Điện tử & Thiết bị điện": {
+      "financial_ratios": [
+        "market_cap_billions",
+        "price_to_earnings",
+        "price_to_book",
+        "ev_to_ebitda",
+        "ev_to_ebit",
+        "beta",
+        "roe",
+        "roa",
+        "roic",
+        "gross_margin",
+        "ebit_margin",
+        "net_profit_margin",
+        "debt_to_equity",
+        "interest_coverage_ratio",
+        "current_ratio",
+        "cash_conversion_cycle",
+        "asset_turnover",
+        "inventory_turnover",
+        "dividend_payout_ratio"
+      ],
+      "balance_sheet": [
+        "total_assets",
+        "asset_current",
+        "cash_and_equivalents",
+        "accounts_receivable",
+        "inventory",
+        "asset_non_current",
+        "liabilities_total",
+        "liabilities_current",
+        "liabilities_non_current",
+        "equity_total",
+        "retained_earnings"
+      ],
+      "income_statement": [
+        "net_revenue",
+        "revenue_growth",
+        "gross_profit",
+        "operating_profit",
+        "profit_before_tax",
+        "net_profit",
+        "profit_growth"
+      ],
+      "cash_flow_statement": [
+        "net_cash_from_operating_activities",
+        "net_cash_from_investing_activities",
+        "net_cash_from_financing_activities",
+        "net_cash_flow_period",
+        "cash_and_cash_equivalents_beginning",
+        "cash_and_cash_equivalents_ending",
+        "depreciation_fixed_assets",
+        "corporate_income_tax_paid"
+      ]
+    }
+  },
+  "industry_profile_unknown_metrics": {}
+}

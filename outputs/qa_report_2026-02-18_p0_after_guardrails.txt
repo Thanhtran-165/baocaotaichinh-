@@ -1,0 +1,101 @@
+================================================================================
+DATA QUALITY REPORT
+Generated: 2026-02-18T13:01:18.343440
+Database: vietnam_stocks.db
+================================================================================
+
+SUMMARY
+  Total Checks: 9
+  Passed: 3
+  Warnings: 4
+  Failed: 2
+
+--------------------------------------------------------------------------------
+CHECK: abnormal_dates
+Status: PASS
+Message: No abnormal dates found
+Count: 0
+
+--------------------------------------------------------------------------------
+CHECK: impossible_values
+Status: FAIL
+Message: Found 20 impossible values
+Count: 20
+Examples:
+  1. {'symbol': 'HPG', 'year': 2025, 'issue': 'negative_revenue', 'revenue': -2216223315730.0, 'net_revenue': 156116094618482.0}
+  2. {'symbol': 'HPG', 'year': 2024, 'issue': 'negative_revenue', 'revenue': -1706275317185.0, 'net_revenue': 138855112131387.0}
+  3. {'symbol': 'HPG', 'year': 2023, 'issue': 'negative_revenue', 'revenue': -1402203722485.0, 'net_revenue': 118953027893654.0}
+  4. {'symbol': 'HPG', 'year': 2022, 'issue': 'negative_revenue', 'revenue': -1361536216226.0, 'net_revenue': 141409274460632.0}
+  5. {'symbol': 'HPG', 'year': 2021, 'issue': 'negative_revenue', 'revenue': -1185569987855.0, 'net_revenue': 149679789979345.0}
+
+--------------------------------------------------------------------------------
+CHECK: accounting_equation
+Status: PASS
+Message: Accounting equation balanced for all entries
+Count: 0
+
+--------------------------------------------------------------------------------
+CHECK: null_rates
+Status: PASS
+Message: All critical fields have acceptable null rates
+Count: 0
+
+--------------------------------------------------------------------------------
+CHECK: duplicates
+Status: WARN
+Message: Found 20 sets of duplicate entries
+Count: 20
+Examples:
+  1. {'table': 'income_statement', 'symbol': 'NDT', 'year': 2016, 'quarter': None, 'count': 13}
+  2. {'table': 'income_statement', 'symbol': 'NDT', 'year': 2017, 'quarter': None, 'count': 13}
+  3. {'table': 'income_statement', 'symbol': 'NDT', 'year': 2018, 'quarter': None, 'count': 13}
+  4. {'table': 'income_statement', 'symbol': 'NDT', 'year': 2019, 'quarter': None, 'count': 13}
+  5. {'table': 'income_statement', 'symbol': 'NDT', 'year': 2020, 'quarter': None, 'count': 13}
+
+--------------------------------------------------------------------------------
+CHECK: negative_metrics
+Status: WARN
+Message: Found 20 entries with suspicious negative values
+Count: 20
+Examples:
+  1. {'symbol': 'ABC', 'year': 2021, 'issue': 'negative_ratio', 'roe': -8.6435869705, 'roa': -0.6503436436, 'current_ratio': 0.5853361003, 'quick_ratio': 0.316814095}
+  2. {'symbol': 'AGF', 'year': 2020, 'issue': 'negative_ratio', 'roe': -4.1213555855, 'roa': -0.3409770278, 'current_ratio': 0.4766842168, 'quick_ratio': 0.1107949741}
+  3. {'symbol': 'AGM', 'year': 2023, 'issue': 'negative_ratio', 'roe': -1.6623557546, 'roa': -0.1525414771, 'current_ratio': 0.2917354574, 'quick_ratio': 0.2448374131}
+  4. {'symbol': 'APT', 'year': 2024, 'issue': 'negative_ratio', 'roe': 0.1475073225, 'roa': -1.1634785528, 'current_ratio': 0.0660379297, 'quick_ratio': 0.0316039847}
+  5. {'symbol': 'APT', 'year': 2020, 'issue': 'negative_ratio', 'roe': 0.2758335396, 'roa': -1.2244963437, 'current_ratio': 0.0881945967, 'quick_ratio': 0.0242841811}
+
+--------------------------------------------------------------------------------
+CHECK: extreme_outliers
+Status: WARN
+Message: Found 10 extreme outliers (may be data errors)
+Count: 10
+Examples:
+  1. {'symbol': 'ATG', 'year': 2024, 'metric': 'roe', 'value': 80.8652788105, 'issue': 'extremely_high'}
+  2. {'symbol': 'ATG', 'year': 2024, 'metric': 'roe', 'value': 80.8652788105, 'issue': 'extremely_high'}
+  3. {'symbol': 'DCT', 'year': 2016, 'metric': 'roe', 'value': 46.9741873752, 'issue': 'extremely_high'}
+  4. {'symbol': 'TSD', 'year': 2022, 'metric': 'roe', 'value': 36.5206730949, 'issue': 'extremely_high'}
+  5. {'symbol': 'TCK', 'year': 2019, 'metric': 'roe', 'value': 34.3980662626, 'issue': 'extremely_high'}
+
+--------------------------------------------------------------------------------
+CHECK: liquidity_extremes
+Status: FAIL
+Message: Found 78611 annual balance_sheet rows with computed current ratio > 20x (possible mapping/data issues)
+Count: 78611
+Examples:
+  1. {'symbol': 'VCP', 'year': 2023, 'asset_current': 847109577325.0, 'liabilities_current': 1.0, 'computed_current_ratio': 847109577325.0}
+  2. {'symbol': 'VCP', 'year': 2023, 'asset_current': 847109577325.0, 'liabilities_current': 1.0, 'computed_current_ratio': 847109577325.0}
+  3. {'symbol': 'CLC', 'year': 2016, 'asset_current': 755733646657.0, 'liabilities_current': 1.0, 'computed_current_ratio': 755733646657.0}
+  4. {'symbol': 'CLC', 'year': 2016, 'asset_current': 755733646657.0, 'liabilities_current': 1.0, 'computed_current_ratio': 755733646657.0}
+  5. {'symbol': 'TTH', 'year': 2024, 'asset_current': 611683916509.0, 'liabilities_current': 1.0, 'computed_current_ratio': 611683916509.0}
+
+--------------------------------------------------------------------------------
+CHECK: data_freshness
+Status: WARN
+Message: 10 symbols have data >1 year old
+Count: 10
+Examples:
+  1. {'symbol': 'A32', 'latest_year': 2024, 'years_behind': 0}
+  2. {'symbol': 'ACE', 'latest_year': 2024, 'years_behind': 0}
+  3. {'symbol': 'ACS', 'latest_year': 2024, 'years_behind': 0}
+  4. {'symbol': 'AG1', 'latest_year': 2024, 'years_behind': 0}
+  5. {'symbol': 'AGX', 'latest_year': 2024, 'years_behind': 0}

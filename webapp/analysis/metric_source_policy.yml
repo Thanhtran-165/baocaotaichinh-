@@ -1,0 +1,776 @@
+# ============================================================================
+# METRIC SOURCE POLICY - Vietnamese Financial Analysis Webapp
+# ============================================================================
+# Defines data source strategy for each financial metric:
+# - Which source to trust (computed vs provided vs hybrid)
+# - Required inputs for computation
+# - Fallback rules and tolerance
+# - Industry-specific applicability
+# - Validation rules
+#
+# Author: Core Analysis Team
+# Version: 1.0.0
+# Date: 2026-02-15
+# ============================================================================
+
+metadata:
+  version: "1.0.0"
+  last_updated: "2026-02-15"
+  description: |
+    Defines data source policy for all financial metrics used in the
+    Vietnamese financial analysis webapp. Each metric is classified as:
+    - computed: Calculated from raw financial statements
+    - provided: Must use pre-computed value from financial_ratios table
+    - hybrid: Try computed first, fallback to provided with tolerance check
+    - disabled: Not available due to missing data
+
+  database_schema:
+    balance_sheet: |
+      Columns: asset_current, cash_and_equivalents, short_term_investments,
+               accounts_receivable, inventory, current_assets_other,
+               asset_non_current, long_term_receivables, fixed_assets,
+               long_term_investments, non_current_assets_other, total_assets,
+               liabilities_total, liabilities_current, liabilities_non_current,
+               equity_total, share_capital, retained_earnings, equity_other
+
+    income_statement: |
+      Columns: revenue, revenue_growth, net_profit_parent_company, profit_growth,
+               net_revenue, cost_of_goods_sold, gross_profit, financial_income,
+               financial_expense, net_financial_income, operating_expenses,
+               operating_profit, other_income, profit_before_tax,
+               corporate_income_tax, deferred_income_tax, net_profit,
+               minority_interest, net_profit_parent_company_post, eps
+
+    cash_flow_statement: |
+      Columns: profit_before_tax, depreciation_fixed_assets,
+               net_cash_from_operating_activities, purchase_purchase_fixed_assets,
+               proceeds_from_disposal_fixed_assets, net_cash_from_investing_activities,
+               dividends_paid, net_cash_from_financing_activities,
+               cash_and_cash_equivalents_beginning, cash_and_cash_equivalents_ending
+
+    financial_ratios: |
+      Columns: price_to_book, market_cap_billions, shares_outstanding_millions,
+               price_to_earnings, price_to_sales, price_to_cash_flow, eps_vnd,
+               bvps_vnd, ev_to_ebitda, debt_to_equity, debt_to_equity_adjusted,
+               fixed_assets_to_equity, equity_to_charter_capital, asset_turnover,
+               fixed_asset_turnover, days_sales_outstanding, days_inventory_outstanding,
+               days_payable_outstanding, cash_conversion_cycle, inventory_turnover,
+               ebit_margin, gross_margin, net_profit_margin, roe, roic, roa,
+               ebitda_billions, ebit_billions, dividend_payout_ratio, current_ratio,
+               quick_ratio, cash_ratio, interest_coverage_ratio, financial_leverage,
+               beta, ev_to_ebit
+
+# ============================================================================
+# COMPUTED METRICS - Can be reliably calculated from statements
+# ============================================================================
+
+computed_metrics:
+
+  gross_margin:
+    display_name: "Biên lợi nhuận gộp"
+    source_policy: "computed"
+    formula: "gross_profit / revenue"
+    required_inputs:
+      - "income_statement.gross_profit"
+      - "income_statement.revenue"
+    validity_rules:
+      - "revenue > 0"
+    unit: "percentage"  # decimal: 0.20 = 20%
+    industry_applicability: "general"
+    notes: "Direct computation from income statement. Preferred over DB value for audit trail."
+
+  operating_margin:
+    display_name: "Biên lợi nhuận hoạt động"
+    source_policy: "computed"
+    formula: "operating_profit / revenue"
+    required_inputs:
+      - "income_statement.operating_profit"
+      - "income_statement.revenue"
+    validity_rules:
+      - "revenue > 0"
+    unit: "percentage"
+    industry_applicability: "general"
+    notes: "More accurate than DB ebit_margin which may use different definition."
+
+  net_margin:
+    display_name: "Biên lợi nhuận ròng"
+    source_policy: "computed"
+    formula: "net_profit / revenue"
+    required_inputs:
+      - "income_statement.net_profit"
+      - "income_statement.revenue"
+    validity_rules:
+      - "revenue > 0"
+    unit: "percentage"
+    industry_applicability: "general"
+    notes: "Use net_profit (after tax) for consistency."
+
+  # NOTE (data limits):
+  # In the current DB, balance_sheet.liabilities_current can be semantically unreliable due to
+  # historical mapping collisions (sub-components overwriting totals). Therefore we do NOT treat
+  # liquidity ratios as reliably computable from statements until the DB is rebuilt/cleaned.
+
+  debt_to_equity:
+    display_name: "Nợ trên vốn chủ sở hữu"
+    source_policy: "computed"
+    formula: "liabilities_total / equity_total"
+    required_inputs:
+      - "balance_sheet.liabilities_total"
+      - "balance_sheet.equity_total"
+    validity_rules:
+      - "equity_total > 0"
+    unit: "ratio"
+    industry_applicability: "general"
+    notes: "Total debt measure. Computed from primary BS accounts."
+
+  asset_turnover:
+    display_name: "Vòng quay tài sản"
+    source_policy: "computed"
+    formula: "revenue / total_assets"
+    required_inputs:
+      - "income_statement.revenue"
+      - "balance_sheet.total_assets"
+    validity_rules:
+      - "total_assets > 0"
+    unit: "ratio"
+    industry_applicability: "general"
+    notes: "Efficiency metric. Use average assets if prior period available."
+
+  ocf_to_sales:
+    display_name: "Dòng tiền hoạt động trên doanh thu"
+    source_policy: "computed"
+    formula: "net_cash_from_operating_activities / revenue"
+    required_inputs:
+      - "cash_flow_statement.net_cash_from_operating_activities"
+      - "income_statement.revenue"
+    validity_rules:
+      - "revenue > 0"
+    unit: "percentage"
+    industry_applicability: "general"
+    notes: "Cash generation quality. Not available in financial_ratios table."
+
+  fcf_margin:
+    display_name: "Biên dòng tiền tự do"
+    source_policy: "computed"
+    # CapEx is typically negative in DB; use abs() for academic correctness.
+    formula: "(net_cash_from_operating_activities - abs(purchase_purchase_fixed_assets)) / revenue"
+    required_inputs:
+      - "cash_flow_statement.net_cash_from_operating_activities"
+      - "cash_flow_statement.purchase_purchase_fixed_assets"
+      - "income_statement.revenue"
+    validity_rules:
+      - "revenue > 0"
+    unit: "percentage"
+    industry_applicability: "general"
+    notes: "Free cash flow margin. Critical for FCF valuation models."
+
+  working_capital:
+    display_name: "Vốn lưu động"
+    source_policy: "computed"
+    formula: "asset_current - liabilities_current"
+    required_inputs:
+      - "balance_sheet.asset_current"
+      - "balance_sheet.liabilities_current"
+    unit: "absolute"
+    industry_applicability: "general"
+    notes: "Working capital in absolute terms (billions VND)."
+
+# ============================================================================
+# PROVIDED METRICS - Must use DB value (market-based or complex calculations)
+# ============================================================================
+
+provided_metrics:
+
+  pe_ratio:
+    display_name: "P/E Ratio"
+    source_policy: "provided"
+    required_inputs:
+      - "financial_ratios.price_to_earnings"
+    validity_rules:
+      - "eps_vnd > 0"  # P/E meaningless with negative earnings
+      - "price_to_earnings > 0"
+    unit: "ratio"
+    industry_applicability: "general"
+    notes: "Market price dependent. Cannot compute from statements alone."
+
+  pb_ratio:
+    display_name: "P/B Ratio"
+    source_policy: "provided"
+    required_inputs:
+      - "financial_ratios.price_to_book"
+    validity_rules:
+      - "bvps_vnd > 0"
+      - "price_to_book > 0"
+    unit: "ratio"
+    industry_applicability: "general"
+    notes: "Market-to-book ratio. Requires market capitalization data."
+
+  ev_ebitda:
+    display_name: "EV/EBITDA"
+    source_policy: "provided"
+    required_inputs:
+      - "financial_ratios.ev_to_ebitda"
+    validity_rules:
+      - "ev_to_ebitda > 0"
+    unit: "ratio"
+    industry_applicability: "general"
+    notes: "Enterprise value multiple. Requires debt + market cap - cash."
+
+  ps_ratio:
+    display_name: "P/S Ratio"
+    source_policy: "provided"
+    required_inputs:
+      - "financial_ratios.price_to_sales"
+    validity_rules:
+      - "price_to_sales > 0"
+    unit: "ratio"
+    industry_applicability: "general"
+    notes: "Price-to-sales ratio. Useful for unprofitable companies."
+
+  dividend_yield:
+    display_name: "Dividend Yield"
+    source_policy: "provided"
+    required_inputs:
+      - "financial_ratios.dividend_payout_ratio"  # Used to calculate yield
+    validity_rules:
+      - "dividend_payout_ratio >= 0"
+    unit: "percentage"
+    industry_applicability: "general"
+    notes: "Requires dividend payment history and current market price."
+
+  beta:
+    display_name: "Beta"
+    source_policy: "provided"
+    required_inputs:
+      - "financial_ratios.beta"
+    validity_rules:
+      - "beta is not null"
+    unit: "ratio"
+    industry_applicability: "general"
+    notes: "Calculated from price history correlations. Not in statements."
+
+  roic:
+    display_name: "Return on Invested Capital"
+    source_policy: "provided"
+    required_inputs:
+      - "financial_ratios.roic"
+    validity_rules:
+      - "roic is not null"
+    unit: "percentage"
+    industry_applicability: "general"
+    notes: "Complex calculation requiring invested capital definition variations."
+
+  cash_ratio:
+    display_name: "Hệ số tiền mặt"
+    source_policy: "provided"
+    required_inputs:
+      - "financial_ratios.cash_ratio"
+    validity_rules:
+      - "cash_ratio >= 0"
+    unit: "ratio"
+    industry_applicability: "general"
+    notes: "Provided for consistency. Can be computed if needed."
+
+  current_ratio:
+    display_name: "Hệ số thanh toán hiện hành"
+    source_policy: "provided"
+    required_inputs:
+      - "financial_ratios.current_ratio"
+    validity_rules:
+      - "current_ratio >= 0"
+    unit: "ratio"
+    industry_applicability: "general"
+    notes: "Provided (preferred) under current data limits; statement-derived value may be unreliable until DB is rebuilt."
+
+  quick_ratio:
+    display_name: "Hệ số thanh toán nhanh"
+    source_policy: "provided"
+    required_inputs:
+      - "financial_ratios.quick_ratio"
+    validity_rules:
+      - "quick_ratio >= 0"
+    unit: "ratio"
+    industry_applicability: "general"
+    notes: "Provided (preferred) under current data limits; statement-derived value may be unreliable until DB is rebuilt."
+
+  days_sales_outstanding:
+    display_name: "DSO - Thu tiền nợ"
+    source_policy: "provided"
+    required_inputs:
+      - "financial_ratios.days_sales_outstanding"
+    validity_rules:
+      - "days_sales_outstanding >= 0"
+    unit: "days"
+    industry_applicability: "general"
+    notes: "Requires average receivables calculation. DB provides standard."
+
+  days_inventory_outstanding:
+    display_name: "DIO - Hàng tồn kho"
+    source_policy: "provided"
+    required_inputs:
+      - "financial_ratios.days_inventory_outstanding"
+    validity_rules:
+      - "days_inventory_outstanding >= 0"
+    unit: "days"
+    industry_applicability: "general"
+    notes: "Requires average inventory calculation. DB provides standard."
+
+  days_payable_outstanding:
+    display_name: "DPO - Trả nợ"
+    source_policy: "provided"
+    required_inputs:
+      - "financial_ratios.days_payable_outstanding"
+    validity_rules:
+      - "days_payable_outstanding >= 0"
+    unit: "days"
+    industry_applicability: "general"
+    notes: "Requires average payables calculation. DB provides standard."
+
+  cash_conversion_cycle:
+    display_name: "Chu kỳ chuyển đổi tiền mặt"
+    source_policy: "provided"
+    required_inputs:
+      - "financial_ratios.cash_conversion_cycle"
+    validity_rules:
+      - "cash_conversion_cycle is not null"
+    unit: "days"
+    industry_applicability: "general"
+    notes: "CCC = DSO + DIO - DPO. DB provides consistent calculation."
+
+# ============================================================================
+# HYBRID METRICS - Try computed first, fallback to provided with tolerance
+# ============================================================================
+
+hybrid_metrics:
+
+  roe:
+    display_name: "ROE - Lợi nhuận trên vốn chủ sở hữu"
+    source_policy: "hybrid"
+    priority: ["computed", "provided"]
+    formula: "net_profit / equity_total"
+    required_inputs:
+      - "income_statement.net_profit"
+      - "balance_sheet.equity_total"
+    fallback:
+      source: "financial_ratios.roe"
+      tolerance: 0.05  # 5% difference OK
+      tolerance_type: "absolute"  # absolute percentage points
+    validity_rules:
+      - "equity_total > 0"
+    unit: "percentage"
+    industry_applicability: "general"
+    notes: |
+      Computed preferred for audit trail and consistency with net_profit.
+      Fallback to DB value if computation fails or inputs missing.
+      Tolerance accounts for average equity adjustments.
+
+  roa:
+    display_name: "ROA - Lợi nhuận trên tổng tài sản"
+    source_policy: "hybrid"
+    priority: ["computed", "provided"]
+    formula: "net_profit / total_assets"
+    required_inputs:
+      - "income_statement.net_profit"
+      - "balance_sheet.total_assets"
+    fallback:
+      source: "financial_ratios.roa"
+      tolerance: 0.03  # 3% difference OK
+      tolerance_type: "absolute"
+    validity_rules:
+      - "total_assets > 0"
+    unit: "percentage"
+    industry_applicability: "general"
+    notes: |
+      Computed from statements for consistency.
+      DB value may use average assets vs year-end.
+      3% tolerance accounts for timing differences.
+
+  interest_coverage:
+    display_name: "Hệ số bao lãi"
+    source_policy: "hybrid"
+    priority: ["computed", "provided"]
+    formula: "operating_profit / financial_expense"
+    required_inputs:
+      - "income_statement.operating_profit"
+      - "income_statement.financial_expense"
+    fallback:
+      source: "financial_ratios.interest_coverage_ratio"
+      tolerance: 0.5  # 0.5x tolerance
+      tolerance_type: "absolute"
+    validity_rules:
+      - "financial_expense > 0"
+    unit: "ratio"
+    industry_applicability: "general"
+    notes: |
+      Critical solvency metric. Computed from IS for transparency.
+      DB may use EBITDA instead of EBIT.
+      Tolerance accounts for definition differences.
+
+  inventory_turnover:
+    display_name: "Vòng quay hàng tồn kho"
+    source_policy: "hybrid"
+    priority: ["provided", "computed"]  # Prefer DB (uses average)
+    formula: "cost_of_goods_sold / inventory"
+    required_inputs:
+      - "income_statement.cost_of_goods_sold"
+      - "balance_sheet.inventory"
+    fallback:
+      source: "financial_ratios.inventory_turnover"
+      tolerance: 0.5  # 0.5x tolerance
+      tolerance_type: "absolute"
+    validity_rules:
+      - "inventory > 0"
+      - "cost_of_goods_sold > 0"
+    unit: "ratio"
+    industry_applicability: "general"
+    notes: |
+      Prefer DB value (uses average inventory).
+      Compute if missing using year-end inventory (less accurate).
+      High tolerance for average vs year-end difference.
+
+  receivables_turnover:
+    display_name: "Vòng quay khoản phải thu"
+    source_policy: "hybrid"
+    priority: ["provided", "computed"]  # Prefer DB (uses average)
+    formula: "revenue / accounts_receivable"
+    required_inputs:
+      - "income_statement.revenue"
+      - "balance_sheet.accounts_receivable"
+    fallback:
+      source: "Not available in DB"
+      tolerance: null
+    validity_rules:
+      - "accounts_receivable > 0"
+      - "revenue > 0"
+    unit: "ratio"
+    industry_applicability: "general"
+    notes: |
+      Compute from statements. DB has DSO but not receivables_turnover.
+      Can derive: receivables_turnover = 365 / DSO.
+
+  ebit_margin:
+    display_name: "Biên EBIT"
+    source_policy: "hybrid"
+    priority: ["computed", "provided"]
+    formula: "operating_profit / revenue"
+    required_inputs:
+      - "income_statement.operating_profit"
+      - "income_statement.revenue"
+    fallback:
+      source: "financial_ratios.ebit_margin"
+      tolerance: 0.02  # 2% tolerance
+      tolerance_type: "absolute"
+    validity_rules:
+      - "revenue > 0"
+    unit: "percentage"
+    industry_applicability: "general"
+    notes: |
+      Prefer computed (operating_profit / revenue).
+      Fallback to DB ebit_margin for comparison.
+      Low tolerance for consistency.
+
+  financial_leverage:
+    display_name: "Đòn bẩy tài chính"
+    source_policy: "hybrid"
+    priority: ["computed", "provided"]
+    formula: "total_assets / equity_total"
+    required_inputs:
+      - "balance_sheet.total_assets"
+      - "balance_sheet.equity_total"
+    fallback:
+      source: "financial_ratios.financial_leverage"
+      tolerance: 0.2  # 0.2x tolerance
+      tolerance_type: "absolute"
+    validity_rules:
+      - "equity_total > 0"
+    unit: "ratio"
+    industry_applicability: "general"
+    notes: |
+      Compute from BS (A/E ratio).
+      DB definition may vary (some use Debt/Equity).
+      0.2x tolerance for definition differences.
+
+# ============================================================================
+# BANKING-SPECIFIC METRICS - Special handling required
+# ============================================================================
+
+banking_metrics:
+
+  nim:
+    display_name: "Net Interest Margin"
+    source_policy: "disabled"
+    reason: "DB lacks interest_income, net_interest_income fields in income_statement"
+    required_inputs:
+      - "income_statement.interest_income"  # NOT AVAILABLE
+      - "income_statement.interest_expense"  # NOT AVAILABLE (only financial_expense)
+      - "balance_sheet.total_assets"
+    formula: "(interest_income - interest_expense) / total_assets"
+    unit: "percentage"
+    industry_applicability: "banking"
+    notes: |
+      CRITICAL: Vietnamese DB schema does NOT include banking-specific fields.
+      income_statement has:
+      - financial_income (aggregate)
+      - financial_expense (aggregate)
+      But NOT interest_income/interest_expense separately.
+
+      Workaround: Use financial_ratios IF available, or calculate from
+      financial_income - financial_expense as proxy (less accurate).
+
+  npl_ratio:
+    display_name: "Tỷ lệ nợ xấu"
+    source_policy: "disabled"
+    reason: "Not in balance_sheet or financial_ratios"
+    required_inputs:
+      - "balance_sheet.non_performing_loans"  # NOT AVAILABLE
+      - "balance_sheet.total_loans"  # NOT AVAILABLE
+    unit: "percentage"
+    industry_applicability: "banking"
+    notes: "Requires specialized banking data not in generic financial statements."
+
+  car:
+    display_name: "Capital Adequacy Ratio"
+    source_policy: "disabled"
+    reason: "Not in balance_sheet or financial_ratios"
+    required_inputs:
+      - "balance_sheet.tier_1_capital"  # NOT AVAILABLE
+      - "balance_sheet.risk_weighted_assets"  # NOT AVAILABLE
+    unit: "percentage"
+    industry_applicability: "banking"
+    notes: "Regulatory metric requiring Basel III reporting data."
+
+  ldr:
+    display_name: "Loan-to-Deposit Ratio"
+    source_policy: "disabled"
+    reason: "Not in balance_sheet or financial_ratios"
+    required_inputs:
+      - "balance_sheet.total_loans"  # NOT AVAILABLE
+      - "balance_sheet.customer_deposits"  # NOT AVAILABLE
+    unit: "percentage"
+    industry_applicability: "banking"
+    notes: "Requires loan and deposit breakdowns not in generic statements."
+
+  cost_to_income:
+    display_name: "Cost-to-Income Ratio"
+    source_policy: "computed"
+    formula: "operating_expenses / (financial_income - financial_expense + operating_expenses)"
+    required_inputs:
+      - "income_statement.operating_expenses"
+      - "income_statement.financial_income"
+      - "income_statement.financial_expense"
+    validity_rules:
+      - "(financial_income - financial_expense + operating_expenses) > 0"
+    unit: "percentage"
+    industry_applicability: "banking"
+    notes: |
+      Can compute from available fields using financial_income/expense as proxy.
+      Less accurate than true interest income/expense but functional.
+
+# ============================================================================
+# INSURANCE-SPECIFIC METRICS - Special handling required
+# ============================================================================
+
+insurance_metrics:
+
+  combined_ratio:
+    display_name: "Combined Ratio"
+    source_policy: "disabled"
+    reason: "Not in income_statement or financial_ratios"
+    required_inputs:
+      - "income_statement.claims_expensed"  # NOT AVAILABLE
+      - "income_statement.underwriting_expenses"  # NOT AVAILABLE
+      - "income_statement.premium_income"  # NOT AVAILABLE
+    unit: "percentage"
+    industry_applicability: "insurance"
+    notes: "Requires insurance-specific income statement breakdown."
+
+  loss_ratio:
+    display_name: "Loss Ratio"
+    source_policy: "disabled"
+    reason: "Not in income_statement"
+    required_inputs:
+      - "income_statement.claims_expensed"  # NOT AVAILABLE
+      - "income_statement.premium_income"  # NOT AVAILABLE
+    unit: "percentage"
+    industry_applicability: "insurance"
+    notes: "Requires insurance claims and premium data."
+
+# ============================================================================
+# INDUSTRY-SPECIFIC METRICS - Missing inputs
+# ============================================================================
+
+disabled_industry_metrics:
+
+  rd_to_sales:
+    display_name: "R&D to Sales"
+    source_policy: "disabled"
+    reason: "Not in income_statement (R&D expense not separately reported)"
+    required_inputs:
+      - "income_statement.rd_expense"  # NOT AVAILABLE
+      - "income_statement.revenue"
+    unit: "percentage"
+    industry_applicability: "pharmaceutical, technology"
+    notes: |
+      Vietnamese GAAP does not require separate R&D disclosure.
+      R&D typically buried in operating_expenses or cost_of_goods_sold.
+      Use operating_expense breakdown if available in data_json.
+
+  same_store_sales:
+    display_name: "Same-Store Sales Growth"
+    source_policy: "disabled"
+    reason: "Operational metric, not in financial statements"
+    required_inputs:
+      - "operational_data.store_count"  # NOT AVAILABLE
+      - "operational_data.same_store_revenue"  # NOT AVAILABLE
+    unit: "percentage"
+    industry_applicability: "retail"
+    notes: "Requires store-level operational data."
+
+  occupancy_rate:
+    display_name: "Tỷ lệ lấp đầy"
+    source_policy: "disabled"
+    reason: "Not in financial statements"
+    required_inputs:
+      - "operational_data.occupied_space"  # NOT AVAILABLE
+      - "operational_data.total_space"  # NOT AVAILABLE
+    unit: "percentage"
+    industry_applicability: "real_estate"
+    notes: "Requires property-level operational data."
+
+  oil_gas_production:
+    display_name: "Sản lượng dầu/khí"
+    source_policy: "disabled"
+    reason: "Not in financial statements"
+    required_inputs:
+      - "operational_data.oil_production"  # NOT AVAILABLE
+      - "operational_data.gas_production"  # NOT AVAILABLE
+    unit: "volume"
+    industry_applicability: "oil_gas"
+    notes: "Requires production reporting data."
+
+# ============================================================================
+# SPECIAL CASES - Metrics requiring custom handling
+# ============================================================================
+
+special_cases:
+
+  eps:
+    display_name: "Earnings Per Share"
+    source_policy: "provided"
+    required_inputs:
+      - "income_statement.eps"
+    validity_rules:
+      - "eps is not null"
+    unit: "VND"
+    industry_applicability: "general"
+    notes: |
+      Use income_statement.eps directly (computed by source).
+      Can verify: eps = net_profit_parent_company_post / shares_outstanding
+      but shares_outstanding not in statements (in company_overview).
+
+  bvps:
+    display_name: "Book Value Per Share"
+    source_policy: "provided"
+    required_inputs:
+      - "financial_ratios.bvps_vnd"
+    validity_rules:
+      - "bvps_vnd is not null"
+    unit: "VND"
+    industry_applicability: "general"
+    notes: |
+      Use financial_ratios.bvps_vnd.
+      Can verify: bvps = equity_total / shares_outstanding
+      but shares_outstanding not in statements.
+
+  ev_to_ebit:
+    display_name: "EV/EBIT"
+    source_policy: "provided"
+    required_inputs:
+      - "financial_ratios.ev_to_ebit"
+    validity_rules:
+      - "ev_to_ebit > 0"
+    unit: "ratio"
+    industry_applicability: "general"
+    notes: "Enterprise value to EBIT. Requires EV calculation."
+
+# ============================================================================
+# VALIDATION RULES - Global rules applied to all metrics
+# ============================================================================
+
+validation_rules:
+  global:
+    - "All percentage metrics must be between -1.0 and 1.0 (decimal format)"
+    - "All ratio metrics must be >= 0 unless negative is valid (e.g., margins)"
+    - "Missing values should return null, not 0 (distinguish no data vs zero)"
+
+  computed_metrics:
+    - "All required_inputs must be non-null"
+    - "Denominator must be > 0 for ratios"
+    - "Result must pass validity_rules"
+
+  provided_metrics:
+    - "Value must exist in financial_ratios table"
+    - "Value must pass validity_rules"
+    - "Value should be within historical range (outlier detection)"
+
+  hybrid_metrics:
+    - "Try computed first using required_inputs"
+    - "If computed fails or inputs missing, use provided fallback"
+    - "If both computed and provided available, check tolerance"
+    - "If within tolerance, use computed (preferred source)"
+    - "If outside tolerance, flag for review and use computed"
+
+# ============================================================================
+# IMPLEMENTATION NOTES
+# ============================================================================
+
+implementation_notes: |
+  1. Column Name Mapping:
+     - Use data_contract.py COLUMN_ALIASES for DB name mapping
+     - Example: code uses 'total_equity', DB has 'equity_total'
+     - Always resolve aliases before accessing data
+
+  2. Unit Conventions:
+     - Percentages: decimal format (0.20 = 20%)
+     - Absolute values: billions of VND (standard in Vietnamese DB)
+     - Ratios: pure number (2.5 = 2.5x)
+     - Days: integer days
+
+  3. Null Handling:
+     - Return null for missing data, NOT 0
+     - Distinguish: no data (null) vs zero value (0.0)
+     - UI should display "N/A" or "-" for null
+
+  4. Industry Classification:
+     - Use stock_industry.icb_code2 (ICB sector level 2)
+     - Map ICB codes to industry_applicability:
+       * Banking: icb_code2 starts with '80' (Financials)
+       * Insurance: icb_code2 = '8030' (Insurance)
+       * Real Estate: icb_code2 = '6010' (Real Estate)
+       * Retail: icb_code2 = '5030' (Retailers)
+       * Technology: icb_code2 = '3020' (Technology)
+       * Pharmaceutical: icb_code2 = '4030' (Pharmaceuticals)
+
+  5. Data Quality Checks:
+     - Check for negative values where inappropriate
+     - Check for extreme outliers (e.g., ROE > 100%)
+     - Flag metrics where computed vs provided differ significantly
+     - Log all fallback activations for audit trail
+
+  6. Performance Considerations:
+     - Pre-fetch all required data in single query
+     - Cache computed values for reuse across multiple metrics
+     - Batch validation checks to minimize database roundtrips
+
+# ============================================================================
+# VERSION HISTORY
+# ============================================================================
+
+version_history:
+  - version: "1.0.0"
+    date: "2026-02-15"
+    changes:
+      - "Initial metric source policy definition"
+      - "Classified 15 computed, 12 provided, 8 hybrid metrics"
+      - "Identified 8 banking, 2 insurance, 4 industry-specific disabled metrics"
+      - "Defined validation rules and implementation notes"

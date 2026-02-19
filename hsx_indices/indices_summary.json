@@ -1,0 +1,98 @@
+[
+  {
+    "index_code":"VNINDEX",
+    "index_name":"VN Index - Chỉ số giá toàn thị trường",
+    "num_stocks":0,
+    "tickers":"N\/A"
+  },
+  {
+    "index_code":"VN30",
+    "index_name":"VN30 Index - Chỉ số 30 công ty lớn nhất",
+    "num_stocks":0,
+    "tickers":"N\/A"
+  },
+  {
+    "index_code":"VN30F1M",
+    "index_name":"VN30 Futures - Hợp đồng tương lai VN30",
+    "num_stocks":0,
+    "tickers":"N\/A"
+  },
+  {
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "num_stocks":0,
+    "tickers":"N\/A"
+  },
+  {
+    "index_code":"VNSML",
+    "index_name":"VN Small Cap Index - Chỉ số vốn hóa nhỏ",
+    "num_stocks":0,
+    "tickers":"N\/A"
+  },
+  {
+    "index_code":"VNALL",
+    "index_name":"VN All Share - Chỉ số tất cả cổ phiếu",
+    "num_stocks":0,
+    "tickers":"N\/A"
+  },
+  {
+    "index_code":"VNFIN",
+    "index_name":"VN Finance Index - Chỉ số tài chính",
+    "num_stocks":0,
+    "tickers":"N\/A"
+  },
+  {
+    "index_code":"VNREAL",
+    "index_name":"VN Real Estate Index - Chỉ số bất động sản",
+    "num_stocks":0,
+    "tickers":"N\/A"
+  },
+  {
+    "index_code":"VNUTIL",
+    "index_name":"VN Utilities Index - Chỉ số tiện ích",
+    "num_stocks":0,
+    "tickers":"N\/A"
+  },
+  {
+    "index_code":"VNENER",
+    "index_name":"VN Energy Index - Chỉ số năng lượng",
+    "num_stocks":0,
+    "tickers":"N\/A"
+  },
+  {
+    "index_code":"VNMAT",
+    "index_name":"VN Materials Index - Chỉ số vật liệu",
+    "num_stocks":0,
+    "tickers":"N\/A"
+  },
+  {
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "num_stocks":0,
+    "tickers":"N\/A"
+  },
+  {
+    "index_code":"VNCON",
+    "index_name":"VN Consumer Staples Index - Chỉ số hàng tiêu dùng thiết yếu",
+    "num_stocks":0,
+    "tickers":"N\/A"
+  },
+  {
+    "index_code":"VNDIS",
+    "index_name":"VN Consumer Discretionary Index - Chỉ số hàng tiêu dùng xa xỉ",
+    "num_stocks":0,
+    "tickers":"N\/A"
+  },
+  {
+    "index_code":"VNHEAL",
+    "index_name":"VN Healthcare Index - Chỉ số y tế",
+    "num_stocks":0,
+    "tickers":"N\/A"
+  },
+  {
+    "index_code":"VNTech",
+    "index_name":"VN Technology Index - Chỉ số công nghệ",
+    "num_stocks":0,
+    "tickers":"N\/A"
+  }
+]

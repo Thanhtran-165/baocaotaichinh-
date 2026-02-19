@@ -1,0 +1,371 @@
+[
+  {
+    "ticker":"VIC",
+    "company_name_en":"VINGROUP JOINT STOCK COMPANY",
+    "sector":"Real Estate",
+    "index_code":"VNREAL",
+    "index_name":"VN Real Estate Index - Chỉ số bất động sản",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"VHM",
+    "company_name_en":"VINHOMES JOINT STOCK COMPANY",
+    "sector":"Real Estate",
+    "index_code":"VNREAL",
+    "index_name":"VN Real Estate Index - Chỉ số bất động sản",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"BCM",
+    "company_name_en":"TCT DT VA PT CN - CTCP",
+    "sector":"Real Estate",
+    "index_code":"VNREAL",
+    "index_name":"VN Real Estate Index - Chỉ số bất động sản",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"VRE",
+    "company_name_en":"VINCOM RETAIL JOINT STOCK COMPANY",
+    "sector":"Real Estate",
+    "index_code":"VNREAL",
+    "index_name":"VN Real Estate Index - Chỉ số bất động sản",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"KDH",
+    "company_name_en":"KHANG DIEN HOUSE TRADING AND INVESTMENT JOINT STOCK COMPANY",
+    "sector":"Real Estate",
+    "index_code":"VNREAL",
+    "index_name":"VN Real Estate Index - Chỉ số bất động sản",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"KBC",
+    "company_name_en":"KINH BAC CITY DEVELOPMENT HOLDING CORPORATION",
+    "sector":"Real Estate",
+    "index_code":"VNREAL",
+    "index_name":"VN Real Estate Index - Chỉ số bất động sản",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"VPI",
+    "company_name_en":"CTCP DT VAN PHU - INVEST",
+    "sector":"Real Estate",
+    "index_code":"VNREAL",
+    "index_name":"VN Real Estate Index - Chỉ số bất động sản",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"SIP",
+    "company_name_en":"CTCP DAU TU SAI GON VRG",
+    "sector":"Real Estate",
+    "index_code":"VNREAL",
+    "index_name":"VN Real Estate Index - Chỉ số bất động sản",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"PDR",
+    "company_name_en":"PHAT DAT REAL ESTATE DEVELOPMENT CORP",
+    "sector":"Real Estate",
+    "index_code":"VNREAL",
+    "index_name":"VN Real Estate Index - Chỉ số bất động sản",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"DXG",
+    "company_name_en":"DAT XANH GROUP JOINT STOCK COMPANY",
+    "sector":"Real Estate",
+    "index_code":"VNREAL",
+    "index_name":"VN Real Estate Index - Chỉ số bất động sản",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"NLG",
+    "company_name_en":"NAM LONG INVESTMENT CORPORATION",
+    "sector":"Real Estate",
+    "index_code":"VNREAL",
+    "index_name":"VN Real Estate Index - Chỉ số bất động sản",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"SJS",
+    "company_name_en":"SONG DA URBAN & INDUSTRIAL ZONE INVESTMENT AND DEVELOPMENT JOINT STOCK COMPANY",
+    "sector":"Real Estate",
+    "index_code":"VNREAL",
+    "index_name":"VN Real Estate Index - Chỉ số bất động sản",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"KOS",
+    "company_name_en":"CTCP KOSY",
+    "sector":"Real Estate",
+    "index_code":"VNREAL",
+    "index_name":"VN Real Estate Index - Chỉ số bất động sản",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"HDC",
+    "company_name_en":"BA RIA - VUNG TAU HOUSE DEVELOPMENT JOINT STOCK COMPANY",
+    "sector":"Real Estate",
+    "index_code":"VNREAL",
+    "index_name":"VN Real Estate Index - Chỉ số bất động sản",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"DXS",
+    "company_name_en":"CTCP DICH VU BDS DAT XANH",
+    "sector":"Real Estate",
+    "index_code":"VNREAL",
+    "index_name":"VN Real Estate Index - Chỉ số bất động sản",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"CRE",
+    "company_name_en":"CTCP BDS THE KY",
+    "sector":"Real Estate",
+    "index_code":"VNREAL",
+    "index_name":"VN Real Estate Index - Chỉ số bất động sản",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"QCG",
+    "company_name_en":"QUOC CUONG GIA LAI JOINT STOCK COMPANY",
+    "sector":"Real Estate",
+    "index_code":"VNREAL",
+    "index_name":"VN Real Estate Index - Chỉ số bất động sản",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"SCR",
+    "company_name_en":"SAI GON THUONG TIN REAL ESTATE JOINT STOCK COMPANY",
+    "sector":"Real Estate",
+    "index_code":"VNREAL",
+    "index_name":"VN Real Estate Index - Chỉ số bất động sản",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"ASM",
+    "company_name_en":"SAO MAI GROUP CORPORATION",
+    "sector":"Real Estate",
+    "index_code":"VNREAL",
+    "index_name":"VN Real Estate Index - Chỉ số bất động sản",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"AGG",
+    "company_name_en":"CTCP DTPT BDS AN GIA",
+    "sector":"Real Estate",
+    "index_code":"VNREAL",
+    "index_name":"VN Real Estate Index - Chỉ số bất động sản",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"KHG",
+    "company_name_en":"CTCP TD KHAI HOAN LAND",
+    "sector":"Real Estate",
+    "index_code":"VNREAL",
+    "index_name":"VN Real Estate Index - Chỉ số bất động sản",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"NBB",
+    "company_name_en":"577 INVESTMENT CORPORATION",
+    "sector":"Real Estate",
+    "index_code":"VNREAL",
+    "index_name":"VN Real Estate Index - Chỉ số bất động sản",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"SGR",
+    "company_name_en":"SAIGON REAL - ESTATE JOINT STOCK COMPANY",
+    "sector":"Real Estate",
+    "index_code":"VNREAL",
+    "index_name":"VN Real Estate Index - Chỉ số bất động sản",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"NTL",
+    "company_name_en":"TU LIEM URBAN DEVELOPMENT JOINT STOCK COMPANY",
+    "sector":"Real Estate",
+    "index_code":"VNREAL",
+    "index_name":"VN Real Estate Index - Chỉ số bất động sản",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"HQC",
+    "company_name_en":"HOANG QUAN CONSULTING - TRADING - SERVICE REAL ESTATE CORPORATION",
+    "sector":"Real Estate",
+    "index_code":"VNREAL",
+    "index_name":"VN Real Estate Index - Chỉ số bất động sản",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"LHG",
+    "company_name_en":"LONG HAU CORPORATION",
+    "sector":"Real Estate",
+    "index_code":"VNREAL",
+    "index_name":"VN Real Estate Index - Chỉ số bất động sản",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"HPX",
+    "company_name_en":"CTCP DAU TU HAI PHAT",
+    "sector":"Real Estate",
+    "index_code":"VNREAL",
+    "index_name":"VN Real Estate Index - Chỉ số bất động sản",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"D2D",
+    "company_name_en":"INDUSTRIAL URBAN DEVELOPMENT JOINT STOCK CORPORATION NO.2",
+    "sector":"Real Estate",
+    "index_code":"VNREAL",
+    "index_name":"VN Real Estate Index - Chỉ số bất động sản",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"TDC",
+    "company_name_en":"BINH DUONG TRADE AND DEVELOPMENT JOINT STOCK COMPANY",
+    "sector":"Real Estate",
+    "index_code":"VNREAL",
+    "index_name":"VN Real Estate Index - Chỉ số bất động sản",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"SSZ",
+    "company_name_en":"SONADEZI LONG THANH SHAREHOLDING COMPANY",
+    "sector":"Real Estate",
+    "index_code":"VNREAL",
+    "index_name":"VN Real Estate Index - Chỉ số bất động sản",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"ITC",
+    "company_name_en":"INVESTMENT AND TRADING OF REAL ESTATE JOINT STOCK COMPANY",
+    "sector":"Real Estate",
+    "index_code":"VNREAL",
+    "index_name":"VN Real Estate Index - Chỉ số bất động sản",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"HTN",
+    "company_name_en":"CTCP HUNG THINH INCONS",
+    "sector":"Real Estate",
+    "index_code":"VNREAL",
+    "index_name":"VN Real Estate Index - Chỉ số bất động sản",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"TEG",
+    "company_name_en":"TECGROUP JOINT STOCK COMPANY",
+    "sector":"Real Estate",
+    "index_code":"VNREAL",
+    "index_name":"VN Real Estate Index - Chỉ số bất động sản",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"VPH",
+    "company_name_en":"VAN PHAT HUNG CORPORATION",
+    "sector":"Real Estate",
+    "index_code":"VNREAL",
+    "index_name":"VN Real Estate Index - Chỉ số bất động sản",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"LDG",
+    "company_name_en":"LDG INVESTMENT JOINT STOCK COMPANY",
+    "sector":"Real Estate",
+    "index_code":"VNREAL",
+    "index_name":"VN Real Estate Index - Chỉ số bất động sản",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"FIR",
+    "company_name_en":"CTCP DIA OC FIRST REAL",
+    "sector":"Real Estate",
+    "index_code":"VNREAL",
+    "index_name":"VN Real Estate Index - Chỉ số bất động sản",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"CCL",
+    "company_name_en":"CUU LONG PETRO URBAN DEVELOPMENT AND INVESTMENT CORPORATION",
+    "sector":"Real Estate",
+    "index_code":"VNREAL",
+    "index_name":"VN Real Estate Index - Chỉ số bất động sản",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"HAR",
+    "company_name_en":"AN DUONG THAO DIEN REAL ESTATE TRADING INVESTMENT JOINT STOCK COMPANY",
+    "sector":"Real Estate",
+    "index_code":"VNREAL",
+    "index_name":"VN Real Estate Index - Chỉ số bất động sản",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"TDH",
+    "company_name_en":"THU DUC HOUSING DEVELOPMENT CORPORATION",
+    "sector":"Real Estate",
+    "index_code":"VNREAL",
+    "index_name":"VN Real Estate Index - Chỉ số bất động sản",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"PTL",
+    "company_name_en":"PETRO CAPITAL & INFRASTRUCTURE INVESTMENT JOINT STOCK COMPANY",
+    "sector":"Real Estate",
+    "index_code":"VNREAL",
+    "index_name":"VN Real Estate Index - Chỉ số bất động sản",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"DTA",
+    "company_name_en":"DA TAM JOINT STOCK COMPANY",
+    "sector":"Real Estate",
+    "index_code":"VNREAL",
+    "index_name":"VN Real Estate Index - Chỉ số bất động sản",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  }
+]

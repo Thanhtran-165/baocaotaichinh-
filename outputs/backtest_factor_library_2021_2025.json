@@ -1,0 +1,1940 @@
+{
+  "config": {
+    "start_hold_year": 2021,
+    "end_hold_year": 2025,
+    "top_n": 30,
+    "benchmark_symbol": "VNINDEX",
+    "return_mode": "total_return_cash_div",
+    "min_signal_coverage": 3,
+    "close_scale_vnd": 1000.0,
+    "investability_signal_year": {
+      "min_trading_days": 120,
+      "max_start_gap_days": 10,
+      "max_end_gap_days": 10,
+      "min_avg_dollar_volume_vnd": 200000000.0,
+      "max_zero_volume_frac": 0.05,
+      "max_stale_close_frac": 0.2
+    },
+    "investability_hold_year": {
+      "min_trading_days": 120,
+      "max_start_gap_days": 10,
+      "max_end_gap_days": 10,
+      "min_avg_dollar_volume_vnd": null,
+      "max_zero_volume_frac": 1.0,
+      "max_stale_close_frac": 1.0
+    },
+    "transaction_costs": {
+      "enabled": true,
+      "cost_bps_per_side": 10.0
+    },
+    "min_universe_for_ic": 50
+  },
+  "data_limits": {
+    "look_ahead_control": "signal_year = hold_year - 1 (no publication dates)",
+    "price_close_unit": "close * 1000.0 ~ VND (assumed)",
+    "total_return": "cash dividends only (events.DIV); no splits/rights adjustments",
+    "survivorship_bias": "DB does not provide delisted_date/status reliably; results may be survivorship-biased if delisted tickers are missing."
+  },
+  "strategies": {
+    "quality_value": {
+      "spec": {
+        "id": "quality_value",
+        "label": "Quality + Value",
+        "description": "Composite rank: ROE↑, Net margin↑, D/E↓, P/E↓, P/B↓.",
+        "components": [
+          [
+            "roe",
+            "higher",
+            null
+          ],
+          [
+            "net_profit_margin",
+            "higher",
+            null
+          ],
+          [
+            "debt_to_equity",
+            "lower",
+            "positive_only"
+          ],
+          [
+            "price_to_earnings",
+            "lower",
+            "positive_only"
+          ],
+          [
+            "price_to_book",
+            "lower",
+            "positive_only"
+          ]
+        ]
+      },
+      "summary": {
+        "gross": {
+          "years": 5,
+          "mean_return": -0.030438786554688825,
+          "volatility": 0.3863931194226814,
+          "sharpe": -0.07877673029004269,
+          "cagr": -0.12752835602643509,
+          "max_drawdown": -0.6870893839602451
+        },
+        "net": {
+          "years": 5,
+          "mean_return": -0.03179878655468884,
+          "volatility": 0.3865348004582613,
+          "sharpe": -0.08226629663613569,
+          "cagr": -0.12923299678633704,
+          "max_drawdown": -0.6886893839602451
+        },
+        "ic": {
+          "ic_mean": -0.12366817642217227,
+          "ic_std": 0.18732605732362714,
+          "ic_ir": -0.660176049125517,
+          "ic_t_stat": -1.4761985229618966,
+          "n_years": 5
+        },
+        "benchmark": {
+          "years": 5,
+          "mean_return": 0.11852161260789484,
+          "volatility": 0.28933869649558913,
+          "sharpe": 0.40962931693342186,
+          "cagr": 0.08307740032160793,
+          "max_drawdown": -0.3398641828026062
+        },
+        "active_vs_benchmark": {
+          "gross": {
+            "n_years": 5,
+            "mean_active": -0.1489603991625837,
+            "tracking_error": 0.2097680373533942,
+            "information_ratio": -0.7101196209012126,
+            "alpha": -0.16423636262345515,
+            "beta": 1.1288875769131572,
+            "corr": 0.8453330133883944
+          },
+          "net": {
+            "n_years": 5,
+            "mean_active": -0.1503203991625837,
+            "tracking_error": 0.20973846542606428,
+            "information_ratio": -0.716704009716204,
+            "alpha": -0.16568266268433324,
+            "beta": 1.1296157146677757,
+            "corr": 0.8455682076631039
+          }
+        },
+        "regimes": {
+          "market": {
+            "BULL": {
+              "years": 4,
+              "mean_return": 0.13242386279670024,
+              "volatility": 0.1393497239100788,
+              "sharpe": 0.9502987094696523,
+              "cagr": 0.12610522026530435,
+              "max_drawdown": 0.0
+            },
+            "BEAR": {
+              "years": 1,
+              "mean_return": -0.6886893839602451,
+              "volatility": null,
+              "sharpe": null,
+              "cagr": null,
+              "max_drawdown": 0.0
+            }
+          },
+          "volatility": {
+            "HIGH_VOL": {
+              "years": 3,
+              "mean_return": -0.12476331821170844,
+              "volatility": 0.5097777353128108,
+              "sharpe": -0.2447406184484517,
+              "cagr": -0.25696599764413885,
+              "max_drawdown": -0.6886893839602451
+            },
+            "LOW_VOL": {
+              "years": 2,
+              "mean_return": 0.10764801093084056,
+              "volatility": 0.11433240102152846,
+              "sharpe": 0.9415354699895679,
+              "cagr": 0.10469369834238385,
+              "max_drawdown": 0.0
+            }
+          },
+          "vol_threshold": 0.212306676287909
+        },
+        "stress_tests": {
+          "worst_benchmark_years": [
+            {
+              "hold_year": 2022,
+              "benchmark_return": -0.3398641828026062,
+              "portfolio_return_net": -0.6886893839602451,
+              "benchmark_vol_annualized": 0.2492429675073684
+            },
+            {
+              "hold_year": 2023,
+              "benchmark_return": 0.08241210843950575,
+              "portfolio_return_net": 0.1884932270025031,
+              "benchmark_vol_annualized": 0.16710090849947024
+            }
+          ],
+          "best_benchmark_years": [
+            {
+              "hold_year": 2025,
+              "benchmark_return": 0.3935308062470959,
+              "portfolio_return_net": 0.011035821386241701,
+              "benchmark_vol_annualized": 0.21311350991079406
+            },
+            {
+              "hold_year": 2021,
+              "benchmark_return": 0.3371888582469855,
+              "portfolio_return_net": 0.3033636079388781,
+              "benchmark_vol_annualized": 0.212306676287909
+            }
+          ],
+          "high_vol_years": [
+            {
+              "hold_year": 2022,
+              "benchmark_return": -0.3398641828026062,
+              "portfolio_return_net": -0.6886893839602451,
+              "benchmark_vol_annualized": 0.2492429675073684
+            },
+            {
+              "hold_year": 2025,
+              "benchmark_return": 0.3935308062470959,
+              "portfolio_return_net": 0.011035821386241701,
+              "benchmark_vol_annualized": 0.21311350991079406
+            }
+          ]
+        }
+      },
+      "yearly": [
+        {
+          "formation_year": 2020,
+          "hold_year": 2021,
+          "universe_n": 280,
+          "selected_n": 30,
+          "portfolio_return_gross": 0.3043636079388781,
+          "portfolio_return_net": 0.3033636079388781,
+          "transaction_cost": 0.001,
+          "turnover_one_way": 1.0,
+          "overlap_n": 0,
+          "benchmark_return": 0.3371888582469855,
+          "benchmark_vol_annualized": 0.212306676287909,
+          "ic_spearman": -0.35048952883874246,
+          "ic_by_industry": {
+            "Bất động sản": -0.43773069036226936,
+            "Xây dựng và Vật liệu": -0.537221431958274
+          },
+          "drops": {
+            "signal_year": {
+              "min_trading_days": 22,
+              "max_start_gap_days": 18,
+              "max_end_gap_days": 0,
+              "min_avg_dollar_volume_vnd": 999,
+              "max_zero_volume_frac": 27,
+              "max_stale_close_frac": 93
+            },
+            "hold_year": {
+              "min_trading_days": 0,
+              "max_start_gap_days": 0,
+              "max_end_gap_days": 0,
+              "max_zero_volume_frac": 0,
+              "max_stale_close_frac": 0
+            }
+          },
+          "regime": {
+            "market": "BULL",
+            "volatility": "HIGH_VOL"
+          },
+          "industry": {
+            "selected_weights": {
+              "Ngân hàng": 0.2,
+              "Bất động sản": 0.16666666666666666,
+              "Xây dựng và Vật liệu": 0.13333333333333333,
+              "Vận tải": 0.1,
+              "Thiết bị và Dịch vụ Y tế": 0.06666666666666667,
+              "Sản xuất & Phân phối Điện": 0.06666666666666667,
+              "Dược phẩm": 0.06666666666666667,
+              "Ô tô và phụ tùng": 0.03333333333333333,
+              "Bia và đồ uống": 0.03333333333333333,
+              "Công nghiệp nặng": 0.03333333333333333,
+              "Sản xuất thực phẩm": 0.03333333333333333,
+              "Thiết bị, Dịch vụ và Phân phối Dầu khí": 0.03333333333333333,
+              "Hóa chất": 0.03333333333333333
+            },
+            "selected_n": 30
+          }
+        },
+        {
+          "formation_year": 2021,
+          "hold_year": 2022,
+          "universe_n": 480,
+          "selected_n": 30,
+          "portfolio_return_gross": -0.6870893839602451,
+          "portfolio_return_net": -0.6886893839602451,
+          "transaction_cost": 0.0016,
+          "turnover_one_way": 0.8,
+          "overlap_n": 6,
+          "benchmark_return": -0.3398641828026062,
+          "benchmark_vol_annualized": 0.2492429675073684,
+          "ic_spearman": -0.2052231129475388,
+          "ic_by_industry": {
+            "Bất động sản": -0.19198524480214618,
+            "Dịch vụ tài chính": -0.4442577030812326,
+            "Sản xuất thực phẩm": 0.05362872421695951,
+            "Vận tải": -0.38954393770856505,
+            "Xây dựng và Vật liệu": -0.05820761516964048
+          },
+          "drops": {
+            "signal_year": {
+              "min_trading_days": 21,
+              "max_start_gap_days": 22,
+              "max_end_gap_days": 0,
+              "min_avg_dollar_volume_vnd": 819,
+              "max_zero_volume_frac": 110,
+              "max_stale_close_frac": 94
+            },
+            "hold_year": {
+              "min_trading_days": 0,
+              "max_start_gap_days": 0,
+              "max_end_gap_days": 1,
+              "max_zero_volume_frac": 0,
+              "max_stale_close_frac": 0
+            }
+          },
+          "regime": {
+            "market": "BEAR",
+            "volatility": "HIGH_VOL"
+          },
+          "industry": {
+            "selected_weights": {
+              "Dịch vụ tài chính": 0.4666666666666667,
+              "Bất động sản": 0.13333333333333333,
+              "Ngân hàng": 0.13333333333333333,
+              "Xây dựng và Vật liệu": 0.06666666666666667,
+              "Hóa chất": 0.06666666666666667,
+              "Vận tải": 0.03333333333333333,
+              "Tư vấn & Hỗ trợ Kinh doanh": 0.03333333333333333,
+              "Thiết bị và Dịch vụ Y tế": 0.03333333333333333,
+              "Ô tô và phụ tùng": 0.03333333333333333
+            },
+            "selected_n": 30
+          }
+        },
+        {
+          "formation_year": 2022,
+          "hold_year": 2023,
+          "universe_n": 491,
+          "selected_n": 30,
+          "portfolio_return_gross": 0.19015989366916977,
+          "portfolio_return_net": 0.1884932270025031,
+          "transaction_cost": 0.0016666666666666668,
+          "turnover_one_way": 0.8333333333333334,
+          "overlap_n": 5,
+          "benchmark_return": 0.08241210843950575,
+          "benchmark_vol_annualized": 0.16710090849947024,
+          "ic_spearman": -0.009430577139662628,
+          "ic_by_industry": {
+            "Bất động sản": 0.09004153740995846,
+            "Dịch vụ tài chính": -0.14222873900293254,
+            "Sản xuất thực phẩm": 0.006722689075630252,
+            "Xây dựng và Vật liệu": 0.0067048893135849665
+          },
+          "drops": {
+            "signal_year": {
+              "min_trading_days": 9,
+              "max_start_gap_days": 13,
+              "max_end_gap_days": 6,
+              "min_avg_dollar_volume_vnd": 881,
+              "max_zero_volume_frac": 60,
+              "max_stale_close_frac": 85
+            },
+            "hold_year": {
+              "min_trading_days": 0,
+              "max_start_gap_days": 0,
+              "max_end_gap_days": 0,
+              "max_zero_volume_frac": 0,
+              "max_stale_close_frac": 0
+            }
+          },
+          "regime": {
+            "market": "BULL",
+            "volatility": "LOW_VOL"
+          },
+          "industry": {
+            "selected_weights": {
+              "Ngân hàng": 0.3,
+              "Hóa chất": 0.13333333333333333,
+              "Vận tải": 0.1,
+              "Du lịch & Giải trí": 0.1,
+              "Xây dựng và Vật liệu": 0.06666666666666667,
+              "Truyền thông": 0.03333333333333333,
+              "Dịch vụ tài chính": 0.03333333333333333,
+              "Thiết bị và Dịch vụ Y tế": 0.03333333333333333,
+              "Thiết bị và Phần cứng": 0.03333333333333333,
+              "Công nghiệp nặng": 0.03333333333333333,
+              "Sản xuất thực phẩm": 0.03333333333333333,
+              "Bất động sản": 0.03333333333333333,
+              "Bán lẻ": 0.03333333333333333,
+              "Hàng cá nhân": 0.03333333333333333
+            },
+            "selected_n": 30
+          }
+        },
+        {
+          "formation_year": 2023,
+          "hold_year": 2024,
+          "universe_n": 351,
+          "selected_n": 30,
+          "portfolio_return_gross": 0.02813612819251137,
+          "portfolio_return_net": 0.02680279485917804,
+          "transaction_cost": 0.0013333333333333335,
+          "turnover_one_way": 0.6666666666666667,
+          "overlap_n": 10,
+          "benchmark_return": 0.11934047290849326,
+          "benchmark_vol_annualized": 0.13611584108344124,
+          "ic_spearman": 0.13209888251324278,
+          "ic_by_industry": {
+            "Bất động sản": 0.05998168498168496,
+            "Xây dựng và Vật liệu": 0.022527158376214974
+          },
+          "drops": {
+            "signal_year": {
+              "min_trading_days": 10,
+              "max_start_gap_days": 2,
+              "max_end_gap_days": 3,
+              "min_avg_dollar_volume_vnd": 967,
+              "max_zero_volume_frac": 49,
+              "max_stale_close_frac": 142
+            },
+            "hold_year": {
+              "min_trading_days": 0,
+              "max_start_gap_days": 0,
+              "max_end_gap_days": 0,
+              "max_zero_volume_frac": 0,
+              "max_stale_close_frac": 0
+            }
+          },
+          "regime": {
+            "market": "BULL",
+            "volatility": "LOW_VOL"
+          },
+          "industry": {
+            "selected_weights": {
+              "Ngân hàng": 0.3,
+              "Bất động sản": 0.23333333333333334,
+              "Du lịch & Giải trí": 0.13333333333333333,
+              "Xây dựng và Vật liệu": 0.1,
+              "Sản xuất thực phẩm": 0.06666666666666667,
+              "Dịch vụ tài chính": 0.06666666666666667,
+              "Ô tô và phụ tùng": 0.03333333333333333,
+              "Công nghiệp nặng": 0.03333333333333333,
+              "Lâm nghiệp và Giấy": 0.03333333333333333
+            },
+            "selected_n": 30
+          }
+        },
+        {
+          "formation_year": 2024,
+          "hold_year": 2025,
+          "universe_n": 334,
+          "selected_n": 30,
+          "portfolio_return_gross": 0.012235821386241701,
+          "portfolio_return_net": 0.011035821386241701,
+          "transaction_cost": 0.0012,
+          "turnover_one_way": 0.6,
+          "overlap_n": 12,
+          "benchmark_return": 0.3935308062470959,
+          "benchmark_vol_annualized": 0.21311350991079406,
+          "ic_spearman": -0.1852965456981602,
+          "ic_by_industry": {
+            "Bất động sản": -0.3997077732320281,
+            "Xây dựng và Vật liệu": -0.016182472989195677
+          },
+          "drops": {
+            "signal_year": {
+              "min_trading_days": 18,
+              "max_start_gap_days": 6,
+              "max_end_gap_days": 5,
+              "min_avg_dollar_volume_vnd": 922,
+              "max_zero_volume_frac": 53,
+              "max_stale_close_frac": 176
+            },
+            "hold_year": {
+              "min_trading_days": 0,
+              "max_start_gap_days": 0,
+              "max_end_gap_days": 0,
+              "max_zero_volume_frac": 0,
+              "max_stale_close_frac": 0
+            }
+          },
+          "regime": {
+            "market": "BULL",
+            "volatility": "HIGH_VOL"
+          },
+          "industry": {
+            "selected_weights": {
+              "Ngân hàng": 0.3,
+              "Bất động sản": 0.16666666666666666,
+              "Vận tải": 0.13333333333333333,
+              "Xây dựng và Vật liệu": 0.1,
+              "Hóa chất": 0.1,
+              "Sản xuất thực phẩm": 0.06666666666666667,
+              "Dịch vụ tài chính": 0.03333333333333333,
+              "Công nghiệp nặng": 0.03333333333333333,
+              "Khai khoáng": 0.03333333333333333,
+              "Du lịch & Giải trí": 0.03333333333333333
+            },
+            "selected_n": 30
+          }
+        }
+      ]
+    },
+    "quality": {
+      "spec": {
+        "id": "quality",
+        "label": "Quality",
+        "description": "Composite rank: ROE↑, Net margin↑, Interest coverage↑, D/E↓.",
+        "components": [
+          [
+            "roe",
+            "higher",
+            null
+          ],
+          [
+            "net_profit_margin",
+            "higher",
+            null
+          ],
+          [
+            "interest_coverage_ratio",
+            "higher",
+            "positive_only"
+          ],
+          [
+            "debt_to_equity",
+            "lower",
+            "positive_only"
+          ]
+        ]
+      },
+      "summary": {
+        "gross": {
+          "years": 5,
+          "mean_return": 0.0995990590052732,
+          "volatility": 0.3387956495727397,
+          "sharpe": 0.2939797459940205,
+          "cagr": 0.048628858107530704,
+          "max_drawdown": -0.4280773893974903
+        },
+        "net": {
+          "years": 5,
+          "mean_return": 0.09849239233860653,
+          "volatility": 0.3388588210902943,
+          "sharpe": 0.29065907749340153,
+          "cagr": 0.04742856458376066,
+          "max_drawdown": -0.42934405606415693
+        },
+        "ic": {
+          "ic_mean": 0.04950605843561704,
+          "ic_std": 0.23382565536550648,
+          "ic_ir": 0.21172209849356027,
+          "ic_t_stat": 0.4734250045705066,
+          "n_years": 5
+        },
+        "benchmark": {
+          "years": 5,
+          "mean_return": 0.11852161260789484,
+          "volatility": 0.28933869649558913,
+          "sharpe": 0.40962931693342186,
+          "cagr": 0.08307740032160793,
+          "max_drawdown": -0.3398641828026062
+        },
+        "active_vs_benchmark": {
+          "gross": {
+            "n_years": 5,
+            "mean_active": -0.01892255360262164,
+            "tracking_error": 0.22662858125702554,
+            "information_ratio": -0.08349588343034749,
+            "alpha": -0.004556367298088643,
+            "beta": 0.8787884674497244,
+            "corr": 0.750504057498732
+          },
+          "net": {
+            "n_years": 5,
+            "mean_active": -0.020029220269288318,
+            "tracking_error": 0.22653449913029342,
+            "information_ratio": -0.08841576160003924,
+            "alpha": -0.005723516646960983,
+            "beta": 0.8792987767585064,
+            "corr": 0.7507998790731769
+          }
+        },
+        "regimes": {
+          "market": {
+            "BULL": {
+              "years": 4,
+              "mean_return": 0.23045150443929738,
+              "volatility": 0.19238594646765164,
+              "sharpe": 1.1978603877806957,
+              "cagr": 0.21916343951158956,
+              "max_drawdown": 0.0
+            },
+            "BEAR": {
+              "years": 1,
+              "mean_return": -0.42934405606415693,
+              "volatility": null,
+              "sharpe": null,
+              "cagr": null,
+              "max_drawdown": 0.0
+            }
+          },
+          "volatility": {
+            "HIGH_VOL": {
+              "years": 3,
+              "mean_return": 0.015819914957502183,
+              "volatility": 0.45090854656943447,
+              "sharpe": 0.03508453117125849,
+              "cagr": -0.05497671051520636,
+              "max_drawdown": -0.42934405606415693
+            },
+            "LOW_VOL": {
+              "years": 2,
+              "mean_return": 0.22250110841026305,
+              "volatility": 0.03746503585514895,
+              "sharpe": 5.938900186043301,
+              "cagr": 0.22221403428716524,
+              "max_drawdown": 0.0
+            }
+          },
+          "vol_threshold": 0.212306676287909
+        },
+        "stress_tests": {
+          "worst_benchmark_years": [
+            {
+              "hold_year": 2022,
+              "benchmark_return": -0.3398641828026062,
+              "portfolio_return_net": -0.42934405606415693,
+              "benchmark_vol_annualized": 0.2492429675073684
+            },
+            {
+              "hold_year": 2023,
+              "benchmark_return": 0.08241210843950575,
+              "portfolio_return_net": 0.19600932749969008,
+              "benchmark_vol_annualized": 0.16710090849947024
+            }
+          ],
+          "best_benchmark_years": [
+            {
+              "hold_year": 2025,
+              "benchmark_return": 0.3935308062470959,
+              "portfolio_return_net": 0.004542334601270364,
+              "benchmark_vol_annualized": 0.21311350991079406
+            },
+            {
+              "hold_year": 2021,
+              "benchmark_return": 0.3371888582469855,
+              "portfolio_return_net": 0.4722614663353931,
+              "benchmark_vol_annualized": 0.212306676287909
+            }
+          ],
+          "high_vol_years": [
+            {
+              "hold_year": 2022,
+              "benchmark_return": -0.3398641828026062,
+              "portfolio_return_net": -0.42934405606415693,
+              "benchmark_vol_annualized": 0.2492429675073684
+            },
+            {
+              "hold_year": 2025,
+              "benchmark_return": 0.3935308062470959,
+              "portfolio_return_net": 0.004542334601270364,
+              "benchmark_vol_annualized": 0.21311350991079406
+            }
+          ]
+        }
+      },
+      "yearly": [
+        {
+          "formation_year": 2020,
+          "hold_year": 2021,
+          "universe_n": 267,
+          "selected_n": 30,
+          "portfolio_return_gross": 0.4732614663353931,
+          "portfolio_return_net": 0.4722614663353931,
+          "transaction_cost": 0.001,
+          "turnover_one_way": 1.0,
+          "overlap_n": 0,
+          "benchmark_return": 0.3371888582469855,
+          "benchmark_vol_annualized": 0.212306676287909,
+          "ic_spearman": -0.2976487840429516,
+          "ic_by_industry": {
+            "Bất động sản": -0.4114149008885851,
+            "Xây dựng và Vật liệu": -0.43029871977240397
+          },
+          "drops": {
+            "signal_year": {
+              "min_trading_days": 22,
+              "max_start_gap_days": 18,
+              "max_end_gap_days": 0,
+              "min_avg_dollar_volume_vnd": 999,
+              "max_zero_volume_frac": 27,
+              "max_stale_close_frac": 93
+            },
+            "hold_year": {
+              "min_trading_days": 0,
+              "max_start_gap_days": 0,
+              "max_end_gap_days": 0,
+              "max_zero_volume_frac": 0,
+              "max_stale_close_frac": 0
+            }
+          },
+          "regime": {
+            "market": "BULL",
+            "volatility": "HIGH_VOL"
+          },
+          "industry": {
+            "selected_weights": {
+              "Bất động sản": 0.2,
+              "Xây dựng và Vật liệu": 0.16666666666666666,
+              "Hóa chất": 0.1,
+              "Du lịch & Giải trí": 0.06666666666666667,
+              "Vận tải": 0.06666666666666667,
+              "Sản xuất thực phẩm": 0.06666666666666667,
+              "Bia và đồ uống": 0.06666666666666667,
+              "Công nghiệp nặng": 0.03333333333333333,
+              "Dược phẩm": 0.03333333333333333,
+              "Hàng gia dụng": 0.03333333333333333,
+              "Thiết bị và Dịch vụ Y tế": 0.03333333333333333,
+              "Ô tô và phụ tùng": 0.03333333333333333,
+              "Dịch vụ tài chính": 0.03333333333333333,
+              "Sản xuất & Phân phối Điện": 0.03333333333333333,
+              "Bán lẻ": 0.03333333333333333
+            },
+            "selected_n": 30
+          }
+        },
+        {
+          "formation_year": 2021,
+          "hold_year": 2022,
+          "universe_n": 457,
+          "selected_n": 30,
+          "portfolio_return_gross": -0.42807738939749024,
+          "portfolio_return_net": -0.42934405606415693,
+          "transaction_cost": 0.0012666666666666666,
+          "turnover_one_way": 0.6333333333333333,
+          "overlap_n": 11,
+          "benchmark_return": -0.3398641828026062,
+          "benchmark_vol_annualized": 0.2492429675073684,
+          "ic_spearman": 0.1711269372920132,
+          "ic_by_industry": {
+            "Bất động sản": 0.20972501676727026,
+            "Dịch vụ tài chính": -0.31316526610644263,
+            "Sản xuất thực phẩm": 0.43193277310924366,
+            "Vận tải": 0.10389321468298107,
+            "Xây dựng và Vật liệu": 0.21852830713590207
+          },
+          "drops": {
+            "signal_year": {
+              "min_trading_days": 21,
+              "max_start_gap_days": 22,
+              "max_end_gap_days": 0,
+              "min_avg_dollar_volume_vnd": 819,
+              "max_zero_volume_frac": 110,
+              "max_stale_close_frac": 94
+            },
+            "hold_year": {
+              "min_trading_days": 0,
+              "max_start_gap_days": 0,
+              "max_end_gap_days": 1,
+              "max_zero_volume_frac": 0,
+              "max_stale_close_frac": 0
+            }
+          },
+          "regime": {
+            "market": "BEAR",
+            "volatility": "HIGH_VOL"
+          },
+          "industry": {
+            "selected_weights": {
+              "Dịch vụ tài chính": 0.4,
+              "Vận tải": 0.13333333333333333,
+              "Xây dựng và Vật liệu": 0.1,
+              "Bất động sản": 0.1,
+              "Du lịch & Giải trí": 0.06666666666666667,
+              "Hóa chất": 0.06666666666666667,
+              "Công nghiệp nặng": 0.03333333333333333,
+              "Nước & Khí đốt": 0.03333333333333333,
+              "Truyền thông": 0.03333333333333333,
+              "Tư vấn & Hỗ trợ Kinh doanh": 0.03333333333333333
+            },
+            "selected_n": 30
+          }
+        },
+        {
+          "formation_year": 2022,
+          "hold_year": 2023,
+          "universe_n": 468,
+          "selected_n": 30,
+          "portfolio_return_gross": 0.1973426608330234,
+          "portfolio_return_net": 0.19600932749969008,
+          "transaction_cost": 0.0013333333333333335,
+          "turnover_one_way": 0.6666666666666667,
+          "overlap_n": 10,
+          "benchmark_return": 0.08241210843950575,
+          "benchmark_vol_annualized": 0.16710090849947024,
+          "ic_spearman": 0.11111812230457273,
+          "ic_by_industry": {
+            "Bất động sản": 0.16420421683579575,
+            "Dịch vụ tài chính": 0.09435483870967742,
+            "Sản xuất thực phẩm": 0.14089635854341737,
+            "Xây dựng và Vật liệu": 0.17569676700111483
+          },
+          "drops": {
+            "signal_year": {
+              "min_trading_days": 9,
+              "max_start_gap_days": 13,
+              "max_end_gap_days": 6,
+              "min_avg_dollar_volume_vnd": 881,
+              "max_zero_volume_frac": 60,
+              "max_stale_close_frac": 85
+            },
+            "hold_year": {
+              "min_trading_days": 0,
+              "max_start_gap_days": 0,
+              "max_end_gap_days": 0,
+              "max_zero_volume_frac": 0,
+              "max_stale_close_frac": 0
+            }
+          },
+          "regime": {
+            "market": "BULL",
+            "volatility": "LOW_VOL"
+          },
+          "industry": {
+            "selected_weights": {
+              "Vận tải": 0.26666666666666666,
+              "Hóa chất": 0.16666666666666666,
+              "Xây dựng và Vật liệu": 0.13333333333333333,
+              "Du lịch & Giải trí": 0.1,
+              "Sản xuất & Phân phối Điện": 0.1,
+              "Truyền thông": 0.06666666666666667,
+              "Thiết bị và Phần cứng": 0.03333333333333333,
+              "Lâm nghiệp và Giấy": 0.03333333333333333,
+              "Sản xuất thực phẩm": 0.03333333333333333,
+              "Dược phẩm": 0.03333333333333333,
+              "Nước & Khí đốt": 0.03333333333333333
+            },
+            "selected_n": 30
+          }
+        },
+        {
+          "formation_year": 2023,
+          "hold_year": 2024,
+          "universe_n": 333,
+          "selected_n": 30,
+          "portfolio_return_gross": 0.2500595559875027,
+          "portfolio_return_net": 0.24899288932083602,
+          "transaction_cost": 0.0010666666666666667,
+          "turnover_one_way": 0.5333333333333333,
+          "overlap_n": 14,
+          "benchmark_return": 0.11934047290849326,
+          "benchmark_vol_annualized": 0.13611584108344124,
+          "ic_spearman": 0.31334386854294355,
+          "ic_by_industry": {
+            "Bất động sản": 0.3143772893772893,
+            "Xây dựng và Vật liệu": 0.25084810367829236
+          },
+          "drops": {
+            "signal_year": {
+              "min_trading_days": 10,
+              "max_start_gap_days": 2,
+              "max_end_gap_days": 3,
+              "min_avg_dollar_volume_vnd": 967,
+              "max_zero_volume_frac": 49,
+              "max_stale_close_frac": 142
+            },
+            "hold_year": {
+              "min_trading_days": 0,
+              "max_start_gap_days": 0,
+              "max_end_gap_days": 0,
+              "max_zero_volume_frac": 0,
+              "max_stale_close_frac": 0
+            }
+          },
+          "regime": {
+            "market": "BULL",
+            "volatility": "LOW_VOL"
+          },
+          "industry": {
+            "selected_weights": {
+              "Xây dựng và Vật liệu": 0.16666666666666666,
+              "Sản xuất thực phẩm": 0.13333333333333333,
+              "Vận tải": 0.13333333333333333,
+              "Dịch vụ tài chính": 0.1,
+              "Bất động sản": 0.1,
+              "Du lịch & Giải trí": 0.06666666666666667,
+              "Hóa chất": 0.06666666666666667,
+              "Dược phẩm": 0.06666666666666667,
+              "Công nghiệp nặng": 0.03333333333333333,
+              "Lâm nghiệp và Giấy": 0.03333333333333333,
+              "Ô tô và phụ tùng": 0.03333333333333333,
+              "Sản xuất & Phân phối Điện": 0.03333333333333333,
+              "Truyền thông": 0.03333333333333333
+            },
+            "selected_n": 30
+          }
+        },
+        {
+          "formation_year": 2024,
+          "hold_year": 2025,
+          "universe_n": 315,
+          "selected_n": 30,
+          "portfolio_return_gross": 0.00540900126793703,
+          "portfolio_return_net": 0.004542334601270364,
+          "transaction_cost": 0.0008666666666666667,
+          "turnover_one_way": 0.43333333333333335,
+          "overlap_n": 17,
+          "benchmark_return": 0.3935308062470959,
+          "benchmark_vol_annualized": 0.21311350991079406,
+          "ic_spearman": -0.05040985191849268,
+          "ic_by_industry": {
+            "Bất động sản": -0.19661016949152546,
+            "Xây dựng và Vật liệu": 0.08792316926770707
+          },
+          "drops": {
+            "signal_year": {
+              "min_trading_days": 18,
+              "max_start_gap_days": 6,
+              "max_end_gap_days": 5,
+              "min_avg_dollar_volume_vnd": 922,
+              "max_zero_volume_frac": 53,
+              "max_stale_close_frac": 176
+            },
+            "hold_year": {
+              "min_trading_days": 0,
+              "max_start_gap_days": 0,
+              "max_end_gap_days": 0,
+              "max_zero_volume_frac": 0,
+              "max_stale_close_frac": 0
+            }
+          },
+          "regime": {
+            "market": "BULL",
+            "volatility": "HIGH_VOL"
+          },
+          "industry": {
+            "selected_weights": {
+              "Vận tải": 0.2,
+              "Bất động sản": 0.13333333333333333,
+              "Hóa chất": 0.13333333333333333,
+              "Sản xuất thực phẩm": 0.1,
+              "Dược phẩm": 0.1,
+              "Xây dựng và Vật liệu": 0.1,
+              "Bán lẻ": 0.06666666666666667,
+              "Công nghiệp nặng": 0.03333333333333333,
+              "Du lịch & Giải trí": 0.03333333333333333,
+              "Dịch vụ tài chính": 0.03333333333333333,
+              "Truyền thông": 0.03333333333333333,
+              "Ô tô và phụ tùng": 0.03333333333333333
+            },
+            "selected_n": 30
+          }
+        }
+      ]
+    },
+    "value": {
+      "spec": {
+        "id": "value",
+        "label": "Value",
+        "description": "Composite rank: P/E↓, P/B↓, EV/EBITDA↓ (valid only when >0).",
+        "components": [
+          [
+            "price_to_earnings",
+            "lower",
+            "positive_only"
+          ],
+          [
+            "price_to_book",
+            "lower",
+            "positive_only"
+          ],
+          [
+            "ev_to_ebitda",
+            "lower",
+            "positive_only"
+          ]
+        ]
+      },
+      "summary": {
+        "gross": {
+          "years": 5,
+          "mean_return": -0.09678939926205898,
+          "volatility": 0.3894261866997401,
+          "sharpe": -0.24854363308825625,
+          "cagr": -0.19653188185346082,
+          "max_drawdown": -0.7392081602005154
+        },
+        "net": {
+          "years": 5,
+          "mean_return": -0.09829606592872567,
+          "volatility": 0.3895345970836164,
+          "sharpe": -0.2523423250839661,
+          "cagr": -0.1984007680319767,
+          "max_drawdown": -0.7420262021361796
+        },
+        "ic": {
+          "ic_mean": -0.2982474043114537,
+          "ic_std": 0.13412364801053378,
+          "ic_ir": -2.223675009853818,
+          "ic_t_stat": -4.972288481900652,
+          "n_years": 5
+        },
+        "benchmark": {
+          "years": 5,
+          "mean_return": 0.11852161260789484,
+          "volatility": 0.28933869649558913,
+          "sharpe": 0.40962931693342186,
+          "cagr": 0.08307740032160793,
+          "max_drawdown": -0.3398641828026062
+        },
+        "active_vs_benchmark": {
+          "gross": {
+            "n_years": 5,
+            "mean_active": -0.2153110118699538,
+            "tracking_error": 0.25750344378288686,
+            "information_ratio": -0.8361480868251709,
+            "alpha": -0.21646332075066083,
+            "beta": 1.0097223523655485,
+            "corr": 0.7502108467121805
+          },
+          "net": {
+            "n_years": 5,
+            "mean_active": -0.21681767853662048,
+            "tracking_error": 0.2574121139767122,
+            "information_ratio": -0.8422978825162662,
+            "alpha": -0.21806305454122524,
+            "beta": 1.010507585723836,
+            "corr": 0.7505853134515758
+          }
+        },
+        "regimes": {
+          "market": {
+            "BULL": {
+              "years": 4,
+              "mean_return": 0.056913753191720394,
+              "volatility": 0.2042441759857954,
+              "sharpe": 0.27865545206869735,
+              "cagr": 0.04189113337581385,
+              "max_drawdown": -0.20993969265512413
+            },
+            "BEAR": {
+              "years": 1,
+              "mean_return": -0.7191353424105099,
+              "volatility": null,
+              "sharpe": null,
+              "cagr": null,
+              "max_drawdown": 0.0
+            }
+          },
+          "volatility": {
+            "HIGH_VOL": {
+              "years": 3,
+              "mean_return": -0.20262825401325602,
+              "volatility": 0.501759629248687,
+              "sharpe": -0.4038353071901435,
+              "cagr": -0.33171036918388574,
+              "max_drawdown": -0.7673605816953111
+            },
+            "LOW_VOL": {
+              "years": 2,
+              "mean_return": 0.05820221619806985,
+              "volatility": 0.14759511233109343,
+              "sharpe": 0.3943370161710197,
+              "cagr": 0.05304310062527473,
+              "max_drawdown": -0.04616328860123653
+            }
+          },
+          "vol_threshold": 0.212306676287909
+        },
+        "stress_tests": {
+          "worst_benchmark_years": [
+            {
+              "hold_year": 2022,
+              "benchmark_return": -0.3398641828026062,
+              "portfolio_return_net": -0.7191353424105099,
+              "benchmark_vol_annualized": 0.2492429675073684
+            },
+            {
+              "hold_year": 2023,
+              "benchmark_return": 0.08241210843950575,
+              "portfolio_return_net": 0.16256772099737624,
+              "benchmark_vol_annualized": 0.16710090849947024
+            }
+          ],
+          "best_benchmark_years": [
+            {
+              "hold_year": 2025,
+              "benchmark_return": 0.3935308062470959,
+              "portfolio_return_net": -0.17170276851025804,
+              "benchmark_vol_annualized": 0.21311350991079406
+            },
+            {
+              "hold_year": 2021,
+              "benchmark_return": 0.3371888582469855,
+              "portfolio_return_net": 0.28295334888099993,
+              "benchmark_vol_annualized": 0.212306676287909
+            }
+          ],
+          "high_vol_years": [
+            {
+              "hold_year": 2022,
+              "benchmark_return": -0.3398641828026062,
+              "portfolio_return_net": -0.7191353424105099,
+              "benchmark_vol_annualized": 0.2492429675073684
+            },
+            {
+              "hold_year": 2025,
+              "benchmark_return": 0.3935308062470959,
+              "portfolio_return_net": -0.17170276851025804,
+              "benchmark_vol_annualized": 0.21311350991079406
+            }
+          ]
+        }
+      },
+      "yearly": [
+        {
+          "formation_year": 2020,
+          "hold_year": 2021,
+          "universe_n": 236,
+          "selected_n": 30,
+          "portfolio_return_gross": 0.28395334888099993,
+          "portfolio_return_net": 0.28295334888099993,
+          "transaction_cost": 0.001,
+          "turnover_one_way": 1.0,
+          "overlap_n": 0,
+          "benchmark_return": 0.3371888582469855,
+          "benchmark_vol_annualized": 0.212306676287909,
+          "ic_spearman": -0.3251133214952503,
+          "ic_by_industry": {
+            "Bất động sản": -0.26780286582718194,
+            "Xây dựng và Vật liệu": -0.5194281524926686
+          },
+          "drops": {
+            "signal_year": {
+              "min_trading_days": 22,
+              "max_start_gap_days": 18,
+              "max_end_gap_days": 0,
+              "min_avg_dollar_volume_vnd": 999,
+              "max_zero_volume_frac": 27,
+              "max_stale_close_frac": 93
+            },
+            "hold_year": {
+              "min_trading_days": 0,
+              "max_start_gap_days": 0,
+              "max_end_gap_days": 0,
+              "max_zero_volume_frac": 0,
+              "max_stale_close_frac": 0
+            }
+          },
+          "regime": {
+            "market": "BULL",
+            "volatility": "HIGH_VOL"
+          },
+          "industry": {
+            "selected_weights": {
+              "Xây dựng và Vật liệu": 0.13333333333333333,
+              "Bất động sản": 0.1,
+              "Thiết bị và Dịch vụ Y tế": 0.1,
+              "Sản xuất thực phẩm": 0.1,
+              "Sản xuất & Phân phối Điện": 0.1,
+              "Vận tải": 0.1,
+              "Lâm nghiệp và Giấy": 0.06666666666666667,
+              "Hàng cá nhân": 0.06666666666666667,
+              "Dược phẩm": 0.06666666666666667,
+              "Bia và đồ uống": 0.03333333333333333,
+              "Thiết bị, Dịch vụ và Phân phối Dầu khí": 0.03333333333333333,
+              "Viễn thông di động": 0.03333333333333333,
+              "Hàng gia dụng": 0.03333333333333333,
+              "Ô tô và phụ tùng": 0.03333333333333333
+            },
+            "selected_n": 30
+          }
+        },
+        {
+          "formation_year": 2021,
+          "hold_year": 2022,
+          "universe_n": 399,
+          "selected_n": 30,
+          "portfolio_return_gross": -0.7174686757438432,
+          "portfolio_return_net": -0.7191353424105099,
+          "transaction_cost": 0.0016666666666666668,
+          "turnover_one_way": 0.8333333333333334,
+          "overlap_n": 5,
+          "benchmark_return": -0.3398641828026062,
+          "benchmark_vol_annualized": 0.2492429675073684,
+          "ic_spearman": -0.4773994030301886,
+          "ic_by_industry": {
+            "Bất động sản": -0.3973694316436252,
+            "Dịch vụ tài chính": -0.5237299465240641,
+            "Sản xuất thực phẩm": -0.4077540106951872,
+            "Xây dựng và Vật liệu": -0.32596376406736377
+          },
+          "drops": {
+            "signal_year": {
+              "min_trading_days": 21,
+              "max_start_gap_days": 22,
+              "max_end_gap_days": 0,
+              "min_avg_dollar_volume_vnd": 819,
+              "max_zero_volume_frac": 110,
+              "max_stale_close_frac": 94
+            },
+            "hold_year": {
+              "min_trading_days": 0,
+              "max_start_gap_days": 0,
+              "max_end_gap_days": 1,
+              "max_zero_volume_frac": 0,
+              "max_stale_close_frac": 0
+            }
+          },
+          "regime": {
+            "market": "BEAR",
+            "volatility": "HIGH_VOL"
+          },
+          "industry": {
+            "selected_weights": {
+              "Dịch vụ tài chính": 0.3333333333333333,
+              "Kim loại": 0.2,
+              "Xây dựng và Vật liệu": 0.16666666666666666,
+              "Bất động sản": 0.1,
+              "Thiết bị và Dịch vụ Y tế": 0.06666666666666667,
+              "Hàng cá nhân": 0.06666666666666667,
+              "Sản xuất thực phẩm": 0.03333333333333333,
+              "Hàng gia dụng": 0.03333333333333333
+            },
+            "selected_n": 30
+          }
+        },
+        {
+          "formation_year": 2022,
+          "hold_year": 2023,
+          "universe_n": 378,
+          "selected_n": 30,
+          "portfolio_return_gross": 0.1644343876640429,
+          "portfolio_return_net": 0.16256772099737624,
+          "transaction_cost": 0.0018666666666666666,
+          "turnover_one_way": 0.9333333333333333,
+          "overlap_n": 2,
+          "benchmark_return": 0.08241210843950575,
+          "benchmark_vol_annualized": 0.16710090849947024,
+          "ic_spearman": -0.14136720602095618,
+          "ic_by_industry": {
+            "Bất động sản": 0.10893707033315705,
+            "Sản xuất thực phẩm": -0.12866568914956011,
+            "Xây dựng và Vật liệu": -0.25322368996588224
+          },
+          "drops": {
+            "signal_year": {
+              "min_trading_days": 9,
+              "max_start_gap_days": 13,
+              "max_end_gap_days": 6,
+              "min_avg_dollar_volume_vnd": 881,
+              "max_zero_volume_frac": 60,
+              "max_stale_close_frac": 85
+            },
+            "hold_year": {
+              "min_trading_days": 0,
+              "max_start_gap_days": 0,
+              "max_end_gap_days": 0,
+              "max_zero_volume_frac": 0,
+              "max_stale_close_frac": 0
+            }
+          },
+          "regime": {
+            "market": "BULL",
+            "volatility": "LOW_VOL"
+          },
+          "industry": {
+            "selected_weights": {
+              "Vận tải": 0.23333333333333334,
+              "Khai khoáng": 0.13333333333333333,
+              "Xây dựng và Vật liệu": 0.1,
+              "Hóa chất": 0.1,
+              "Sản xuất thực phẩm": 0.1,
+              "Dịch vụ tài chính": 0.03333333333333333,
+              "Thiết bị và Dịch vụ Y tế": 0.03333333333333333,
+              "Hàng cá nhân": 0.03333333333333333,
+              "Du lịch & Giải trí": 0.03333333333333333,
+              "Tư vấn & Hỗ trợ Kinh doanh": 0.03333333333333333,
+              "Bất động sản": 0.03333333333333333,
+              "Lâm nghiệp và Giấy": 0.03333333333333333,
+              "Dược phẩm": 0.03333333333333333,
+              "Sản xuất & Phân phối Điện": 0.03333333333333333,
+              "Nước & Khí đốt": 0.03333333333333333
+            },
+            "selected_n": 30
+          }
+        },
+        {
+          "formation_year": 2023,
+          "hold_year": 2024,
+          "universe_n": 278,
+          "selected_n": 30,
+          "portfolio_return_gross": -0.044429955267903186,
+          "portfolio_return_net": -0.04616328860123652,
+          "transaction_cost": 0.0017333333333333335,
+          "turnover_one_way": 0.8666666666666667,
+          "overlap_n": 4,
+          "benchmark_return": 0.11934047290849326,
+          "benchmark_vol_annualized": 0.13611584108344124,
+          "ic_spearman": -0.192067451253968,
+          "ic_by_industry": {
+            "Bất động sản": -0.10885341074020319,
+            "Xây dựng và Vật liệu": -0.21356768424298492
+          },
+          "drops": {
+            "signal_year": {
+              "min_trading_days": 10,
+              "max_start_gap_days": 2,
+              "max_end_gap_days": 3,
+              "min_avg_dollar_volume_vnd": 967,
+              "max_zero_volume_frac": 49,
+              "max_stale_close_frac": 142
+            },
+            "hold_year": {
+              "min_trading_days": 0,
+              "max_start_gap_days": 0,
+              "max_end_gap_days": 0,
+              "max_zero_volume_frac": 0,
+              "max_stale_close_frac": 0
+            }
+          },
+          "regime": {
+            "market": "BULL",
+            "volatility": "LOW_VOL"
+          },
+          "industry": {
+            "selected_weights": {
+              "Xây dựng và Vật liệu": 0.23333333333333334,
+              "Bất động sản": 0.16666666666666666,
+              "Hóa chất": 0.13333333333333333,
+              "Sản xuất thực phẩm": 0.1,
+              "Vận tải": 0.1,
+              "Dịch vụ tài chính": 0.06666666666666667,
+              "Du lịch & Giải trí": 0.03333333333333333,
+              "Dược phẩm": 0.03333333333333333,
+              "Hàng cá nhân": 0.03333333333333333,
+              "Thiết bị và Dịch vụ Y tế": 0.03333333333333333,
+              "Hàng gia dụng": 0.03333333333333333,
+              "Nước & Khí đốt": 0.03333333333333333
+            },
+            "selected_n": 30
+          }
+        },
+        {
+          "formation_year": 2024,
+          "hold_year": 2025,
+          "universe_n": 286,
+          "selected_n": 30,
+          "portfolio_return_gross": -0.17043610184359137,
+          "portfolio_return_net": -0.17170276851025804,
+          "transaction_cost": 0.0012666666666666666,
+          "turnover_one_way": 0.6333333333333333,
+          "overlap_n": 11,
+          "benchmark_return": 0.3935308062470959,
+          "benchmark_vol_annualized": 0.21311350991079406,
+          "ic_spearman": -0.3552896397569055,
+          "ic_by_industry": {
+            "Bất động sản": -0.46979591836734685,
+            "Xây dựng và Vật liệu": -0.02735562310030395
+          },
+          "drops": {
+            "signal_year": {
+              "min_trading_days": 18,
+              "max_start_gap_days": 6,
+              "max_end_gap_days": 5,
+              "min_avg_dollar_volume_vnd": 922,
+              "max_zero_volume_frac": 53,
+              "max_stale_close_frac": 176
+            },
+            "hold_year": {
+              "min_trading_days": 0,
+              "max_start_gap_days": 0,
+              "max_end_gap_days": 0,
+              "max_zero_volume_frac": 0,
+              "max_stale_close_frac": 0
+            }
+          },
+          "regime": {
+            "market": "BULL",
+            "volatility": "HIGH_VOL"
+          },
+          "industry": {
+            "selected_weights": {
+              "Bất động sản": 0.16666666666666666,
+              "Vận tải": 0.16666666666666666,
+              "Hóa chất": 0.13333333333333333,
+              "Xây dựng và Vật liệu": 0.13333333333333333,
+              "Dịch vụ tài chính": 0.06666666666666667,
+              "Sản xuất thực phẩm": 0.06666666666666667,
+              "Khai khoáng": 0.06666666666666667,
+              "Hàng gia dụng": 0.03333333333333333,
+              "Công nghiệp nặng": 0.03333333333333333,
+              "Hàng cá nhân": 0.03333333333333333,
+              "Sản xuất & Phân phối Điện": 0.03333333333333333,
+              "Phần mềm & Dịch vụ Máy tính": 0.03333333333333333,
+              "Lâm nghiệp và Giấy": 0.03333333333333333
+            },
+            "selected_n": 30
+          }
+        }
+      ]
+    },
+    "momentum": {
+      "spec": {
+        "id": "momentum",
+        "label": "Momentum (12m proxy)",
+        "description": "Formation-year price return↑ as a simple momentum proxy under data limits.",
+        "components": [
+          [
+            "price_return_signal",
+            "higher",
+            null
+          ]
+        ]
+      },
+      "summary": {
+        "gross": {
+          "years": 0,
+          "mean_return": null,
+          "volatility": null,
+          "sharpe": null,
+          "cagr": null,
+          "max_drawdown": null
+        },
+        "net": {
+          "years": 0,
+          "mean_return": null,
+          "volatility": null,
+          "sharpe": null,
+          "cagr": null,
+          "max_drawdown": null
+        },
+        "ic": {
+          "ic_mean": null,
+          "ic_std": null,
+          "ic_ir": null,
+          "ic_t_stat": null,
+          "n_years": 0
+        },
+        "benchmark": {
+          "years": 5,
+          "mean_return": 0.11852161260789484,
+          "volatility": 0.28933869649558913,
+          "sharpe": 0.40962931693342186,
+          "cagr": 0.08307740032160793,
+          "max_drawdown": -0.3398641828026062
+        },
+        "active_vs_benchmark": {
+          "gross": {
+            "n_years": 0,
+            "mean_active": null,
+            "tracking_error": null,
+            "information_ratio": null,
+            "alpha": null,
+            "beta": null,
+            "corr": null
+          },
+          "net": {
+            "n_years": 0,
+            "mean_active": null,
+            "tracking_error": null,
+            "information_ratio": null,
+            "alpha": null,
+            "beta": null,
+            "corr": null
+          }
+        },
+        "regimes": {
+          "market": {},
+          "volatility": {},
+          "vol_threshold": 0.212306676287909
+        },
+        "stress_tests": {
+          "worst_benchmark_years": [],
+          "best_benchmark_years": [],
+          "high_vol_years": []
+        }
+      },
+      "yearly": [
+        {
+          "formation_year": 2020,
+          "hold_year": 2021,
+          "universe_n": 0,
+          "selected_n": 0,
+          "portfolio_return_gross": null,
+          "portfolio_return_net": null,
+          "transaction_cost": null,
+          "turnover_one_way": null,
+          "overlap_n": null,
+          "benchmark_return": 0.3371888582469855,
+          "benchmark_vol_annualized": 0.212306676287909,
+          "ic_spearman": null,
+          "drops": {
+            "signal_year": {
+              "min_trading_days": 22,
+              "max_start_gap_days": 18,
+              "max_end_gap_days": 0,
+              "min_avg_dollar_volume_vnd": 999,
+              "max_zero_volume_frac": 27,
+              "max_stale_close_frac": 93
+            },
+            "hold_year": {
+              "min_trading_days": 0,
+              "max_start_gap_days": 0,
+              "max_end_gap_days": 0,
+              "max_zero_volume_frac": 0,
+              "max_stale_close_frac": 0
+            }
+          },
+          "regime": {
+            "market": "BULL",
+            "volatility": "HIGH_VOL"
+          },
+          "industry": {
+            "selected_weights": {},
+            "selected_n": 0
+          }
+        },
+        {
+          "formation_year": 2021,
+          "hold_year": 2022,
+          "universe_n": 0,
+          "selected_n": 0,
+          "portfolio_return_gross": null,
+          "portfolio_return_net": null,
+          "transaction_cost": null,
+          "turnover_one_way": null,
+          "overlap_n": null,
+          "benchmark_return": -0.3398641828026062,
+          "benchmark_vol_annualized": 0.2492429675073684,
+          "ic_spearman": null,
+          "drops": {
+            "signal_year": {
+              "min_trading_days": 21,
+              "max_start_gap_days": 22,
+              "max_end_gap_days": 0,
+              "min_avg_dollar_volume_vnd": 819,
+              "max_zero_volume_frac": 110,
+              "max_stale_close_frac": 94
+            },
+            "hold_year": {
+              "min_trading_days": 0,
+              "max_start_gap_days": 0,
+              "max_end_gap_days": 0,
+              "max_zero_volume_frac": 0,
+              "max_stale_close_frac": 0
+            }
+          },
+          "regime": {
+            "market": "BEAR",
+            "volatility": "HIGH_VOL"
+          },
+          "industry": {
+            "selected_weights": {},
+            "selected_n": 0
+          }
+        },
+        {
+          "formation_year": 2022,
+          "hold_year": 2023,
+          "universe_n": 0,
+          "selected_n": 0,
+          "portfolio_return_gross": null,
+          "portfolio_return_net": null,
+          "transaction_cost": null,
+          "turnover_one_way": null,
+          "overlap_n": null,
+          "benchmark_return": 0.08241210843950575,
+          "benchmark_vol_annualized": 0.16710090849947024,
+          "ic_spearman": null,
+          "drops": {
+            "signal_year": {
+              "min_trading_days": 9,
+              "max_start_gap_days": 13,
+              "max_end_gap_days": 6,
+              "min_avg_dollar_volume_vnd": 881,
+              "max_zero_volume_frac": 60,
+              "max_stale_close_frac": 85
+            },
+            "hold_year": {
+              "min_trading_days": 0,
+              "max_start_gap_days": 0,
+              "max_end_gap_days": 0,
+              "max_zero_volume_frac": 0,
+              "max_stale_close_frac": 0
+            }
+          },
+          "regime": {
+            "market": "BULL",
+            "volatility": "LOW_VOL"
+          },
+          "industry": {
+            "selected_weights": {},
+            "selected_n": 0
+          }
+        },
+        {
+          "formation_year": 2023,
+          "hold_year": 2024,
+          "universe_n": 0,
+          "selected_n": 0,
+          "portfolio_return_gross": null,
+          "portfolio_return_net": null,
+          "transaction_cost": null,
+          "turnover_one_way": null,
+          "overlap_n": null,
+          "benchmark_return": 0.11934047290849326,
+          "benchmark_vol_annualized": 0.13611584108344124,
+          "ic_spearman": null,
+          "drops": {
+            "signal_year": {
+              "min_trading_days": 10,
+              "max_start_gap_days": 2,
+              "max_end_gap_days": 3,
+              "min_avg_dollar_volume_vnd": 967,
+              "max_zero_volume_frac": 49,
+              "max_stale_close_frac": 142
+            },
+            "hold_year": {
+              "min_trading_days": 0,
+              "max_start_gap_days": 0,
+              "max_end_gap_days": 0,
+              "max_zero_volume_frac": 0,
+              "max_stale_close_frac": 0
+            }
+          },
+          "regime": {
+            "market": "BULL",
+            "volatility": "LOW_VOL"
+          },
+          "industry": {
+            "selected_weights": {},
+            "selected_n": 0
+          }
+        },
+        {
+          "formation_year": 2024,
+          "hold_year": 2025,
+          "universe_n": 0,
+          "selected_n": 0,
+          "portfolio_return_gross": null,
+          "portfolio_return_net": null,
+          "transaction_cost": null,
+          "turnover_one_way": null,
+          "overlap_n": null,
+          "benchmark_return": 0.3935308062470959,
+          "benchmark_vol_annualized": 0.21311350991079406,
+          "ic_spearman": null,
+          "drops": {
+            "signal_year": {
+              "min_trading_days": 18,
+              "max_start_gap_days": 6,
+              "max_end_gap_days": 5,
+              "min_avg_dollar_volume_vnd": 922,
+              "max_zero_volume_frac": 53,
+              "max_stale_close_frac": 176
+            },
+            "hold_year": {
+              "min_trading_days": 0,
+              "max_start_gap_days": 0,
+              "max_end_gap_days": 0,
+              "max_zero_volume_frac": 0,
+              "max_stale_close_frac": 0
+            }
+          },
+          "regime": {
+            "market": "BULL",
+            "volatility": "HIGH_VOL"
+          },
+          "industry": {
+            "selected_weights": {},
+            "selected_n": 0
+          }
+        }
+      ]
+    },
+    "low_vol": {
+      "spec": {
+        "id": "low_vol",
+        "label": "Low Volatility",
+        "description": "Formation-year annualized volatility↓ (log returns).",
+        "components": [
+          [
+            "vol_annualized_signal",
+            "lower",
+            "positive_only"
+          ]
+        ]
+      },
+      "summary": {
+        "gross": {
+          "years": 0,
+          "mean_return": null,
+          "volatility": null,
+          "sharpe": null,
+          "cagr": null,
+          "max_drawdown": null
+        },
+        "net": {
+          "years": 0,
+          "mean_return": null,
+          "volatility": null,
+          "sharpe": null,
+          "cagr": null,
+          "max_drawdown": null
+        },
+        "ic": {
+          "ic_mean": null,
+          "ic_std": null,
+          "ic_ir": null,
+          "ic_t_stat": null,
+          "n_years": 0
+        },
+        "benchmark": {
+          "years": 5,
+          "mean_return": 0.11852161260789484,
+          "volatility": 0.28933869649558913,
+          "sharpe": 0.40962931693342186,
+          "cagr": 0.08307740032160793,
+          "max_drawdown": -0.3398641828026062
+        },
+        "active_vs_benchmark": {
+          "gross": {
+            "n_years": 0,
+            "mean_active": null,
+            "tracking_error": null,
+            "information_ratio": null,
+            "alpha": null,
+            "beta": null,
+            "corr": null
+          },
+          "net": {
+            "n_years": 0,
+            "mean_active": null,
+            "tracking_error": null,
+            "information_ratio": null,
+            "alpha": null,
+            "beta": null,
+            "corr": null
+          }
+        },
+        "regimes": {
+          "market": {},
+          "volatility": {},
+          "vol_threshold": 0.212306676287909
+        },
+        "stress_tests": {
+          "worst_benchmark_years": [],
+          "best_benchmark_years": [],
+          "high_vol_years": []
+        }
+      },
+      "yearly": [
+        {
+          "formation_year": 2020,
+          "hold_year": 2021,
+          "universe_n": 0,
+          "selected_n": 0,
+          "portfolio_return_gross": null,
+          "portfolio_return_net": null,
+          "transaction_cost": null,
+          "turnover_one_way": null,
+          "overlap_n": null,
+          "benchmark_return": 0.3371888582469855,
+          "benchmark_vol_annualized": 0.212306676287909,
+          "ic_spearman": null,
+          "drops": {
+            "signal_year": {
+              "min_trading_days": 22,
+              "max_start_gap_days": 18,
+              "max_end_gap_days": 0,
+              "min_avg_dollar_volume_vnd": 999,
+              "max_zero_volume_frac": 27,
+              "max_stale_close_frac": 93
+            },
+            "hold_year": {
+              "min_trading_days": 0,
+              "max_start_gap_days": 0,
+              "max_end_gap_days": 0,
+              "max_zero_volume_frac": 0,
+              "max_stale_close_frac": 0
+            }
+          },
+          "regime": {
+            "market": "BULL",
+            "volatility": "HIGH_VOL"
+          },
+          "industry": {
+            "selected_weights": {},
+            "selected_n": 0
+          }
+        },
+        {
+          "formation_year": 2021,
+          "hold_year": 2022,
+          "universe_n": 0,
+          "selected_n": 0,
+          "portfolio_return_gross": null,
+          "portfolio_return_net": null,
+          "transaction_cost": null,
+          "turnover_one_way": null,
+          "overlap_n": null,
+          "benchmark_return": -0.3398641828026062,
+          "benchmark_vol_annualized": 0.2492429675073684,
+          "ic_spearman": null,
+          "drops": {
+            "signal_year": {
+              "min_trading_days": 21,
+              "max_start_gap_days": 22,
+              "max_end_gap_days": 0,
+              "min_avg_dollar_volume_vnd": 819,
+              "max_zero_volume_frac": 110,
+              "max_stale_close_frac": 94
+            },
+            "hold_year": {
+              "min_trading_days": 0,
+              "max_start_gap_days": 0,
+              "max_end_gap_days": 0,
+              "max_zero_volume_frac": 0,
+              "max_stale_close_frac": 0
+            }
+          },
+          "regime": {
+            "market": "BEAR",
+            "volatility": "HIGH_VOL"
+          },
+          "industry": {
+            "selected_weights": {},
+            "selected_n": 0
+          }
+        },
+        {
+          "formation_year": 2022,
+          "hold_year": 2023,
+          "universe_n": 0,
+          "selected_n": 0,
+          "portfolio_return_gross": null,
+          "portfolio_return_net": null,
+          "transaction_cost": null,
+          "turnover_one_way": null,
+          "overlap_n": null,
+          "benchmark_return": 0.08241210843950575,
+          "benchmark_vol_annualized": 0.16710090849947024,
+          "ic_spearman": null,
+          "drops": {
+            "signal_year": {
+              "min_trading_days": 9,
+              "max_start_gap_days": 13,
+              "max_end_gap_days": 6,
+              "min_avg_dollar_volume_vnd": 881,
+              "max_zero_volume_frac": 60,
+              "max_stale_close_frac": 85
+            },
+            "hold_year": {
+              "min_trading_days": 0,
+              "max_start_gap_days": 0,
+              "max_end_gap_days": 0,
+              "max_zero_volume_frac": 0,
+              "max_stale_close_frac": 0
+            }
+          },
+          "regime": {
+            "market": "BULL",
+            "volatility": "LOW_VOL"
+          },
+          "industry": {
+            "selected_weights": {},
+            "selected_n": 0
+          }
+        },
+        {
+          "formation_year": 2023,
+          "hold_year": 2024,
+          "universe_n": 0,
+          "selected_n": 0,
+          "portfolio_return_gross": null,
+          "portfolio_return_net": null,
+          "transaction_cost": null,
+          "turnover_one_way": null,
+          "overlap_n": null,
+          "benchmark_return": 0.11934047290849326,
+          "benchmark_vol_annualized": 0.13611584108344124,
+          "ic_spearman": null,
+          "drops": {
+            "signal_year": {
+              "min_trading_days": 10,
+              "max_start_gap_days": 2,
+              "max_end_gap_days": 3,
+              "min_avg_dollar_volume_vnd": 967,
+              "max_zero_volume_frac": 49,
+              "max_stale_close_frac": 142
+            },
+            "hold_year": {
+              "min_trading_days": 0,
+              "max_start_gap_days": 0,
+              "max_end_gap_days": 0,
+              "max_zero_volume_frac": 0,
+              "max_stale_close_frac": 0
+            }
+          },
+          "regime": {
+            "market": "BULL",
+            "volatility": "LOW_VOL"
+          },
+          "industry": {
+            "selected_weights": {},
+            "selected_n": 0
+          }
+        },
+        {
+          "formation_year": 2024,
+          "hold_year": 2025,
+          "universe_n": 0,
+          "selected_n": 0,
+          "portfolio_return_gross": null,
+          "portfolio_return_net": null,
+          "transaction_cost": null,
+          "turnover_one_way": null,
+          "overlap_n": null,
+          "benchmark_return": 0.3935308062470959,
+          "benchmark_vol_annualized": 0.21311350991079406,
+          "ic_spearman": null,
+          "drops": {
+            "signal_year": {
+              "min_trading_days": 18,
+              "max_start_gap_days": 6,
+              "max_end_gap_days": 5,
+              "min_avg_dollar_volume_vnd": 922,
+              "max_zero_volume_frac": 53,
+              "max_stale_close_frac": 176
+            },
+            "hold_year": {
+              "min_trading_days": 0,
+              "max_start_gap_days": 0,
+              "max_end_gap_days": 0,
+              "max_zero_volume_frac": 0,
+              "max_stale_close_frac": 0
+            }
+          },
+          "regime": {
+            "market": "BULL",
+            "volatility": "HIGH_VOL"
+          },
+          "industry": {
+            "selected_weights": {},
+            "selected_n": 0
+          }
+        }
+      ]
+    }
+  }
+}

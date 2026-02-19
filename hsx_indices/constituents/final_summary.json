@@ -1,0 +1,86 @@
+[
+  {
+    "index_code":"VN30",
+    "index_name":"VN30 Index - Chỉ số 30 công ty lớn nhất",
+    "num_stocks":30,
+    "tickers":"VCB, BID, CTG, VHM, VIC, TCB, FPT, HPG, GAS, VPB, MBB, GVR, VNM, ACB, LPB, MSN, MWG, BCM, HDB, STB, SAB, VIB, SSI, VJC, PLX, VRE, SHB, TPB, BVH, POW"
+  },
+  {
+    "index_code":"VNREAL",
+    "index_name":"VN Real Estate Index - Chỉ số bất động sản",
+    "num_stocks":41,
+    "tickers":"VIC, VHM, BCM, VRE, KDH, KBC, VPI, SIP, PDR, DXG, NLG, SJS, KOS, HDC, DXS, CRE, QCG, SCR, ASM, AGG, KHG, NBB, SGR, NTL, HQC, LHG, HPX, D2D, TDC, SSZ, ITC, HTN, TEG, VPH, LDG, FIR, CCL, HAR, TDH, PTL, DTA"
+  },
+  {
+    "index_code":"VNFIN",
+    "index_name":"VN Finance Index - Chỉ số tài chính",
+    "num_stocks":40,
+    "tickers":"VCB, BID, VPB, TCB, CTG, MBB, ACB, LPB, HDB, STB, SSI, VIB, SHB, SSB, TPB, EIB, VIX, MSB, BVH, OCB, VND, VCI, NAB, HCM, FTS, BSI, EVF, DSE, CTS, VDS, BIC, ORS, AGR, TVS, MIG, BMI, APA, FIT, OGC, TCI"
+  },
+  {
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "num_stocks":76,
+    "tickers":"VJC, REE, GMD, GEX, VGC, VTP, VCG, TCH, DIG, CTR, BMP, HDG, CTD, PC1, CII, SZC, HAH, SCS, VSC, HHV, IJC, TLG, HHS, BCG, DPG, DVP, NCT, RAL, SAM, SGN, SHI, PET, TV2, FCN, VOS, LCG, TIP, CLC, TCL, DC4, VTO, NHA, VPG, VIP, TCD, CDC, SKG, VNS, VRC, SFI, HVH, TYA, HUB, HTI, BCE, TCO, MHC, ABS, ITD, HCD, C32, DQC, PHC, VNL, ABR, C47, HID, BKG, ST8, NO1, BRC, PTC, HTV, TNI, PIT, SBG"
+  },
+  {
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "num_stocks":75,
+    "tickers":"DGC, EIB, REE, KDH, MSB, PNJ, POW, VCI, OCB, FRT, GMD, NAB, HCM, VGC, VND, KBC, GEX, SIP, VPI, DCM, VIX, VTP, PDR, KDC, FTS, VHC, VTG, VCG, TCH, BSI, DSE, CTS, PC1, SZC, EVF, CII, DPM, HAG, NLG, CTR, PVG, PVD, DIG, VPI, SBT, HSG, SJS, DBC, BMP, BWE, HDG, PVT, CMG, DGW, PHR, KOS, CTD, IMP, NKG, SCS, CTS, HAH, TDM, NT2, PAN, HHV, TLG, HT1, ANV, HDC, DXS, PTB, PPC, BCG, AAA"
+  },
+  {
+    "index_code":"VNALL",
+    "index_name":"VN All Share - Chỉ số tất cả cổ phiếu",
+    "num_stocks":98,
+    "tickers":"VCB, BID, CTG, FPT, TCB, HPG, VHM, GAS, VIC, VPB, MBB, GVR, VNM, ACB, LPB, MSN, MWG, BCM, HDB, STB, SAB, BSC, HVN, VIB, VJC, PLX, SSI, VJX, SSB, VRE, BVH, EIB, SHB, TPB, DGC, PNJ, POW, OCB, VCI, MSB, GMD, FRT, NAB, HCM, VGC, VND, KBC, GEX, SIP, VPI, DCM, FTS, VHC, VTG, VCG, TCH, BSI, VIX, VTP, PDR, KDC, DPM, DXG, CTR, PVG, SJS, DBC, BMP, BWE, HDG, PVT, CMG, DGW, PHR, DSE, CTD, PC1, KOS, SZC, EVF, CII, IMP, NKG, SCS, HAH, TDM, NT2, PAN, HHV, TLG, HT1, ANV, HDC, DXS, PTB, PPC, BCG, AAA"
+  },
+  {
+    "index_code":"VNUTIL",
+    "index_name":"VN Utilities Index - Chỉ số tiện ích",
+    "num_stocks":0,
+    "tickers":"Not available on TradingView"
+  },
+  {
+    "index_code":"VNENER",
+    "index_name":"VN Energy Index - Chỉ số năng lượng",
+    "num_stocks":0,
+    "tickers":"Not available on TradingView"
+  },
+  {
+    "index_code":"VNMAT",
+    "index_name":"VN Materials Index - Chỉ số vật liệu",
+    "num_stocks":0,
+    "tickers":"Not available on TradingView"
+  },
+  {
+    "index_code":"VNCON",
+    "index_name":"VN Consumer Staples Index - Chỉ số hàng tiêu dùng thiết yếu",
+    "num_stocks":0,
+    "tickers":"Not available on TradingView"
+  },
+  {
+    "index_code":"VNDIS",
+    "index_name":"VN Consumer Discretionary Index - Chỉ số hàng tiêu dùng xa xỉ",
+    "num_stocks":0,
+    "tickers":"Not available on TradingView"
+  },
+  {
+    "index_code":"VNHEAL",
+    "index_name":"VN Healthcare Index - Chỉ số y tế",
+    "num_stocks":0,
+    "tickers":"Not available on TradingView"
+  },
+  {
+    "index_code":"VNTech",
+    "index_name":"VN Technology Index - Chỉ số công nghệ",
+    "num_stocks":0,
+    "tickers":"Not available on TradingView"
+  },
+  {
+    "index_code":"VNSML",
+    "index_name":"VN Small Cap Index - Chỉ số vốn hóa nhỏ",
+    "num_stocks":0,
+    "tickers":"Not available on TradingView"
+  }
+]

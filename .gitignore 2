@@ -1,0 +1,16 @@
+.DS_Store
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local artifacts
+logs/
+*.log
+
+# Generated exports
+outputs/
+
+# Local databases (too large / machine-specific)
+*.db
+*.sqlite
+*.sqlite3

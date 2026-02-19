@@ -1,0 +1,602 @@
+[
+  {
+    "ticker":"DGC",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"EIB",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"REE",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"KDH",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"MSB",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"PNJ",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"POW",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"VCI",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"OCB",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"FRT",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"GMD",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"NAB",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"HCM",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"VGC",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"VND",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"KBC",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"GEX",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"SIP",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"VPI",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"DCM",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"VIX",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"VTP",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"PDR",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"KDC",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"FTS",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"VHC",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"VTG",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"VCG",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"TCH",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"BSI",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"DSE",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"CTS",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"PC1",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"SZC",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"EVF",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"CII",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"DPM",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"HAG",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"NLG",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"CTR",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"PVG",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"PVD",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"DIG",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"VPI",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"SBT",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"HSG",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"SJS",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"DBC",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"BMP",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"BWE",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"HDG",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"PVT",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"CMG",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"DGW",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"PHR",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"KOS",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"CTD",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"IMP",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"NKG",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"SCS",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"CTS",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"HAH",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"TDM",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"NT2",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"PAN",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"HHV",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"TLG",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"HT1",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"ANV",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"HDC",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"DXS",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"PTB",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"PPC",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"BCG",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"AAA",
+    "sector":"Mixed",
+    "index_code":"VNMID",
+    "index_name":"VN Mid Cap Index - Chỉ số vốn hóa trung bình",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  }
+]

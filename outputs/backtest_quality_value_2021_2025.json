@@ -1,0 +1,69 @@
+{
+  "config": {
+    "start_hold_year": 2021,
+    "end_hold_year": 2025,
+    "top_n": 30,
+    "benchmark_symbol": "VNINDEX",
+    "min_signal_coverage": 3
+  },
+  "data_limits": {
+    "price_adjustments": "close_only_no_corporate_actions",
+    "look_ahead_control": "signal_year = hold_year - 1",
+    "universe": "symbols with fundamentals+prices for the year"
+  },
+  "summary": {
+    "years": 5,
+    "mean_return": 0.027039354943170703,
+    "volatility": 0.3516042466788575,
+    "sharpe": 0.07690281103990039,
+    "cagr": -0.04020786722773817,
+    "ic_mean_spearman": -0.06446048174798416
+  },
+  "yearly": [
+    {
+      "formation_year": 2020,
+      "hold_year": 2021,
+      "universe_n": 1479,
+      "selected_n": 30,
+      "portfolio_return": 0.3800200724576708,
+      "benchmark_return": 0.3371888582469855,
+      "ic_spearman": -0.24398829688163673
+    },
+    {
+      "formation_year": 2021,
+      "hold_year": 2022,
+      "universe_n": 1569,
+      "selected_n": 30,
+      "portfolio_return": -0.5637621626004343,
+      "benchmark_return": -0.3398641828026062,
+      "ic_spearman": -0.15405213067665766
+    },
+    {
+      "formation_year": 2022,
+      "hold_year": 2023,
+      "universe_n": 1556,
+      "selected_n": 30,
+      "portfolio_return": 0.13719653594768275,
+      "benchmark_return": 0.08241210843950575,
+      "ic_spearman": 0.036919448592203044
+    },
+    {
+      "formation_year": 2023,
+      "hold_year": 2024,
+      "universe_n": 1548,
+      "selected_n": 30,
+      "portfolio_return": 0.10785293002122111,
+      "benchmark_return": 0.11934047290849326,
+      "ic_spearman": 0.12626809577838133
+    },
+    {
+      "formation_year": 2024,
+      "hold_year": 2025,
+      "universe_n": 1528,
+      "selected_n": 30,
+      "portfolio_return": 0.07388939888971319,
+      "benchmark_return": 0.3935308062470959,
+      "ic_spearman": -0.08744952555221078
+    }
+  ]
+}

@@ -1,0 +1,686 @@
+[
+  {
+    "ticker":"VJC",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"REE",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"GMD",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"GEX",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"VGC",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"VTP",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"VCG",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"TCH",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"DIG",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"CTR",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"BMP",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"HDG",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"CTD",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"PC1",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"CII",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"SZC",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"HAH",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"SCS",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"VSC",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"HHV",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"IJC",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"TLG",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"HHS",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"BCG",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"DPG",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"DVP",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"NCT",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"RAL",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"SAM",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"SGN",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"SHI",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"PET",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"TV2",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"FCN",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"VOS",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"LCG",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"TIP",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"CLC",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"TCL",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"DC4",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"VTO",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"NHA",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"VPG",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"VIP",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"TCD",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"CDC",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"SKG",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"VNS",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"VRC",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"SFI",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"HVH",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"TYA",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"HUB",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"HTI",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"BCE",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"TCO",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"MHC",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"ABS",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"ITD",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"HCD",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"C32",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"DQC",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"PHC",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"VNL",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"ABR",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"C47",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"HID",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"BKG",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"ST8",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"NO1",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"BRC",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"PTC",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"HTV",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"TNI",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"PIT",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"SBG",
+    "company_name_en":"",
+    "sector":"Industrials",
+    "index_code":"VNIND",
+    "index_name":"VN Industrials Index - Chỉ số công nghiệp",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  }
+]

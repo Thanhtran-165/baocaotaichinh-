@@ -1,0 +1,32 @@
+.DS_Store
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local tool configs
+.claude/
+
+# Environment files
+.env
+.env.local
+*.env
+
+# Local artifacts
+logs/
+*.log
+
+# Generated exports
+# NOTE: keep `outputs/` tracked in the public repo (research artefacts, QA reports).
+# If you want to ignore locally, use a global gitignore instead.
+
+# Local databases (too large / machine-specific)
+*.db
+*.sqlite
+*.sqlite3
+
+# Duplicate/backup files (prevent future accidents)
+* 2.*
+* 3.*
+*.bak
+*.backup
+*~

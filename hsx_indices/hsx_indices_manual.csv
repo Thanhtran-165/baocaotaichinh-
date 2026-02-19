@@ -1,0 +1,17 @@
+﻿index_code,index_name,exchange
+VNINDEX,VN Index - Chỉ số giá toàn thị trường,HSX
+VN30,VN30 Index - Chỉ số 30 công ty lớn nhất,HSX
+VN30F1M,VN30 Futures - Hợp đồng tương lai VN30,HSX
+VNMID,VN Mid Cap Index - Chỉ số vốn hóa trung bình,HSX
+VNSML,VN Small Cap Index - Chỉ số vốn hóa nhỏ,HSX
+VNALL,VN All Share - Chỉ số tất cả cổ phiếu,HSX
+VNFIN,VN Finance Index - Chỉ số tài chính,HSX
+VNREAL,VN Real Estate Index - Chỉ số bất động sản,HSX
+VNUTIL,VN Utilities Index - Chỉ số tiện ích,HSX
+VNENER,VN Energy Index - Chỉ số năng lượng,HSX
+VNMAT,VN Materials Index - Chỉ số vật liệu,HSX
+VNIND,VN Industrials Index - Chỉ số công nghiệp,HSX
+VNCON,VN Consumer Staples Index - Chỉ số hàng tiêu dùng thiết yếu,HSX
+VNDIS,VN Consumer Discretionary Index - Chỉ số hàng tiêu dùng xa xỉ,HSX
+VNHEAL,VN Healthcare Index - Chỉ số y tế,HSX
+VNTech,VN Technology Index - Chỉ số công nghệ,HSX

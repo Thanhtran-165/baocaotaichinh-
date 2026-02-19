@@ -1,0 +1,15 @@
+﻿index_code,index_name,num_stocks,tickers,exchange
+VN30,VN30 Index - Chỉ số 30 công ty lớn nhất,30,"VCB, BID, CTG, VHM, VIC, TCB, FPT, HPG, GAS, VPB, MBB, GVR, VNM, ACB, LPB, MSN, MWG, BCM, HDB, STB, SAB, VIB, SSI, VJC, PLX, VRE, SHB, TPB, BVH, POW",HSX
+VNREAL,VN Real Estate Index - Chỉ số bất động sản,41,"VIC, VHM, BCM, VRE, KDH, KBC, VPI, SIP, PDR, DXG, NLG, SJS, KOS, HDC, DXS, CRE, QCG, SCR, ASM, AGG, KHG, NBB, SGR, NTL, HQC, LHG, HPX, D2D, TDC, SSZ, ITC, HTN, TEG, VPH, LDG, FIR, CCL, HAR, TDH, PTL, DTA",HSX
+VNFIN,VN Finance Index - Chỉ số tài chính,0,N/A,HSX
+VNUTIL,VN Utilities Index - Chỉ số tiện ích,0,N/A,HSX
+VNENER,VN Energy Index - Chỉ số năng lượng,0,N/A,HSX
+VNMAT,VN Materials Index - Chỉ số vật liệu,0,N/A,HSX
+VNIND,VN Industrials Index - Chỉ số công nghiệp,0,N/A,HSX
+VNCON,VN Consumer Staples Index - Chỉ số hàng tiêu dùng thiết yếu,0,N/A,HSX
+VNDIS,VN Consumer Discretionary Index - Chỉ số hàng tiêu dùng xa xỉ,0,N/A,HSX
+VNHEAL,VN Healthcare Index - Chỉ số y tế,0,N/A,HSX
+VNTech,VN Technology Index - Chỉ số công nghệ,0,N/A,HSX
+VNMID,VN Mid Cap Index - Chỉ số vốn hóa trung bình,0,N/A,HSX
+VNSML,VN Small Cap Index - Chỉ số vốn hóa nhỏ,0,N/A,HSX
+VNALL,VN All Share - Chỉ số tất cả cổ phiếu,0,N/A,HSX

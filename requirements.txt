@@ -1,0 +1,22 @@
+# Thư viện cần thiết cho Stock Database Module
+
+# Core dependencies
+vnstock>=3.0.0
+vnstock_data>=0.1.0
+pandas>=1.5.0
+# sqlite3 is part of Python stdlib (do not `pip install` it)
+
+# Optional dependencies for enhanced functionality
+numpy>=1.21.0
+openpyxl>=3.0.0  # For Excel export
+matplotlib>=3.5.0  # For plotting
+seaborn>=0.11.0   # For advanced plotting
+
+# Web UI (FastAPI)
+fastapi>=0.110.0
+uvicorn[standard]>=0.27.0
+
+# Development dependencies (optional)
+pytest>=7.0.0      # For testing
+black>=22.0.0      # For code formatting
+flake8>=4.0.0      # For linting

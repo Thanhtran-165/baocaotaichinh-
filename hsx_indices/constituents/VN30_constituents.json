@@ -1,0 +1,302 @@
+[
+  {
+    "ticker":"VCB",
+    "company_name_en":"JOINT STOCK COMMERCIAL BANK FOR FOREIGN TRADE OF VIET NAM",
+    "company_name_vi":"Ngân hàng Ngoại thương Việt Nam",
+    "sector":"Finance",
+    "index_code":"VN30",
+    "index_name":"VN30 Index - Chỉ số 30 công ty lớn nhất",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"BID",
+    "company_name_en":"JOINT STOCK COMMERCIAL BANK FOR INVESTMENT AND DEVELOPMENT OF VIETNAM",
+    "company_name_vi":"Ngân hàng Đầu tư và Phát triển Việt Nam",
+    "sector":"Finance",
+    "index_code":"VN30",
+    "index_name":"VN30 Index - Chỉ số 30 công ty lớn nhất",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"CTG",
+    "company_name_en":"VIET NAM JOINT STOCK COMMERCIAL BANK FOR INDUSTRY AND TRADE",
+    "company_name_vi":"Ngân hàng Công Thương Việt Nam",
+    "sector":"Finance",
+    "index_code":"VN30",
+    "index_name":"VN30 Index - Chỉ số 30 công ty lớn nhất",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"VHM",
+    "company_name_en":"VINHOMES JOINT STOCK COMPANY",
+    "company_name_vi":"Công ty Cổ phần Vinhomes",
+    "sector":"Real Estate",
+    "index_code":"VN30",
+    "index_name":"VN30 Index - Chỉ số 30 công ty lớn nhất",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"VIC",
+    "company_name_en":"VINGROUP JOINT STOCK COMPANY",
+    "company_name_vi":"Công ty Cổ phần Tập đoàn Vingroup",
+    "sector":"Real Estate",
+    "index_code":"VN30",
+    "index_name":"VN30 Index - Chỉ số 30 công ty lớn nhất",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"TCB",
+    "company_name_en":"NH TMCP KY THUONG VN (Techcombank)",
+    "company_name_vi":"Ngân hàng Kỹ thương Việt Nam (Techcombank)",
+    "sector":"Finance",
+    "index_code":"VN30",
+    "index_name":"VN30 Index - Chỉ số 30 công ty lớn nhất",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"FPT",
+    "company_name_en":"FPT CORPORATION",
+    "company_name_vi":"Tập đoàn FPT",
+    "sector":"Technology",
+    "index_code":"VN30",
+    "index_name":"VN30 Index - Chỉ số 30 công ty lớn nhất",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"HPG",
+    "company_name_en":"HOA PHAT GROUP JOINT STOCK COMPANY",
+    "company_name_vi":"Tập đoàn Hòa Phát",
+    "sector":"Materials",
+    "index_code":"VN30",
+    "index_name":"VN30 Index - Chỉ số 30 công ty lớn nhất",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"GAS",
+    "company_name_en":"PETROVIETNAM GAS JOINT STOCK CORPORATION",
+    "company_name_vi":"Tổng công ty Cổ phần Khí Việt Nam",
+    "sector":"Utilities",
+    "index_code":"VN30",
+    "index_name":"VN30 Index - Chỉ số 30 công ty lớn nhất",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"VPB",
+    "company_name_en":"VIETNAM PROSPERITY JOINT STOCK COMMERCIAL BANK",
+    "company_name_vi":"Ngân hàng Thương mại Cổ phần Vừa và Nhỏ Việt Nam (VPBank)",
+    "sector":"Finance",
+    "index_code":"VN30",
+    "index_name":"VN30 Index - Chỉ số 30 công ty lớn nhất",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"MBB",
+    "company_name_en":"MILITARY COMMERCIAL JOINT STOCK BANK",
+    "company_name_vi":"Ngân hàng Thương mại Cổ phần Quân đội (MBBank)",
+    "sector":"Finance",
+    "index_code":"VN30",
+    "index_name":"VN30 Index - Chỉ số 30 công ty lớn nhất",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"GVR",
+    "company_name_en":"TD CN CAO SU VN - CTCP (Vietnam Rubber)",
+    "company_name_vi":"Tổng công ty Cao su Việt Nam",
+    "sector":"Materials",
+    "index_code":"VN30",
+    "index_name":"VN30 Index - Chỉ số 30 công ty lớn nhất",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"VNM",
+    "company_name_en":"VIET NAM DAIRY PRODUCTS JOINT STOCK COMPANY",
+    "company_name_vi":"Công ty Cổ phần Sữa Việt Nam (Vinamilk)",
+    "sector":"Consumer Staples",
+    "index_code":"VN30",
+    "index_name":"VN30 Index - Chỉ số 30 công ty lớn nhất",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"ACB",
+    "company_name_en":"NGAN HANG TMCP A CHAU (Asia Commercial Bank)",
+    "company_name_vi":"Ngân hàng Thương mại Cổ phần Á Châu (ACB)",
+    "sector":"Finance",
+    "index_code":"VN30",
+    "index_name":"VN30 Index - Chỉ số 30 công ty lớn nhất",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"LPB",
+    "company_name_en":"NHTMCP BUU DIEN LIEN VIET (Lien Viet Post Bank)",
+    "company_name_vi":"Ngân hàng Thương mại Cổ phần Bưu điện Liên Việt (LienVietPostBank)",
+    "sector":"Finance",
+    "index_code":"VN30",
+    "index_name":"VN30 Index - Chỉ số 30 công ty lớn nhất",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"MSN",
+    "company_name_en":"MASAN GROUP CORPORATION",
+    "company_name_vi":"Tập đoàn Masan",
+    "sector":"Consumer Staples",
+    "index_code":"VN30",
+    "index_name":"VN30 Index - Chỉ số 30 công ty lớn nhất",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"MWG",
+    "company_name_en":"MOBILE WORLD INVESTMENT CORPORATION",
+    "company_name_vi":"Công ty Cổ phần Đầu tư Thế Giới Di Động (MWG)",
+    "sector":"Consumer Discretionary",
+    "index_code":"VN30",
+    "index_name":"VN30 Index - Chỉ số 30 công ty lớn nhất",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"BCM",
+    "company_name_en":"TCT DT VA PT CN - CTCP (Vietnam Construction Materials)",
+    "company_name_vi":"Tổng công ty Cổ phần Vật liệu Xây dựng và Xây dựng Lắp máy Việt Nam",
+    "sector":"Materials",
+    "index_code":"VN30",
+    "index_name":"VN30 Index - Chỉ số 30 công ty lớn nhất",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"HDB",
+    "company_name_en":"HO CHI MINH CITY DEVELOPMENT JOINT STOCK COMMERCIAL BANK",
+    "company_name_vi":"Ngân hàng Thương mại Cổ phần Phát triển Thành phố Hồ Chí Minh (HDBank)",
+    "sector":"Finance",
+    "index_code":"VN30",
+    "index_name":"VN30 Index - Chỉ số 30 công ty lớn nhất",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"STB",
+    "company_name_en":"SAI GON THUONG TIN COMMERCIAL JOINT STOCK BANK",
+    "company_name_vi":"Ngân hàng Thương mại Cổ phần Sài Gòn Thương Tín (Sacombank)",
+    "sector":"Finance",
+    "index_code":"VN30",
+    "index_name":"VN30 Index - Chỉ số 30 công ty lớn nhất",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"SAB",
+    "company_name_en":"SAIGON BEER - ALCOHOL - BEVERAGE CORPORATION",
+    "company_name_vi":"Tổng công ty Cổ phần Bia - Rượu - Nước giải khát Sài Gòn (Sabeco)",
+    "sector":"Consumer Staples",
+    "index_code":"VN30",
+    "index_name":"VN30 Index - Chỉ số 30 công ty lớn nhất",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"VIB",
+    "company_name_en":"NGAN HANG TMCP QUOC TE VN (Vietnam International Bank)",
+    "company_name_vi":"Ngân hàng Thương mại Cổ phần Quốc tế Việt Nam (VIB)",
+    "sector":"Finance",
+    "index_code":"VN30",
+    "index_name":"VN30 Index - Chỉ số 30 công ty lớn nhất",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"SSI",
+    "company_name_en":"SAIGON SECURITIES INCORPORATION",
+    "company_name_vi":"Công ty Cổ phần Chứng khoán Sài Gòn (SSI)",
+    "sector":"Finance",
+    "index_code":"VN30",
+    "index_name":"VN30 Index - Chỉ số 30 công ty lớn nhất",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"VJC",
+    "company_name_en":"VIETJET AVIATION JOINT STOCK COMPANY",
+    "company_name_vi":"Công ty Cổ phần Hàng không Vietjet",
+    "sector":"Transportation",
+    "index_code":"VN30",
+    "index_name":"VN30 Index - Chỉ số 30 công ty lớn nhất",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"PLX",
+    "company_name_en":"VIET NAM NATIONAL PETROLEUM GROUP",
+    "company_name_vi":"Tập đoàn Dầu khí Việt Nam",
+    "sector":"Energy",
+    "index_code":"VN30",
+    "index_name":"VN30 Index - Chỉ số 30 công ty lớn nhất",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"VRE",
+    "company_name_en":"VINCOM RETAIL JOINT STOCK COMPANY",
+    "company_name_vi":"Công ty Cổ phần Vincom Retail",
+    "sector":"Real Estate",
+    "index_code":"VN30",
+    "index_name":"VN30 Index - Chỉ số 30 công ty lớn nhất",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"SHB",
+    "company_name_en":"NH TMCP SAI GON-HA NOI (Saigon Hanoi Bank)",
+    "company_name_vi":"Ngân hàng Thương mại Cổ phần Sài Gòn - Hà Nội (SHB)",
+    "sector":"Finance",
+    "index_code":"VN30",
+    "index_name":"VN30 Index - Chỉ số 30 công ty lớn nhất",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"TPB",
+    "company_name_en":"TIEN PHONG COMMERCIAL JOINT STOCK BANK",
+    "company_name_vi":"Ngân hàng Thương mại Cổ phần Tiền Phong (TPBank)",
+    "sector":"Finance",
+    "index_code":"VN30",
+    "index_name":"VN30 Index - Chỉ số 30 công ty lớn nhất",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"BVH",
+    "company_name_en":"BAO VIET HOLDINGS",
+    "company_name_vi":"Tập đoàn Bảo Việt",
+    "sector":"Finance",
+    "index_code":"VN30",
+    "index_name":"VN30 Index - Chỉ số 30 công ty lớn nhất",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  },
+  {
+    "ticker":"POW",
+    "company_name_en":"PETROVIETNAM POWER CORPORATION",
+    "company_name_vi":"Tổng công ty Cổ phần Điện lực Dầu khí Việt Nam",
+    "sector":"Utilities",
+    "index_code":"VN30",
+    "index_name":"VN30 Index - Chỉ số 30 công ty lớn nhất",
+    "exchange":"HSX",
+    "updated_date":"2025-12-23"
+  }
+]

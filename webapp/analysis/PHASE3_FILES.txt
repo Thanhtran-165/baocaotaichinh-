@@ -1,0 +1,194 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║           PHASE 3: METRIC SOURCE POLICY - FILE LOCATIONS                      ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+📁 WORKING DIRECTORY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+/Users/bobo/Library/Mobile Documents/com~apple~CloudDocs/main sonet/Báo cáo tài chính/
+
+📁 ANALYSIS MODULE DIRECTORY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+/Users/bobo/Library/Mobile Documents/com~apple~CloudDocs/main sonet/Báo cáo tài chính/webapp/analysis/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📄 CREATED FILES (4)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1️⃣  METRIC SOURCE POLICY (YAML Configuration)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+File: webapp/analysis/metric_source_policy.yml
+Size: 28 KB (775 lines)
+Type: YAML Configuration
+Purpose: Machine-readable policy definition
+
+Key Sections:
+• metadata - Version and database schema documentation
+• computed_metrics - 15 metrics with formulas
+• provided_metrics - 12 metrics with validity rules
+• hybrid_metrics - 8 metrics with tolerance specifications
+• banking_metrics - 4 disabled metrics (missing data)
+• insurance_metrics - 2 disabled metrics
+• disabled_industry_metrics - 4 disabled metrics
+• special_cases - Metrics requiring custom handling
+• validation_rules - Global validation rules
+• implementation_notes - Guidelines for developers
+
+Usage:
+```python
+import yaml
+with open('webapp/analysis/metric_source_policy.yml') as f:
+    policy = yaml.safe_load(f)
+    
+# Access policy
+roe_policy = policy['hybrid_metrics']['roe']
+formula = roe_policy['formula']
+tolerance = roe_policy['fallback']['tolerance']
+```
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+2️⃣  DETAILED TECHNICAL REPORT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+File: webapp/analysis/METRIC_SOURCE_POLICY_REPORT.md
+Size: 18 KB
+Type: Markdown Documentation
+Purpose: Comprehensive technical documentation
+
+Key Sections:
+• Executive Summary - Key findings and classification table
+• Computed Metrics (15) - Detailed analysis with formulas
+• Provided Metrics (12) - Market-based and complex metrics
+• Hybrid Metrics (8) - Tolerance rules and priorities
+• Disabled Metrics (14) - Database gaps and workarounds
+• Database Schema Analysis - Available fields by table
+• Implementation Guidelines - Best practices and patterns
+• Special Cases & Workarounds - Banking, insurance, industry-specific
+• Quality Assurance Checklist - Validation and testing
+• Next Steps - Phase 4 implementation roadmap
+
+Usage:
+Reference for:
+• Understanding metric classification rationale
+• Database schema limitations
+• Implementation best practices
+• Special handling requirements
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+3️⃣  DEVELOPER QUICK REFERENCE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+File: webapp/analysis/METRIC_SOURCE_QUICKREF.md
+Size: 10 KB
+Type: Markdown Quick Reference
+Purpose: Daily development guide
+
+Key Sections:
+• Metric Classification Summary - Quick table
+• Computed Metrics - All formulas in one place
+• Provided Metrics - DB field mappings
+• Hybrid Metrics - Tolerance rules at a glance
+• Disabled Metrics - Missing data清单
+• Key Column Mappings - Code name → DB column
+• Validation Rules - Global rules reference
+• Industry Classification - ICB sector codes
+• Critical Database Gaps - What's missing
+• Implementation Tips - Code snippets
+• Common Pitfalls - Do's and don'ts
+• Quick Help FAQ - Common questions
+
+Usage:
+Daily reference for:
+• Quick metric lookup
+• Formula verification
+• Code patterns
+• Troubleshooting
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+4️⃣  PHASE COMPLETION SUMMARY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+File: webapp/analysis/PHASE3_COMPLETION_SUMMARY.md
+Size: 12 KB
+Type: Project Documentation
+Purpose: Phase completion and handoff
+
+Key Sections:
+• Deliverables - Files created checklist
+• Key Achievements - What was accomplished
+• Critical Findings - Database gaps and limitations
+• Metric Breakdown - Detailed categorization
+• Implementation Roadmap - Phase 4+ planning
+• Documentation Files - File descriptions
+• Success Metrics - Quality criteria
+• Conclusion - Project status
+
+Usage:
+Project management for:
+• Phase completion verification
+• Stakeholder communication
+• Next phase planning
+• Success metrics tracking
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔗 ABSOLUTE FILE PATHS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. /Users/bobo/Library/Mobile Documents/com~apple~CloudDocs/main sonet/Báo cáo tài chính/webapp/analysis/metric_source_policy.yml
+
+2. /Users/bobo/Library/Mobile Documents/com~apple~CloudDocs/main sonet/Báo cáo tài chính/webapp/analysis/METRIC_SOURCE_POLICY_REPORT.md
+
+3. /Users/bobo/Library/Mobile Documents/com~apple~CloudDocs/main sonet/Báo cáo tài chính/webapp/analysis/METRIC_SOURCE_QUICKREF.md
+
+4. /Users/bobo/Library/Mobile Documents/com~apple~CloudDocs/main sonet/Báo cáo tài chính/webapp/analysis/PHASE3_COMPLETION_SUMMARY.md
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 FILE SIZES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Total Size: 68 KB
+Lines of Code: ~1,200
+
+Breakdown:
+• metric_source_policy.yml:        28 KB (775 lines)
+• METRIC_SOURCE_POLICY_REPORT.md:  18 KB (~600 lines)
+• METRIC_SOURCE_QUICKREF.md:       10 KB (~400 lines)
+• PHASE3_COMPLETION_SUMMARY.md:    12 KB (~500 lines)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ VALIDATION CHECKLIST
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+[✓] All 4 files created successfully
+[✓] File paths are absolute and correct
+[✓] YAML syntax is valid
+[✓] Markdown formatting is correct
+[✓] All 49 metrics classified
+[✓] Database schema analyzed
+[✓] Implementation guidelines provided
+[✓] Code snippets included
+[✓] Version history documented
+[✓] Next steps outlined
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 READY FOR PHASE 4
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Phase 3 is COMPLETE. All deliverables created and validated.
+
+Next Phase: Implementation
+• Create metric_calculator.py module
+• Implement tolerance checking
+• Add data quality logging
+• Update analysis modules
+
+═══════════════════════════════════════════════════════════════════════════════
+Created: 2026-02-15
+By: Claude Code
+Version: 1.0.0
+Status: COMPLETE
+═══════════════════════════════════════════════════════════════════════════════

@@ -1,0 +1,101 @@
+================================================================================
+DATA QUALITY REPORT
+Generated: 2026-02-18T14:15:03.161007
+Database: vietnam_stocks.db
+================================================================================
+
+SUMMARY
+  Total Checks: 9
+  Passed: 3
+  Warnings: 6
+  Failed: 0
+
+--------------------------------------------------------------------------------
+CHECK: abnormal_dates
+Status: PASS
+Message: No abnormal dates found
+Count: 0
+
+--------------------------------------------------------------------------------
+CHECK: impossible_values
+Status: WARN
+Message: Found 62822 issues | WARN=62822
+Count: 62822
+Examples:
+  1. {'symbol': 'BHT', 'year': 2021, 'issue': 'negative_net_revenue_sign_convention', 'revenue': -1555500268.0, 'net_revenue': -1555500268.0}
+  2. {'symbol': 'HQC', 'year': 2024, 'issue': 'negative_net_revenue_sign_convention', 'revenue': -412247910903.0, 'net_revenue': -66581102478.0}
+  3. {'symbol': 'ITA', 'year': 2022, 'issue': 'negative_net_revenue_sign_convention', 'revenue': -2153029842035.0, 'net_revenue': -1545201247661.0}
+  4. {'symbol': 'L44', 'year': 2019, 'issue': 'negative_net_revenue_sign_convention', 'revenue': -1746602312.0, 'net_revenue': -1746602312.0}
+  5. {'symbol': 'LDG', 'year': 2024, 'issue': 'negative_net_revenue_sign_convention', 'revenue': -358338122783.0, 'net_revenue': -173233280116.0}
+
+--------------------------------------------------------------------------------
+CHECK: accounting_equation
+Status: PASS
+Message: Accounting equation balanced for all entries
+Count: 0
+
+--------------------------------------------------------------------------------
+CHECK: null_rates
+Status: PASS
+Message: All critical fields have acceptable null rates
+Count: 0
+
+--------------------------------------------------------------------------------
+CHECK: duplicates
+Status: WARN
+Message: Found 42193 duplicate sets across tables
+Count: 42193
+Examples:
+  1. {'table': 'income_statement', 'symbol': 'NDT', 'year': 2016, 'quarter': None, 'count': 13}
+  2. {'table': 'income_statement', 'symbol': 'NDT', 'year': 2017, 'quarter': None, 'count': 13}
+  3. {'table': 'income_statement', 'symbol': 'NDT', 'year': 2018, 'quarter': None, 'count': 13}
+  4. {'table': 'income_statement', 'symbol': 'NDT', 'year': 2019, 'quarter': None, 'count': 13}
+  5. {'table': 'income_statement', 'symbol': 'NDT', 'year': 2020, 'quarter': None, 'count': 13}
+
+--------------------------------------------------------------------------------
+CHECK: negative_metrics
+Status: WARN
+Message: Found 485 entries with suspicious negative values
+Count: 485
+Examples:
+  1. {'symbol': 'ABC', 'year': 2021, 'issue': 'negative_ratio', 'roe': -8.6435869705, 'roa': -0.6503436436, 'current_ratio': 0.5853361003, 'quick_ratio': 0.316814095}
+  2. {'symbol': 'AGF', 'year': 2020, 'issue': 'negative_ratio', 'roe': -4.1213555855, 'roa': -0.3409770278, 'current_ratio': 0.4766842168, 'quick_ratio': 0.1107949741}
+  3. {'symbol': 'AGM', 'year': 2023, 'issue': 'negative_ratio', 'roe': -1.6623557546, 'roa': -0.1525414771, 'current_ratio': 0.2917354574, 'quick_ratio': 0.2448374131}
+  4. {'symbol': 'APT', 'year': 2024, 'issue': 'negative_ratio', 'roe': 0.1475073225, 'roa': -1.1634785528, 'current_ratio': 0.0660379297, 'quick_ratio': 0.0316039847}
+  5. {'symbol': 'APT', 'year': 2020, 'issue': 'negative_ratio', 'roe': 0.2758335396, 'roa': -1.2244963437, 'current_ratio': 0.0881945967, 'quick_ratio': 0.0242841811}
+
+--------------------------------------------------------------------------------
+CHECK: extreme_outliers
+Status: WARN
+Message: Found 476 extreme outliers (may be data errors)
+Count: 476
+Examples:
+  1. {'symbol': 'ATG', 'year': 2024, 'metric': 'roe', 'value': 80.8652788105, 'issue': 'extremely_high'}
+  2. {'symbol': 'ATG', 'year': 2024, 'metric': 'roe', 'value': 80.8652788105, 'issue': 'extremely_high'}
+  3. {'symbol': 'DCT', 'year': 2016, 'metric': 'roe', 'value': 46.9741873752, 'issue': 'extremely_high'}
+  4. {'symbol': 'TSD', 'year': 2022, 'metric': 'roe', 'value': 36.5206730949, 'issue': 'extremely_high'}
+  5. {'symbol': 'TCK', 'year': 2019, 'metric': 'roe', 'value': 34.3980662626, 'issue': 'extremely_high'}
+
+--------------------------------------------------------------------------------
+CHECK: liquidity_extremes
+Status: WARN
+Message: Raw outliers: 78611/123174 (63.82%) | Effective (derived) outliers: 3896/123174 (3.16%) | Fixable by totals: 76716
+Count: 3896
+Examples:
+  1. {'symbol': 'DTB', 'year': 2024, 'asset_current': 32187598343.0, 'liabilities_current': 9.0, 'liabilities_total': 17908515816.0, 'liabilities_non_current': None, 'liabilities_current_effective': 9.0, 'computed_current_ratio_effective': 3576399815.888889, 'derived_used': False}
+  2. {'symbol': 'CVP', 'year': 2022, 'asset_current': 16197485014.0, 'liabilities_current': 10.0, 'liabilities_total': 3714087556.0, 'liabilities_non_current': None, 'liabilities_current_effective': 10.0, 'computed_current_ratio_effective': 1619748501.4, 'derived_used': False}
+  3. {'symbol': 'VLP', 'year': 2016, 'asset_current': 35779053514.0, 'liabilities_current': 363.0, 'liabilities_total': 16929515701.0, 'liabilities_non_current': None, 'liabilities_current_effective': 363.0, 'computed_current_ratio_effective': 98564885.71349862, 'derived_used': False}
+  4. {'symbol': 'VLP', 'year': 2016, 'asset_current': 35779053514.0, 'liabilities_current': 363.0, 'liabilities_total': 16929515701.0, 'liabilities_non_current': None, 'liabilities_current_effective': 363.0, 'computed_current_ratio_effective': 98564885.71349862, 'derived_used': False}
+  5. {'symbol': 'IRC', 'year': 2025, 'asset_current': 118776755123.0, 'liabilities_current': 5000.0, 'liabilities_total': 3986123816.0, 'liabilities_non_current': None, 'liabilities_current_effective': 5000.0, 'computed_current_ratio_effective': 23755351.0246, 'derived_used': False}
+
+--------------------------------------------------------------------------------
+CHECK: data_freshness
+Status: WARN
+Message: 150 symbols have data >1 year old
+Count: 150
+Examples:
+  1. {'symbol': 'AMD', 'latest_year': 2023, 'years_behind': 2}
+  2. {'symbol': 'BCO', 'latest_year': 2023, 'years_behind': 2}
+  3. {'symbol': 'BLW', 'latest_year': 2023, 'years_behind': 2}
+  4. {'symbol': 'CE1', 'latest_year': 2023, 'years_behind': 2}
+  5. {'symbol': 'CEG', 'latest_year': 2023, 'years_behind': 2}
